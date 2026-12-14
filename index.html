@@ -8,45 +8,62 @@
 </head>
 <body>
 
-<div class="app">
+<div class="app side-forside">
 
-    <!-- TOP: Det eksisterende talentoverblik fra Figma -->
+    <!-- TOP: Eksisterende talentoverblik fra Figma -->
     <header class="talentoverblik">
         <img src="assets/figma/talentoverblik.png" alt="Talentoverblik: Godmorgen, Camilla! Principfast og indlevende.">
     </header>
 
     <!-- SIDENS INDHOLD -->
     <main class="indhold">
-
-
         <!-- KORT 1: Swipe Your Talent -->
         <section class="kort forside-kort">
             <h2>Swipe your talent</h2>
-            <p class="graa-tekst">Find ud af hvad dine interesser er og få hjælp til at finde din uddannelse eller karriere vej.</p>
+            <p class="maal-graa">Find ud af hvad dine interesser er og få hjælp til at finde din uddannelse eller karriere vej.</p>
             <a class="knap" href="swipe.html">Start din interesse <img src="assets/figma/hvid-pil.png" alt="" class="pil"></a>
         </section>
 
         <!-- KORT 2: Mål -->
-        <section class="kort forside-kort">
+        <section class="kort forside-kort forside-maal">
             <div class="rakke">
                 <h2>Mål</h2>
-                <span>🔥12</span>
+                <span class="streak">🔥12</span>
                 <img class="lille-ikon" src="app-ikoner/03-information.png" alt="Information">
             </div>
-            <p class="graa-tekst">Vælg forhåndslavede mål eller lav dine egne.</p>
-            <p class="graa-tekst">Vi anbefaler at du sætter dine mål når du har gennemført Play Your Talent og Swipe Your Talent testene.</p>
+            <p class="maal-graa">Vælg forhåndslavede mål eller lav dine egne.<br>Vi anbefaler at du sætter dine mål når du har gennemført Play Your Talent og Swipe Your Talent testene.</p>
             <a class="knap" href="maal.html">Find eller sæt dine mål her <img src="assets/figma/hvid-pil.png" alt="" class="pil"></a>
             <div class="tom-boks">Ingen mål tilføjet</div>
         </section>
 
     </main>
 
-    <!-- BUNDMENU: Eksisterende grafik fra Figma.
-         I denne demo åbner den forsiden; de andre app-faner er ikke kodet. -->
+    <!-- BUNDMENU: Fem lige brede felter.
+         AI-Buddy tager demoen tilbage til forsiden. De andre faner er ikke kodet endnu. -->
     <footer class="bundmenu">
-        <a href="index.html" aria-label="Til forsiden">
-            <img src="assets/figma/bundmenu.png" alt="">
-        </a>
+        <nav class="menu-punkter" aria-label="Hovedmenu">
+            <div class="menu-punkt" aria-disabled="true">
+                <div class="menu-kompas"><img src="assets/figma/kompas.png" alt=""></div>
+                <span>Talenter</span>
+            </div>
+            <div class="menu-punkt" aria-disabled="true">
+                <img class="menu-ikon" src="app-ikoner/05-oversigt.png" alt="">
+                <span>Programmer</span>
+            </div>
+            <div class="menu-punkt menu-turkis" aria-disabled="true">
+                <img class="menu-ikon" src="app-ikoner/06-faellesskab.png" alt="">
+                <span>Kollegaer</span>
+            </div>
+            <a class="menu-punkt menu-turkis menu-aktiv" href="index.html" aria-label="AI-Buddy – til forsiden">
+                <img class="menu-ikon" src="app-ikoner/07-uddannelse.png" alt="">
+                <span>AI-Buddy</span>
+            </a>
+            <div class="menu-punkt" aria-disabled="true">
+                <img class="menu-ikon" src="app-ikoner/08-indstillinger.png" alt="">
+                <span>Indstillinger</span>
+            </div>
+        </nav>
+        <div class="hjem-indikator"></div>
     </footer>
 
 </div>

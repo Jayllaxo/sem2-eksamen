@@ -6,63 +6,54 @@
     <title>Hvad betyder knapperne? – Play Your Talent</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="info-body">
 
-<div class="app">
-
-    <!-- TOP: Statuslinje og logo fra jeres Figma-fil -->
-    <header>
-        <img src="assets/figma/statuslinje.png" alt="" class="statuslinje">
-
+<!-- FORKLARINGSPANEL: En separat HTML-side i stedet for JS-overlay -->
+<main class="info-panel">
+    <header class="info-top">
+        <img src="assets/figma/lang-info.png" alt="" class="lang-info">
+        <div>
+            <div class="lille-overskrift">Swipe Your Talent</div>
+            <h1>Hvad betyder knapperne ?</h1>
+        </div>
+        <a class="luk-info" href="quiz-2.html" aria-label="Luk"><img src="assets/figma/luk-rund.png" alt=""></a>
     </header>
 
-    <!-- SIDENS INDHOLD -->
-    <main class="indhold">
-
-
-        <!-- SIDENS OVERSKRIFT -->
-        <header class="sidehoved">
-            <a class="ikon" href="quiz-2.html" aria-label="Tilbage"><img src="assets/figma/tilbage.png" alt=""></a>
-            <div class="sidehoved-tekst">
-                <div class="lille-overskrift">Swipe Your Talent</div>
-                <h1>Hvad betyder knapperne?</h1>
-                <p></p>
-            </div>
-        </header>
-        <!-- INFO: Figma-overlay er gjort til en almindelig HTML-side -->
-        <section class="info-stykke">
+    <div class="info-indhold">
+        <section class="info-stykke info-swipe">
             <div class="mini-symbol">→<br>←<br>↑</div>
-            <div><h3>Swipe</h3>
-                <p class="graa-tekst">Swipe billedet til højre hvis du er enig i udsagnet.</p>
-                <p class="graa-tekst">Swipe billedet til venstre hvis du er uenig i udsagnet.</p>
-                <p class="graa-tekst">Swipe billedet opad hvis du er i tvivl om udsagnet passer på dig.</p>
+            <div>
+                <h3>Swipe</h3>
+                <p>Swipe billedet til højre hvis du er enig i udsagnet.</p>
+                <p>Swipe billedet til venstre hvis du er uenig i udsagnet.</p>
+                <p>Swipe billedet opad hvis du er i tvivl om udsagnet passer på dig.</p>
             </div>
         </section>
-        <section class="info-stykke">
+        <section class="info-stykke info-svar">
             <div class="svar-knap roed"><img src="assets/figma/quiz-nej.svg" alt=""></div>
-            <div><h3>Nej</h3><p class="graa-tekst">Hvis du swiper til venstre eller trykker på det røde kryds, mener du at det pågældende udsagn ikke passer på dig.</p></div>
+            <div>
+                <h3>Nej</h3>
+                <p>Hvis du swiper til venstre eller trykker på det røde kryds, mener du at det pågældende udsagn ikke passer på dig.</p>
+            </div>
         </section>
-        <section class="info-stykke">
-            <div class="svar-knap groen">♡</div>
-            <div><h3>Ja</h3><p class="graa-tekst">Hvis du swiper til højre eller trykker på det grønne hjerte, mener du at det pågældende udsagn passer på dig.</p></div>
+        <section class="info-stykke info-svar">
+            <div class="svar-knap groen"><img src="assets/figma/hjerte.svg" alt=""></div>
+            <div>
+                <h3>Ja</h3>
+                <p>Hvis du swiper til højre eller trykker på det grønne hjerte, mener du at den pågældende udsagn passer på dig.</p>
+            </div>
         </section>
-        <section class="info-stykke">
+        <section class="info-stykke info-svar">
             <div class="mini-symbol">🤷</div>
-            <div><h3>Ved ikke</h3><p class="graa-tekst">Hvis du swiper opad eller trykker på “ved ikke/måske” knappen, er du i tvivl om udsagnet passer på dig.</p></div>
+            <div>
+                <h3>Ved ikke</h3>
+                <p>Hvis du swiper opad eller trykker på "ved ikke/måske" knappen, er du i tvivl om udsagnet passer på dig.</p>
+            </div>
         </section>
-        <a class="knap" href="quiz-2.html">LUK <img src="assets/figma/hvid-pil.png" alt="" class="pil"></a>
+    </div>
 
-    </main>
-
-    <!-- BUNDMENU: Eksisterende grafik fra Figma.
-         I denne demo åbner den forsiden; de andre app-faner er ikke kodet. -->
-    <footer class="bundmenu">
-        <a href="index.html" aria-label="Til forsiden">
-            <img src="assets/figma/bundmenu.png" alt="">
-        </a>
-    </footer>
-
-</div>
+    <a class="knap info-luk" href="quiz-2.html">LUK </a>
+</main>
 
 </body>
 </html>

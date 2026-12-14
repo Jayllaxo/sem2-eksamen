@@ -1,4 +1,4 @@
-PLAY YOUR TALENT - PROTOTYPE V1 (Johan)
+PLAY YOUR TALENT - KODEVERSION 2 (Johan) – efter Figma Prototype (Version 3)
 ======================================
 
 Start med index.html i PhpStorm, og åbn den i en browser.
@@ -32,11 +32,11 @@ SÅDAN ÆNDRER I KODEN
 Koden er opdelt i header, main, section og footer.
 Kopiér et helt section-tag (fx class="kort") for at tilføje flere kort.
 Knapperne er a-tags med href til den næste HTML-fil.
-I style.css er styling opdelt i ni emner. Et klassnavn som .kort
+I style.css er styling opdelt i ti nummererede emner. Et klassenavn som .kort
 bestemmer udseendet af alle elementer med class="kort".
 Skift farver, margin, padding og font-size direkte i CSS.
 
-HVAD VIRKER I V1?
+HVAD VIRKER I KODEVERSION 2?
 -----------------
 Links mellem de vigtigste sider, almindelige tekstfelter, datoer,
 dropdowns og afkrydsningsfelter. Ingen data gemmes.
@@ -46,8 +46,14 @@ Målforløbet gennem uddannelseskategorien er forbundet.
 Øvrige mål og kategorier er markeret disabled, klar til videre kodning.
 Færdiggjorte mål, video, detaljer i matches og anden app-navigation
 er ikke implementeret i denne udgave.
-Det eksisterende talentoverblik og status-/bundmenu er Figma-grafik.
-Klik på bundmenuen for at vende tilbage til forsiden i demoen.
+Det eksisterende talentoverblik og statuslinjen er Figma-grafik.
+Bundmenuen er almindelig HTML/CSS med fem lige brede felter.
+Klik på AI-Buddy i bundmenuen for at vende tilbage til forsiden.
+Skrifttyperne Lato og Inter ligger lokalt i assets/fonts/ (inkl. licenser).
+I udviklingsstien ligger trin og streger separat. Flyt dem ved at ændre
+top og left direkte i HTML.
+Dato- og tidsfelterne er almindelige HTML-felter, så browseren bestemmer
+visningen af format og ikoner.
 Nye moduler er redigerbar HTML, ikke skærmbilleder af hele prototypen.
 
 NÆSTE TRIN

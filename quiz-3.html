@@ -8,31 +8,30 @@
 </head>
 <body>
 
-<div class="app">
+<div class="app side-quiz quiz-tre">
 
     <!-- TOP: Statuslinje og logo fra jeres Figma-fil -->
-    <header>
+    <header class="top">
         <img src="assets/figma/statuslinje.png" alt="" class="statuslinje">
-
     </header>
 
     <!-- SIDENS INDHOLD -->
     <main class="indhold">
-
-
         <!-- FREMGANG: Ændr value for at vise næste trin -->
         <div class="fremdrift quiz-fremdrift">
             <progress value="3" max="30" aria-label="Spørgsmål 3 af 30"></progress>
             <span>3 af 30</span>
         </div>
 
-        <!-- QUIZKORT: Denne byggeklods kan bruges til alle 30 spørgsmål -->
+        <!-- QUIZKORT: Denne byggeklods bruges til alle spørgsmål -->
         <section class="quiz-kort">
             <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
             <h2 class="quiz-kategori">Problemløsning og fordybelse</h2>
 
-            <!-- Billede og spørgsmål -->
-            <img src="assets/figma/problemloesning.png" alt="" class="quiz-billede">
+            <!-- ILLUSTRATION OG SPØRGSMÅL -->
+            <div class="quiz-illustration">
+                <img src="assets/figma/problemloesning.png" alt="" class="quiz-billede">
+            </div>
             <p class="quiz-sporgsmaal">Jeg er nysgerrig på, hvordan ting fungerer.</p>
 
             <!-- SVAR: Almindelige links i første version.
@@ -41,19 +40,39 @@
                 <a class="svar-knap" href="quiz-2.html" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
                 <a class="svar-knap roed" href="resultat.html" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
                 <a class="svar-knap" href="resultat.html" aria-label="Ved ikke">🤷</a>
-                <a class="svar-knap groen" href="resultat.html" aria-label="Ja">♡</a>
+                <a class="svar-knap groen" href="resultat.html" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
                 <a class="svar-knap" href="quiz-info-3.html" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></a>
             </div>
         </section>
 
     </main>
 
-    <!-- BUNDMENU: Eksisterende grafik fra Figma.
-         I denne demo åbner den forsiden; de andre app-faner er ikke kodet. -->
+    <!-- BUNDMENU: Fem lige brede felter.
+         AI-Buddy tager demoen tilbage til forsiden. De andre faner er ikke kodet endnu. -->
     <footer class="bundmenu">
-        <a href="index.html" aria-label="Til forsiden">
-            <img src="assets/figma/bundmenu.png" alt="">
-        </a>
+        <nav class="menu-punkter" aria-label="Hovedmenu">
+            <div class="menu-punkt" aria-disabled="true">
+                <div class="menu-kompas"><img src="assets/figma/kompas.png" alt=""></div>
+                <span>Talenter</span>
+            </div>
+            <div class="menu-punkt" aria-disabled="true">
+                <img class="menu-ikon" src="app-ikoner/05-oversigt.png" alt="">
+                <span>Programmer</span>
+            </div>
+            <div class="menu-punkt menu-turkis" aria-disabled="true">
+                <img class="menu-ikon" src="app-ikoner/06-faellesskab.png" alt="">
+                <span>Kollegaer</span>
+            </div>
+            <a class="menu-punkt menu-turkis menu-aktiv" href="index.html" aria-label="AI-Buddy – til forsiden">
+                <img class="menu-ikon" src="app-ikoner/07-uddannelse.png" alt="">
+                <span>AI-Buddy</span>
+            </a>
+            <div class="menu-punkt" aria-disabled="true">
+                <img class="menu-ikon" src="app-ikoner/08-indstillinger.png" alt="">
+                <span>Indstillinger</span>
+            </div>
+        </nav>
+        <div class="hjem-indikator"></div>
     </footer>
 
 </div>
