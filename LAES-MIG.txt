@@ -1,0 +1,59 @@
+PLAY YOUR TALENT - PROTOTYPE V1 (Johan)
+======================================
+
+Start med index.html i PhpStorm, og åbn den i en browser.
+Der er kun HTML og CSS. Ingen PHP, JavaScript, biblioteker eller build-trin.
+
+STRUKTUR
+--------
+index.html            Forsiden med Swipe Your Talent og Mål.
+swipe.html            Introduktion til Swipe Your Talent.
+quiz-1.html           Første quizkort.
+quiz-2.html           Andet quizkort.
+quiz-3.html           Tredje quizkort.
+quiz-info-1/2/3.html  Forklaring af svarknapperne på hvert kort.
+resultat.html         Fast eksempel på interesseprofil.
+matches.html         Eksempel på job-/uddannelsesmatch.
+flere-matches.html    Flere matchforslag.
+maal.html             Mål-kategorier.
+uddannelse.html       Eksempel på en kategori og enkelte mål.
+aktiver-maal.html     Eksempel på oprettelse og indstillinger.
+mine-maal.html        Eksempel på oversigt over mål.
+challenges.html       Afkrydsningsfelter og challenge-stien.
+udviklingssti.html    Udviklingsstien.
+achievements.html     Medaljer og progression.
+style.css             Styling til alle sider.
+quiz-spoergsmaal.txt   Alle 30 udsagn fra Figma til jeres videre JS-arbejde.
+assets/figma/         Billeder og former hentet fra jeres Figma.
+app-ikoner/           Jeres eksisterende ikoner.
+
+SÅDAN ÆNDRER I KODEN
+-------------------
+Koden er opdelt i header, main, section og footer.
+Kopiér et helt section-tag (fx class="kort") for at tilføje flere kort.
+Knapperne er a-tags med href til den næste HTML-fil.
+I style.css er styling opdelt i ni emner. Et klassnavn som .kort
+bestemmer udseendet af alle elementer med class="kort".
+Skift farver, margin, padding og font-size direkte i CSS.
+
+HVAD VIRKER I V1?
+-----------------
+Links mellem de vigtigste sider, almindelige tekstfelter, datoer,
+dropdowns og afkrydsningsfelter. Ingen data gemmes.
+Første quizforløb har tre af de 30 udsagn som eksempel (alle svar
+fører til næste eksempelspørgsmål). Resultater er statiske.
+Målforløbet gennem uddannelseskategorien er forbundet.
+Øvrige mål og kategorier er markeret disabled, klar til videre kodning.
+Færdiggjorte mål, video, detaljer i matches og anden app-navigation
+er ikke implementeret i denne udgave.
+Det eksisterende talentoverblik og status-/bundmenu er Figma-grafik.
+Klik på bundmenuen for at vende tilbage til forsiden i demoen.
+Nye moduler er redigerbar HTML, ikke skærmbilleder af hele prototypen.
+
+NÆSTE TRIN
+----------
+1. Udfyld resten af quizzen og målkategorier efter samme mønster.
+2. Skriv JavaScript til swipe, gemte svar, quizresultat, gemte mål,
+   challenges, progression og achievements.
+3. Tilføj jeres video og tilpas de resterende tekster/mål.
+4. Afprøv på mobil og med tastatur, og publicér eksamensversionen.

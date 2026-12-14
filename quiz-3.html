@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spørgsmål 3 – Play Your Talent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- TOP: Statuslinje og logo fra jeres Figma-fil -->
+    <header>
+        <img src="assets/figma/statuslinje.png" alt="" class="statuslinje">
+
+    </header>
+
+    <!-- SIDENS INDHOLD -->
+    <main class="indhold">
+
+
+        <!-- FREMGANG: Ændr value for at vise næste trin -->
+        <div class="fremdrift quiz-fremdrift">
+            <progress value="3" max="30" aria-label="Spørgsmål 3 af 30"></progress>
+            <span>3 af 30</span>
+        </div>
+
+        <!-- QUIZKORT: Denne byggeklods kan bruges til alle 30 spørgsmål -->
+        <section class="quiz-kort">
+            <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+            <h2 class="quiz-kategori">Problemløsning og fordybelse</h2>
+
+            <!-- Billede og spørgsmål -->
+            <img src="assets/figma/problemloesning.png" alt="" class="quiz-billede">
+            <p class="quiz-sporgsmaal">Jeg er nysgerrig på, hvordan ting fungerer.</p>
+
+            <!-- SVAR: Almindelige links i første version.
+                 Tilføj selv swipe, svarregistrering og beregning med JavaScript. -->
+            <div class="quiz-knapper">
+                <a class="svar-knap" href="quiz-2.html" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                <a class="svar-knap roed" href="resultat.html" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                <a class="svar-knap" href="resultat.html" aria-label="Ved ikke">🤷</a>
+                <a class="svar-knap groen" href="resultat.html" aria-label="Ja">♡</a>
+                <a class="svar-knap" href="quiz-info-3.html" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BUNDMENU: Eksisterende grafik fra Figma.
+         I denne demo åbner den forsiden; de andre app-faner er ikke kodet. -->
+    <footer class="bundmenu">
+        <a href="index.html" aria-label="Til forsiden">
+            <img src="assets/figma/bundmenu.png" alt="">
+        </a>
+    </footer>
+
+</div>
+
+</body>
+</html>
