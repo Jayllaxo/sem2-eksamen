@@ -8,15 +8,12 @@
 </head>
 <body>
 
-<div class="app side-kategori">
+<div class="app side-kategori" id="top">
 
-    <!-- TOP: Statuslinje og logo fra jeres Figma-fil -->
     <header class="top">
-        <img src="assets/figma/statuslinje.png" alt="" class="statuslinje">
         <img src="assets/figma/logo.png" alt="Play Your Talent" class="logo">
         <img src="assets/figma/sekskant-blaa.svg" alt="" class="sekskant kategori-badge">
     </header>
-
     <!-- SIDENS INDHOLD -->
     <main class="indhold">
         <!-- SIDENS OVERSKRIFT -->
@@ -27,7 +24,7 @@
                 <h1>Uddannelse og Fremtid</h1>
                 <p>Vælg og opnå mål, der kan hjælpe dig med dit valg af uddannelse og din fremtid.</p>
             </div>
-            <img class="info-ikon" src="app-ikoner/03-information.png" alt="Information">
+            <button type="button" class="info-ikon ikon-knap" popovertarget="farver" aria-label="Hvad betyder farverne?"><img src="app-ikoner/03-information.png" alt=""></button>
         </header>
         <!-- FORDELE -->
         <section class="kort smalt-kort fordele-kort">
@@ -48,17 +45,17 @@
         <section class="maal-liste">
             <h2 class="centreret">Mål</h2>
             <p class="centreret maal-graa">Vælg et mål og opnå det ved hjælp af overskuelige udfordringer.</p>
-            <a class="maal-valg" href="aktiver-maal.html">Find en uddannelse, der passer til mig. <img src="assets/figma/plus.svg" alt="" class="plus"></a>
-            <button class="maal-valg" disabled>Undersøg mine muligheder for videreuddannelse. <img src="assets/figma/plus.svg" alt="" class="plus"></button>
-            <button class="maal-valg" disabled><span>Udforsk mine<br>uddannelsesmuligheder.</span> <img src="assets/figma/plus.svg" alt="" class="plus"></button>
-            <button class="maal-valg" disabled>Forbered mig på overgangen fra studie til arbejdsliv. <img src="assets/figma/plus.svg" alt="" class="plus"></button>
-            <a class="knap lyseblaa-knap" href="aktiver-maal.html">Opret mit eget mål <img src="assets/figma/plus.svg" alt="" class="plus"></a>
+            <a class="maal-valg" href="aktiver-maal.html"><span>Find en uddannelse, der passer til mig.</span><img src="assets/figma/plus.svg" alt="" class="plus"></a>
+            <a class="maal-valg" href="aktiver-uddannelse-2.html"><span>Undersøg mine muligheder for videreuddannelse.</span><img src="assets/figma/plus.svg" alt="" class="plus"></a>
+            <a class="maal-valg" href="aktiver-uddannelse-3.html"><span>Udforsk mine uddannelsesmuligheder.</span><img src="assets/figma/plus.svg" alt="" class="plus"></a>
+            <a class="maal-valg" href="aktiver-uddannelse-4.html"><span>Forbered mig på overgangen fra studie til arbejdsliv.</span><img src="assets/figma/plus.svg" alt="" class="plus"></a>
+            <a class="knap lyseblaa-knap" href="opret-maal.html">Opret mit eget mål <img src="assets/figma/plus.svg" alt="" class="plus"></a>
         </section>
 
     </main>
 
     <!-- BUNDMENU: Fem lige brede felter.
-         AI-Buddy tager demoen tilbage til forsiden. De andre faner er ikke kodet endnu. -->
+         AI-Buddy tager demoen tilbage til forsiden. De øvrige appfaner er uden for jeres Figma-prototype. -->
     <footer class="bundmenu">
         <nav class="menu-punkter" aria-label="Hovedmenu">
             <div class="menu-punkt" aria-disabled="true">
@@ -86,6 +83,50 @@
     </footer>
 
 </div>
+
+    <!-- POP-UP: Farveforklaring. Kopiér blokken og giv den et nyt id for en ny pop-up. -->
+    <div id="farver" popover="auto" role="dialog" aria-labelledby="farver-titel" class="popup info-panel farve-popup">
+        <header class="info-top">
+            <img src="assets/figma/lang-info.png" alt="" class="lang-info">
+            <div>
+                <div class="lille-overskrift">Mine talenter</div>
+                <h1 id="farver-titel">Hvad betyder farverne?</h1>
+            </div>
+            <button type="button" class="luk-info ikon-knap" popovertarget="farver" popovertargetaction="hide" aria-label="Luk"><img src="assets/figma/luk-rund.png" alt=""></button>
+        </header>
+
+        <div class="farve-forklaringer">
+        <section class="farve-forklaring">
+            <img src="assets/figma/farve-blaa.svg" alt="" class="farve-sekskant">
+            <div>
+                <h3>Blå talenter - Tænkende</h3>
+                <p>De blå talenter er tænkende talenter og omhandler den måde du behandler information på.</p>
+            </div>
+        </section>
+        <section class="farve-forklaring">
+            <img src="assets/figma/farve-lilla.svg" alt="" class="farve-sekskant">
+            <div>
+                <h3>Lilla talenter - Fremaddrivende</h3>
+                <p>De lilla talenter er fremaddrevne talenter og omhandler de tankeprocesser, der motiverer dig til handling.</p>
+            </div>
+        </section>
+        <section class="farve-forklaring">
+            <img src="assets/figma/farve-orange.svg" alt="" class="farve-sekskant">
+            <div>
+                <h3>Orange talenter - Påvirkende</h3>
+                <p>De orange talenter er påvirkende talenter og omhandler de tankeprocesser du har for at påvirke andre mennesker.</p>
+            </div>
+        </section>
+        <section class="farve-forklaring">
+            <img src="assets/figma/farve-groen.svg" alt="" class="farve-sekskant">
+            <div>
+                <h3>Grønne talenter - Relaterende</h3>
+                <p>De grønne talenter er relaterende og omhandler de tankeprocesser du bruger for at skabe relationer til andre mennesker.</p>
+            </div>
+        </section>
+        </div>
+        <button type="button" class="knap info-luk" popovertarget="farver" popovertargetaction="hide">LUK</button>
+    </div>
 
 </body>
 </html>

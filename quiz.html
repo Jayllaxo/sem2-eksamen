@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swipe Your Talent – quiz – Play Your Talent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app side-quiz" id="top">
+
+    <!-- Quizzen har ingen iPhone-statuslinje. -->
+
+    <!-- SIDENS INDHOLD -->
+    <main class="indhold">
+        <!-- SPØRGSMÅL 1: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-1">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="1" max="30" aria-label="Spørgsmål 1 af 30"></progress>
+                <span>1 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Sociale relationer og fællesskaber</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/sociale-relationer.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg bliver glad af at tilbringe tid sammen med min familie.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="swipe.html" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-2" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-2" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-2" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 2: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin quiz-to" id="spm-2">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="2" max="30" aria-label="Spørgsmål 2 af 30"></progress>
+                <span>2 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Kreativitet og ideudvikling</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/kreativitet.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg kan godt lide at omsætte mine idéer til virkelighed.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-1" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-3" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-3" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-3" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 3: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin quiz-tre" id="spm-3">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="3" max="30" aria-label="Spørgsmål 3 af 30"></progress>
+                <span>3 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Problemløsning og fordybelse</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/problemloesning.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg er nysgerrig på, hvordan ting fungerer.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-2" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-4" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-4" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-4" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 4: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-4">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="4" max="30" aria-label="Spørgsmål 4 af 30"></progress>
+                <span>4 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Omsorg og hjælp</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/omsorg.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg bliver glad, når jeg kan hjælpe andre.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-3" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-5" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-5" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-5" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 5: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-5">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="5" max="30" aria-label="Spørgsmål 5 af 30"></progress>
+                <span>5 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Struktur og organisering</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/struktur.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg kan godt lide at planlægge ting på forhånd.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-4" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-6" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-6" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-6" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 6: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-6">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="6" max="30" aria-label="Spørgsmål 6 af 30"></progress>
+                <span>6 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Praktisk arbejde og aktivitet</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/praktisk-arbejde.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg trives med opgaver, hvor jeg bruger mine hænder.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-5" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-7" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-7" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-7" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 7: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-7">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="7" max="30" aria-label="Spørgsmål 7 af 30"></progress>
+                <span>7 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Læring og udvikling</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/laering.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg bliver motiveret af at tilegne mig ny viden.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-6" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-8" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-8" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-8" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 8: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-8">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="8" max="30" aria-label="Spørgsmål 8 af 30"></progress>
+                <span>8 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Ledelse og indflydelse</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/ledelse.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg bliver motiveret af at sætte nye projekter i gang.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-7" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-9" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-9" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-9" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 9: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-9">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="9" max="30" aria-label="Spørgsmål 9 af 30"></progress>
+                <span>9 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Konkurrence og resultater</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/konkurrence.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg trives med at have et klart mål at arbejde hen imod.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-8" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-10" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-10" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-10" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 10: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-10">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="10" max="30" aria-label="Spørgsmål 10 af 30"></progress>
+                <span>10 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Frihed og selvstændighed</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/frihed.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg kan godt lide at løse opgaver på min egen måde.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-9" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-11" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-11" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-11" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 11: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-11">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="11" max="30" aria-label="Spørgsmål 11 af 30"></progress>
+                <span>11 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Sociale relationer og fællesskaber</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/sociale-relationer.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg kan godt lide at lære nye mennesker at kende.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-10" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-12" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-12" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-12" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 12: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin quiz-to" id="spm-12">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="12" max="30" aria-label="Spørgsmål 12 af 30"></progress>
+                <span>12 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Kreativitet og ideudvikling</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/kreativitet.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg synes, det er spændende at udforske nye idéer.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-11" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-13" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-13" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-13" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 13: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin quiz-tre" id="spm-13">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="13" max="30" aria-label="Spørgsmål 13 af 30"></progress>
+                <span>13 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Problemløsning og fordybelse</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/problemloesning.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg trives med opgaver, der kræver problemløsning.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-12" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-14" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-14" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-14" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 14: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-14">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="14" max="30" aria-label="Spørgsmål 14 af 30"></progress>
+                <span>14 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Omsorg og hjælp</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/omsorg.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg synes, det er spændende at høre om andres oplevelser.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-13" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-15" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-15" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-15" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 15: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-15">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="15" max="30" aria-label="Spørgsmål 15 af 30"></progress>
+                <span>15 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Struktur og organisering</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/struktur.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg kan godt lide at skabe orden og struktur.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-14" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-16" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-16" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-16" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 16: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-16">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="16" max="30" aria-label="Spørgsmål 16 af 30"></progress>
+                <span>16 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Praktisk arbejde og aktivitet</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/praktisk-arbejde.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg nyder at bygge, fremstille eller reparere ting.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-15" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-17" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-17" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-17" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 17: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-17">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="17" max="30" aria-label="Spørgsmål 17 af 30"></progress>
+                <span>17 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Læring og udvikling</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/laering.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg synes, det er spændende at fordybe mig i nye emner.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-16" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-18" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-18" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-18" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 18: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-18">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="18" max="30" aria-label="Spørgsmål 18 af 30"></progress>
+                <span>18 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Ledelse og indflydelse</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/ledelse.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg går op i at inspirere andre til at gøre deres bedste.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-17" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-19" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-19" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-19" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 19: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-19">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="19" max="30" aria-label="Spørgsmål 19 af 30"></progress>
+                <span>19 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Konkurrence og resultater</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/konkurrence.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg kan godt lide at udfordre mig selv.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-18" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-20" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-20" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-20" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 20: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-20">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="20" max="30" aria-label="Spørgsmål 20 af 30"></progress>
+                <span>20 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Frihed og selvstændighed</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/frihed.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg kan godt lide at opleve nye ting og steder.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-19" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-21" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-21" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-21" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 21: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-21">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="21" max="30" aria-label="Spørgsmål 21 af 30"></progress>
+                <span>21 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Sociale relationer og fællesskaber</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/sociale-relationer.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg foretrækker at være sammen med andre frem for at være alene.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-20" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-22" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-22" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-22" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 22: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin quiz-to" id="spm-22">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="22" max="30" aria-label="Spørgsmål 22 af 30"></progress>
+                <span>22 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Kreativitet og ideudvikling</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/kreativitet.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg kan godt lide at sætte mit personlige præg på ting.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-21" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-23" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-23" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-23" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 23: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin quiz-tre" id="spm-23">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="23" max="30" aria-label="Spørgsmål 23 af 30"></progress>
+                <span>23 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Problemløsning og fordybelse</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/problemloesning.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg kan lide at samle forskellige informationer for at forstå helheden.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-22" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-24" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-24" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-24" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 24: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-24">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="24" max="30" aria-label="Spørgsmål 24 af 30"></progress>
+                <span>24 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Omsorg og hjælp</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/omsorg.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg finder glæde i at se andre udvikle sig.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-23" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-25" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-25" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-25" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 25: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-25">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="25" max="30" aria-label="Spørgsmål 25 af 30"></progress>
+                <span>25 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Struktur og organisering</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/struktur.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg kan godt lide at skabe overblik ved at organisere ting.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-24" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-26" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-26" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-26" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 26: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-26">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="26" max="30" aria-label="Spørgsmål 26 af 30"></progress>
+                <span>26 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Praktisk arbejde og aktivitet</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/praktisk-arbejde.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg trives bedst, når jeg er i bevægelse.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-25" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-27" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-27" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-27" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 27: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-27">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="27" max="30" aria-label="Spørgsmål 27 af 30"></progress>
+                <span>27 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Læring og udvikling</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/laering.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg bliver motiveret af nye udfordringer.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-26" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-28" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-28" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-28" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 28: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-28">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="28" max="30" aria-label="Spørgsmål 28 af 30"></progress>
+                <span>28 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Ledelse og indflydelse</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/ledelse.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg kan godt lide at være med til at træffe vigtige beslutninger.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-27" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-29" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-29" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-29" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 29: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-29">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="29" max="30" aria-label="Spørgsmål 29 af 30"></progress>
+                <span>29 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Konkurrence og resultater</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/konkurrence.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg bliver motiveret af at konkurrere mod andre.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-28" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="#spm-30" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="#spm-30" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="#spm-30" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPØRGSMÅL 30: Kopiér byggeklodsen for at tilføje et nyt spørgsmål. -->
+        <section class="quiz-trin" id="spm-30">
+            <div class="fremdrift quiz-fremdrift">
+                <progress value="30" max="30" aria-label="Spørgsmål 30 af 30"></progress>
+                <span>30 af 30</span>
+            </div>
+            <div class="quiz-kort">
+                <a class="quiz-luk" href="swipe.html" aria-label="Luk quiz"><img src="assets/figma/kryds.svg" alt=""></a>
+                <h2 class="quiz-kategori">Frihed og selvstændighed</h2>
+                <div class="quiz-illustration">
+                    <img src="assets/figma/frihed.png" alt="" class="quiz-billede">
+                </div>
+                <p class="quiz-sporgsmaal">Jeg kan godt lide, at mine dage er forskellige.</p>
+
+                <!-- SVAR: Tre svarlinks fører videre til næste spørgsmål.
+                     Senere kan I give hvert svar sin egen JavaScript-funktion. -->
+                <div class="quiz-knapper">
+                    <a class="svar-knap" href="#spm-29" aria-label="Forrige spørgsmål"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
+                    <a class="svar-knap roed" href="resultat.html" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap" href="resultat.html" aria-label="Ved ikke">🤷</a>
+                    <a class="svar-knap groen" href="resultat.html" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="quiz-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-quiz"></button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BUNDMENU: Fem lige brede felter.
+         AI-Buddy tager demoen tilbage til forsiden. De øvrige appfaner er uden for jeres Figma-prototype. -->
+    <footer class="bundmenu">
+        <nav class="menu-punkter" aria-label="Hovedmenu">
+            <div class="menu-punkt" aria-disabled="true">
+                <div class="menu-kompas"><img src="assets/figma/kompas.png" alt=""></div>
+                <span>Talenter</span>
+            </div>
+            <div class="menu-punkt" aria-disabled="true">
+                <img class="menu-ikon" src="app-ikoner/05-oversigt.png" alt="">
+                <span>Programmer</span>
+            </div>
+            <div class="menu-punkt menu-turkis" aria-disabled="true">
+                <img class="menu-ikon" src="app-ikoner/06-faellesskab.png" alt="">
+                <span>Kollegaer</span>
+            </div>
+            <a class="menu-punkt menu-turkis menu-aktiv" href="index.html" aria-label="AI-Buddy – til forsiden">
+                <img class="menu-ikon" src="app-ikoner/07-uddannelse.png" alt="">
+                <span>AI-Buddy</span>
+            </a>
+            <div class="menu-punkt" aria-disabled="true">
+                <img class="menu-ikon" src="app-ikoner/08-indstillinger.png" alt="">
+                <span>Indstillinger</span>
+            </div>
+        </nav>
+        <div class="hjem-indikator"></div>
+    </footer>
+
+</div>
+
+    <!-- POP-UP: Quizhjælp. Samme pop-up bruges af alle 30 spørgsmål. Kopiér blokken og giv den et nyt id for en ny pop-up. -->
+    <div id="quiz-info" popover="auto" role="dialog" aria-labelledby="quiz-info-titel" class="popup info-panel">
+
+    <header class="info-top">
+        <img src="assets/figma/lang-info.png" alt="" class="lang-info">
+        <div>
+            <div class="lille-overskrift">Swipe Your Talent</div>
+            <h1 id="quiz-info-titel">Hvad betyder knapperne ?</h1>
+        </div>
+        <button type="button" class="luk-info ikon-knap" popovertarget="quiz-info" popovertargetaction="hide" aria-label="Luk"><img src="assets/figma/luk-rund.png" alt=""></button>
+    </header>
+
+    <div class="info-indhold">
+        <section class="info-stykke info-swipe">
+            <div class="mini-symbol">→<br>←<br>↑</div>
+            <div>
+                <h3>Swipe</h3>
+                <p>Swipe billedet til højre hvis du er enig i udsagnet.</p>
+                <p>Swipe billedet til venstre hvis du er uenig i udsagnet.</p>
+                <p>Swipe billedet opad hvis du er i tvivl om udsagnet passer på dig.</p>
+            </div>
+        </section>
+        <section class="info-stykke info-svar">
+            <div class="svar-knap roed"><img src="assets/figma/quiz-nej.svg" alt=""></div>
+            <div>
+                <h3>Nej</h3>
+                <p>Hvis du swiper til venstre eller trykker på det røde kryds, mener du at det pågældende udsagn ikke passer på dig.</p>
+            </div>
+        </section>
+        <section class="info-stykke info-svar">
+            <div class="svar-knap groen"><img src="assets/figma/hjerte.svg" alt=""></div>
+            <div>
+                <h3>Ja</h3>
+                <p>Hvis du swiper til højre eller trykker på det grønne hjerte, mener du at den pågældende udsagn passer på dig.</p>
+            </div>
+        </section>
+        <section class="info-stykke info-svar">
+            <div class="mini-symbol">🤷</div>
+            <div>
+                <h3>Ved ikke</h3>
+                <p>Hvis du swiper opad eller trykker på "ved ikke/måske" knappen, er du i tvivl om udsagnet passer på dig.</p>
+            </div>
+        </section>
+    </div>
+
+    <button type="button" class="knap info-luk" popovertarget="quiz-info" popovertargetaction="hide">LUK</button>
+
+    </div>
+
+</body>
+</html>

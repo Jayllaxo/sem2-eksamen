@@ -107,7 +107,7 @@ p {
     line-height: 17px;
 }
 
-button, input, select {
+button, input, select, textarea {
     font-family: inherit;
     font-size: inherit;
 }
@@ -117,7 +117,7 @@ a {
     text-decoration: none;
 }
 
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
     outline: 3px solid #10a6bf;
     outline-offset: 3px;
 }
@@ -142,13 +142,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
    ================================================== */
 
 .top {
-    height: 82px;
+    height: 29px;
+    flex-shrink: 0;
     position: relative;
-}
-
-.statuslinje {
-    width: 100%;
-    height: 53px;
 }
 
 .logo {
@@ -171,6 +167,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     position: relative;
     margin: 0 6px;
     padding-top: 37px;
+    padding-bottom: 12px;
 }
 
 .sidehoved-tekst {
@@ -230,6 +227,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     right: 3px;
     width: 32px;
     height: 32px;
+}
+
+/* Knapper med et billedikon. Brug button frem for a, når de åbner en pop-up. */
+.ikon-knap {
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.ikon-knap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 /* Fem ens felter, så menuen altid er symmetrisk.
@@ -398,23 +409,136 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
    ================================================== */
 
 .side-forside {
-    min-height: max(100vh, 1201px);
+    min-height: max(100vh, 1148px);
     background-color: #f4f7fc;
 }
 
-/* Det eksisterende talentoverblik er et originalt billede fra Figma.
-   De nye moduler nedenunder er opbygget som HTML. */
-.talentoverblik {
-    height: 426px;
-    overflow: hidden;
-}
-
-.talentoverblik img {
-    width: 100%;
-}
-
+/* Talentoverblikket er bygget som almindelige HTML-elementer.
+   Kun logo og de tre dekorative ikoner er billeder. */
 .side-forside .indhold {
-    padding-top: 32px;
+    padding-top: 23px;
+}
+
+.talent-hilsen {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 85px;
+    margin: 0 3px 14px;
+}
+
+.talent-hilsen-tekst {
+    flex: 1;
+    min-width: 0;
+}
+
+.talent-hilsen h1 {
+    font-size: 24px;
+    line-height: 29px;
+    color: #262b39;
+    margin: 4px 0 7px;
+}
+
+.talent-hilsen p {
+    font-size: 12px;
+    line-height: 16px;
+    color: #808898;
+}
+
+.talent-hilsen img {
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.talent-diamant {
+    width: 50px;
+    height: 50px;
+}
+
+.talent-klokke {
+    width: 40px;
+    height: 40px;
+}
+
+.talent-profil {
+    margin: 0 4px 5px;
+    padding: 16px;
+    box-shadow: none;
+}
+
+.talent-profil-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.talent-profil-ikon {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+}
+
+.talent-profil h2 {
+    font-size: 19px;
+    line-height: 24px;
+    color: #262b39;
+}
+
+.talent-profil p {
+    color: #808898;
+    margin-top: 7px;
+}
+
+.talent-bjaelker {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.talent-bjaelker > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.talent-bjaelker p {
+    font-size: 11px;
+    line-height: 13px;
+    color: #262b39;
+    margin: 0 0 9px;
+}
+
+.talent-farve {
+    height: 18px;
+    border-radius: 5px;
+}
+
+.talent-blaa { background-color: #54c0d8; }
+.talent-orange { background-color: #ff9a20; }
+.talent-lilla { background-color: #bf89ec; }
+.talent-groen { background-color: #6bc7b0; }
+
+.talent-profil-knap {
+    width: 100%;
+    margin: 20px auto 0;
+    min-height: 42px;
+    font-weight: 400;
+}
+
+.intro-link {
+    display: block;
+    margin: 8px 7px 21px auto;
+    border: 0;
+    padding: 4px 0;
+    background: none;
+    color: #1b5967;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.side-forside-med-maal .forside-maal .knap {
+    margin-top: 51px;
 }
 
 .forside-kort {
@@ -466,7 +590,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .side-swipe {
-    min-height: max(100vh, 852px);
+    min-height: max(100vh, 799px);
 }
 
 .side-swipe .sidehoved {
@@ -513,11 +637,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
    ================================================== */
 
 .side-quiz {
-    min-height: max(100vh, 852px);
-}
-
-.side-quiz .top {
-    height: 53px;
+    min-height: max(100vh, 799px);
 }
 
 .fremdrift {
@@ -550,6 +670,23 @@ progress::-webkit-progress-value {
     border-radius: 4px 0 0 4px;
 }
 
+/* Ét spørgsmål pr. section i quiz.html.
+   Når href="#spm-2" vælges, viser :target præcis det afsnit.
+   :has-reglen viser spørgsmål 1, når filen åbnes uden # i adressen. */
+.quiz-trin {
+    display: none;
+}
+
+.quiz-trin:target,
+.side-quiz:not(:has(.quiz-trin:target)) .quiz-trin:first-child {
+    display: block;
+}
+
+/* Samme kortstørrelse og knapbjælke hele quizzen igennem. */
+.side-quiz .indhold {
+    padding-top: 1px;
+}
+
 .quiz-fremdrift {
     width: 270px;
     max-width: 100%;
@@ -568,7 +705,7 @@ progress::-webkit-progress-value {
 }
 
 .quiz-kategori {
-    padding: 25px 10px 0;
+    padding: 25px 30px 0;
     font-size: 16px;
     line-height: 19px;
     font-weight: 400;
@@ -600,6 +737,7 @@ progress::-webkit-progress-value {
     object-fit: contain;
 }
 
+/* De forskellige illustrationer kan justeres individuelt. */
 .quiz-to .quiz-billede {
     width: 357px;
     height: 238px;
@@ -627,14 +765,6 @@ progress::-webkit-progress-value {
     font-weight: 700;
 }
 
-.quiz-to .quiz-kort {
-    height: 569px;
-}
-
-.quiz-tre .quiz-kort {
-    height: 565px;
-}
-
 .quiz-knapper {
     display: flex;
     align-items: center;
@@ -649,6 +779,8 @@ progress::-webkit-progress-value {
 }
 
 .svar-knap {
+    border: 0;
+    padding: 0;
     width: 38px;
     height: 38px;
     flex-shrink: 0;
@@ -687,22 +819,11 @@ progress::-webkit-progress-value {
     height: 38px;
 }
 
-.info-body {
-    background-color: #e4e9ef;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* I Figma er forklaringen et overlay.
-   Uden JavaScript åbner den som en separat side i samme panel. */
+/* Quizhjælpen er en rigtig pop-up, der åbnes på samme side. */
 .info-panel {
     width: 374px;
-    max-width: calc(100% - 16px);
     background-color: #f4f7fb;
     border-radius: 20px;
-    overflow: hidden;
 }
 
 .info-top {
@@ -810,7 +931,7 @@ progress::-webkit-progress-value {
    ================================================== */
 
 .side-resultat {
-    min-height: max(100vh, 877px);
+    min-height: max(100vh, 824px);
 }
 
 .side-resultat .sidehoved {
@@ -853,15 +974,36 @@ progress::-webkit-progress-value {
     position: relative;
 }
 
-.diagram img {
-    width: 191px;
-    height: 191px;
+/* Ringdiagrammer uden grafik: ret farver og procenter her ved behov.
+   Tallene står som almindelig HTML; JavaScript kan senere beregne procenterne. */
+.donut {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border-radius: 50%;
+}
+
+.donut-interesse {
+    background: conic-gradient(#b52e68 0% 10%, #7843b5 10% 50%, #345bc4 50% 66.67%, #185c45 66.67% 100%);
+}
+
+.donut-talent {
+    background: conic-gradient(#32c4df 0% 30%, #c47bf5 30% 50%, #09c9a8 50% 100%);
+}
+
+.donut::after {
+    content: "";
+    position: absolute;
+    inset: 14%;
+    border-radius: 50%;
+    background-color: white;
 }
 
 .diagram-tekst {
     position: absolute;
     width: 100%;
     top: 83px;
+    z-index: 1;
     text-align: center;
     font-size: 12px;
     line-height: 14px;
@@ -919,7 +1061,7 @@ progress::-webkit-progress-value {
 
 .side-matches,
 .side-flere-matches {
-    min-height: max(100vh, 1284px);
+    min-height: max(100vh, 1231px);
 }
 
 .side-matches .sidehoved,
@@ -974,24 +1116,6 @@ progress::-webkit-progress-value {
     position: relative;
     overflow: hidden;
     margin: 0 auto;
-}
-
-.lille-diagram.interesse img {
-    width: 109px;
-    height: 110px;
-    max-width: none;
-    position: absolute;
-    left: -13px;
-    top: -13px;
-}
-
-.lille-diagram.talent img {
-    position: absolute;
-    max-width: none;
-    width: 257px;
-    height: 561px;
-    top: -188px;
-    left: -84px;
 }
 
 .match-diagramkort .farver {
@@ -1080,6 +1204,8 @@ progress::-webkit-progress-value {
 /* Hver sekskant er en selvstændig byggeklods.
    Baggrunden er jeres originale SVG fra Figma, teksten er HTML. */
 .job {
+    background-color: transparent;
+    border: 0;
     width: 94px;
     height: 79px;
     display: flex;
@@ -1095,6 +1221,8 @@ progress::-webkit-progress-value {
     background-position: center;
     background-size: contain;
 }
+
+button.job { cursor: pointer; }
 
 .job-lilla { background-image: url("assets/figma/polygon27-5c3e2.svg"); }
 .job-groen { background-image: url("assets/figma/polygon29-135b6.svg"); }
@@ -1123,7 +1251,7 @@ progress::-webkit-progress-value {
    ================================================== */
 
 .side-maal {
-    min-height: max(100vh, 931px);
+    min-height: max(100vh, 878px);
     background-color: #f4f7fc;
 }
 
@@ -1146,6 +1274,11 @@ progress::-webkit-progress-value {
 
 .side-maal .sidehoved .info-ikon {
     right: 5px;
+    top: 56px;
+}
+
+.side-maal .sidehoved h1 {
+    padding-right: 35px;
 }
 
 .kategori-kort {
@@ -1190,7 +1323,7 @@ progress::-webkit-progress-value {
 }
 
 .side-kategori {
-    min-height: max(100vh, 994px);
+    min-height: max(100vh, 941px);
 }
 
 .side-kategori .sidehoved {
@@ -1199,7 +1332,7 @@ progress::-webkit-progress-value {
 }
 
 .side-kategori h1 {
-    max-width: 274px;
+    max-width: 100%;
 }
 
 .side-kategori .sidehoved-tekst p {
@@ -1207,22 +1340,22 @@ progress::-webkit-progress-value {
 }
 
 .side-kategori .sidehoved-tekst h1 {
-    padding-right: 14px;
+    padding-right: 0;
 }
 
 .side-kategori .info-ikon {
-    top: 20px;
+    top: 15px;
     right: 0;
 }
 
 .kategori-badge {
     position: absolute;
-    top: 65px;
+    top: 12px;
     right: 16px;
 }
 
 .fordele-kort {
-    height: 229px;
+    min-height: 229px;
     padding: 14px 26px;
     margin-bottom: 21px;
 }
@@ -1274,11 +1407,37 @@ progress::-webkit-progress-value {
     text-align: center;
 }
 
+.maal-valg span {
+    max-width: 226px;
+}
+
 .maal-valg .plus {
     position: absolute;
     width: 24px;
     height: 24px;
     right: 8px;
+}
+
+.kort-kategori {
+    min-height: max(100vh, 906px);
+}
+
+.kort-kategori .sidehoved {
+    min-height: 145px;
+    margin-right: 0;
+}
+
+.kort-kategori h1 {
+    font-size: 30px;
+}
+
+.kort-kategori .fordele-kort {
+    min-height: 186px;
+    margin-bottom: 26px;
+}
+
+.relations-kategori .fordele-kort {
+    min-height: 208px;
 }
 
 .side-kategori .lyseblaa-knap {
@@ -1287,7 +1446,7 @@ progress::-webkit-progress-value {
 }
 
 .side-aktiver {
-    min-height: max(100vh, 1549px);
+    min-height: max(100vh, 1496px);
 }
 
 .side-aktiver .sidehoved {
@@ -1338,19 +1497,29 @@ progress::-webkit-progress-value {
     min-height: 430px;
 }
 
-.challenge-tekst {
+/* Indtast selv i hvert challenge-felt.
+   Plus og kryds er skitser til den JavaScript-funktion, I selv skriver. */
+.challenge-felt {
     position: relative;
-    min-height: 65px;
+    margin-bottom: 12px;
+}
+
+.challenge-tekst {
+    display: block;
+    width: 100%;
+    min-height: 73px;
     padding: 8px 38px 8px 8px;
-    margin-top: 12px;
     border: 1px solid #c3c3c3;
     border-radius: 12px;
     background-color: #f4fcff;
     font-size: 16px;
     line-height: 19px;
+    resize: vertical;
+    /* Vokser med teksten i nyere browsere, så intet af en challenge skjules. */
+    field-sizing: content;
 }
 
-.challenge-tekst .fjern {
+.challenge-felt .fjern {
     width: 18px;
     height: 18px;
     position: absolute;
@@ -1359,13 +1528,17 @@ progress::-webkit-progress-value {
     transform: translateY(-50%);
 }
 
-.challenge-tekst:first-of-type {
-    min-height: 73px;
-    margin-top: 0;
+/* Giv det længste challenge-felt ekstra plads. */
+.challenge-felt:nth-of-type(4) .challenge-tekst {
+    min-height: 83px;
 }
 
-.challenge-tekst:nth-of-type(3) {
-    min-height: 83px;
+.side-aktiver-tom {
+    min-height: max(100vh, 1225px);
+}
+
+.side-aktiver-tom .aktiver-challenges {
+    min-height: 145px;
 }
 
 .challenge-tilfoej {
@@ -1421,7 +1594,7 @@ progress::-webkit-progress-value {
 }
 
 .side-mine-maal {
-    min-height: max(100vh, 1026px);
+    min-height: max(100vh, 973px);
     background-color: #f4f7fc;
 }
 
@@ -1493,7 +1666,7 @@ progress::-webkit-progress-value {
    ================================================== */
 
 .side-challenges {
-    min-height: max(100vh, 908px);
+    min-height: max(100vh, 855px);
     background-color: #f4f7fc;
 }
 
@@ -1512,7 +1685,7 @@ progress::-webkit-progress-value {
 }
 
 .challenge-kort {
-    height: 190px;
+    min-height: 190px;
     padding: 15px 16px;
     margin: 0;
 }
@@ -1525,7 +1698,7 @@ progress::-webkit-progress-value {
     display: flex;
     align-items: center;
     gap: 5px;
-    height: 33px;
+    min-height: 33px;
     padding: 3px 5px;
     border-radius: 10px;
     border: 1px solid #c3c3c3;
@@ -1552,7 +1725,7 @@ progress::-webkit-progress-value {
 }
 
 .side-sti {
-    min-height: max(100vh, 1240px);
+    min-height: max(100vh, 1187px);
     background-color: #f4f7fc;
 }
 
@@ -1674,7 +1847,7 @@ progress::-webkit-progress-value {
 }
 
 .sti-trin.faerdig .trin-form {
-    opacity: 0.35;
+    opacity: 0.5;
 }
 
 .trin-kant {
@@ -1743,7 +1916,7 @@ progress::-webkit-progress-value {
    ================================================== */
 
 .side-achievements {
-    min-height: max(100vh, 962px);
+    min-height: max(100vh, 909px);
     background-color: #f4f7fc;
 }
 
@@ -1855,13 +2028,360 @@ progress::-webkit-progress-value {
 
 
 /* ==================================================
-   10. SMALLE SKÆRME
+   10. POP-UPS – UDEN JAVASCRIPT
+   En button med popovertarget åbner et element med samme id.
+   Popover="auto" lukker også ved klik udenfor og ved Escape.
+   ================================================== */
+
+.popup {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 361px;
+    max-width: calc(100% - 24px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background-color: white;
+    color: #000;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 8px 30px #00000028;
+}
+
+/* Baggrunden dæmpes, men man bliver på den samme side. */
+.popup::backdrop {
+    background-color: #00000065;
+}
+
+.popup.info-panel {
+    width: 374px;
+    background-color: #f4f7fb;
+}
+
+.popup-luk {
+    position: absolute;
+    top: 11px;
+    right: 10px;
+    width: 39px;
+    height: 39px;
+    z-index: 1;
+}
+
+.popup .info-top {
+    height: auto;
+    min-height: 119px;
+    padding: 24px 12px 9px 24px;
+    gap: 18px;
+}
+
+.popup .info-top > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.popup .info-top .luk-info {
+    width: 39px;
+    height: 39px;
+    margin: 0;
+}
+
+.popup-luk, .luk-info {
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.popup-luk img, .luk-info img {
+    transform: scale(1.5);
+}
+
+.popup .info-top h1 {
+    padding-right: 0;
+    font-size: 30px;
+    line-height: 35px;
+}
+
+.popup .info-luk {
+    width: calc(100% - 32px);
+    margin: 14px auto 16px;
+    min-height: 38px;
+    cursor: pointer;
+}
+
+.farve-forklaringer {
+    padding: 0 20px 8px;
+}
+
+.farve-forklaring {
+    padding: 15px 3px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    border-bottom: 1px solid #d5d9de;
+}
+
+.farve-forklaring:last-child {
+    border: 0;
+}
+
+.farve-sekskant {
+    width: 27px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.farve-forklaring > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.farve-forklaring h3 {
+    font-size: 14px;
+    line-height: 17px;
+    margin-bottom: 8px;
+}
+
+.farve-forklaring p,
+.farve-forklaring ul {
+    color: #808898;
+    font-size: 12px;
+    line-height: 14px;
+}
+
+.farve-forklaring ul {
+    margin: 0;
+    padding-left: 17px;
+}
+
+.farve-popup-lang {
+    width: 362px;
+}
+
+.farve-popup-lang .farve-forklaring {
+    min-height: 92px;
+}
+
+.maal-popup {
+    min-height: min(488px, calc(100dvh - 24px));
+    padding: 23px 22px;
+}
+
+.maal-popup p {
+    font-size: 14px;
+    line-height: 17px;
+    color: #262b39;
+    font-weight: 700;
+    margin-top: 45px;
+}
+
+.intro-popup {
+    padding: 23px 22px 15px;
+}
+
+.intro-popup h1 {
+    padding-right: 36px;
+}
+
+.intro-popup p {
+    color: #262b39;
+    font-size: 14px;
+    line-height: 17px;
+    font-weight: 600;
+    margin: 14px 0;
+}
+
+.intro-video {
+    background-color: #f4f7fb;
+    border-radius: 15px;
+    overflow: hidden;
+    margin: 8px -12px 0;
+}
+
+.intro-video img {
+    width: 100%;
+    height: auto;
+}
+
+.intro-tjek {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #808898;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.video-afspil {
+    width: 48px;
+    height: 48px;
+}
+
+/* A4 - 1: En byggeklods til hver jobbeskrivelse. */
+.job-popup {
+    width: 322px;
+    border-radius: 12px;
+    padding: 6px 12px 12px 18px;
+}
+
+.job-popup-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 64px;
+}
+
+.job-popup-top h2 {
+    flex: 1;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 23px;
+}
+
+.job-popup-luk {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+}
+
+.job-popup-tekst {
+    margin: 6px 6px 0 64px;
+}
+
+.job-popup-tekst p {
+    font-size: 12px;
+    line-height: 14px;
+    margin-top: 9px;
+}
+
+.reward-popup {
+    width: 378px;
+    padding: 52px 24px 34px;
+    min-height: min(418px, calc(100dvh - 24px));
+}
+
+.reward-top {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 38px;
+}
+
+.reward-top .medalje-billede {
+    flex-shrink: 0;
+}
+
+.reward-top h2 {
+    font-size: 24px;
+    line-height: 28px;
+    font-weight: 800;
+}
+
+.reward-popup p {
+    color: #262b39;
+    font-size: 16px;
+    line-height: 19px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.medalje-knap {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    text-align: center;
+}
+
+
+/* ==================================================
+   11. FÆRDIGGJORTE MÅL
+   ================================================== */
+
+.side-faerdige {
+    min-height: max(100vh, 846px);
+}
+
+.side-faerdige .sidehoved {
+    min-height: 169px;
+    padding-top: 36px;
+}
+
+.side-faerdige h1 {
+    font-size: 30px;
+    line-height: 36px;
+}
+
+.side-faerdige .info-ikon {
+    top: 16px;
+    right: 0;
+}
+
+.faerdige-maal-kort {
+    margin: 0 2px 10px;
+    padding: 14px 16px 16px;
+}
+
+.faerdige-maal-kort h3 {
+    margin-bottom: 16px;
+}
+
+.faerdigt-maal {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 11px;
+    margin: 0 0 8px;
+    border: 1px solid #c3c3c3;
+    justify-content: space-between;
+    text-align: left;
+}
+
+.faerdigt-maal .sekskant {
+    width: 21px;
+    height: 17px;
+}
+
+.faerdigt-maal:last-child {
+    margin-bottom: 0;
+}
+
+.laast-maal {
+    color: #aaa;
+}
+
+.side-faerdige .mine-maal-knapper {
+    padding-top: 45px;
+}
+
+
+/* ==================================================
+   12. SMALLE SKÆRME
    Figma-målene er til 393 px; her får mindre telefoner
    lidt plads, så overskrifter og knapper ikke klippes.
    ================================================== */
 
 @media (max-width: 370px) {
     h1 { font-size: 28px; line-height: 34px; }
+    .talent-hilsen { gap: 7px; }
+    .talent-hilsen h1 { font-size: 20px; line-height: 24px; }
+    .talent-diamant { width: 40px; height: 40px; }
+    .talent-klokke { width: 32px; height: 32px; }
+    .talent-bjaelker { gap: 5px; }
+    .talent-bjaelker p { font-size: 10px; }
+    .talent-profil-top { gap: 10px; }
+    .talent-profil h2 { font-size: 17px; }
+    .side-maal .sidehoved h1 { padding-right: 29px; }
+    .popup .info-top { gap: 10px; padding-left: 15px; }
+    .popup .info-top h1 { font-size: 26px; line-height: 30px; }
+    .popup .info-top .lang-info { width: 25px; height: 72px; }
+    .job-popup-top { padding-left: 37px; }
+    .job-popup-tekst { margin-left: 37px; }
+    .reward-top { gap: 12px; }
+    .reward-top h2 { font-size: 21px; line-height: 25px; }
+    .maal-valg { padding-left: 25px; padding-right: 31px; }
     .indhold { padding-left: 12px; padding-right: 12px; }
     .sidehoved { gap: 5px; margin-left: 0; margin-right: 0; }
     .sidehoved-tekst p { font-size: 13px; line-height: 16px; }
