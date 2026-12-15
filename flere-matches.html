@@ -14,7 +14,7 @@
 </head>
 <body>
 
-<div class="app side-flere-matches">
+<div class="app side-flere-uddannelsesmatch">
     <div class="statuslinje" aria-hidden="true"></div>
 
     <!-- TOP: Logo fra jeres Figma-fil -->
@@ -37,21 +37,21 @@
 
         <!-- AI-GENERERET AF CODEX: swipe-match-ai.js fylder sekskanterne med rangerede uddannelser. -->
         <p class="ai-profil-kilde" data-ai-profil-kilde>AI-prøvevisning</p>
-        <section class="kort smalt-kort job-kort flere-job-kort">
-            <div class="job-gruppe">
-                <div class="job-intro">
-                    <button type="button" class="job-video ikon-knap" popovertarget="introduktion" aria-label="Se introduktion"><img src="app-ikoner/02-afspil.png" alt=""></button>
+        <section class="kort smalt-kort match-kort match-kort-lang">
+            <div class="match-gruppe">
+                <div class="match-overskrift">
+                    <button type="button" class="match-video ikon-knap" popovertarget="introduktion" aria-label="Se introduktion"><img src="app-ikoner/02-afspil.png" alt=""></button>
                     <h2>Mest oplagte match</h2>
-                    <div class="job-hjaelp"><span>Tryk for detaljer</span><img src="assets/figma/haand.svg" alt=""></div>
-                    <button type="button" class="job-info ikon-knap" popovertarget="farver" aria-label="Hvad betyder farverne?"><img src="app-ikoner/03-information.png" alt=""></button>
+                    <div class="match-hjaelp"><span>Tryk for detaljer</span><img src="assets/figma/haand.svg" alt=""></div>
+                    <button type="button" class="match-info ikon-knap" popovertarget="farveforklaring" aria-label="Hvad betyder farverne?"><img src="app-ikoner/03-information.png" alt=""></button>
                 </div>
                 <div data-ai-match-gode="15"></div>
             </div>
 
-            <div class="job-gruppe">
-                <div class="job-intro kort-intro">
+            <div class="match-gruppe">
+                <div class="match-overskrift match-overskrift-kompakt">
                     <h2>Mindre oplagte match</h2>
-                    <div class="job-hjaelp"><span>Tryk for detaljer</span><img src="assets/figma/haand.svg" alt=""></div>
+                    <div class="match-hjaelp"><span>Tryk for detaljer</span><img src="assets/figma/haand.svg" alt=""></div>
                 </div>
                 <div data-ai-match-mindre="8"></div>
             </div>
@@ -65,12 +65,12 @@
 </div>
 
     <!-- AI-GENERERET AF CODEX: Hver sekskant udfylder og åbner denne pop-up. -->
-    <div id="uddannelse-ai" popover="auto" role="dialog" aria-labelledby="uddannelse-ai-titel" class="popup job-popup ai-uddannelse-popup">
-        <header class="job-popup-top">
-            <h2 id="uddannelse-ai-titel">Uddannelse</h2>
-            <button type="button" class="ikon-knap job-popup-luk" popovertarget="uddannelse-ai" popovertargetaction="hide" aria-label="Luk uddannelsesdetaljer"><img src="assets/figma/kryds.svg" alt=""></button>
+    <div id="uddannelse-detaljer" popover="auto" role="dialog" aria-labelledby="uddannelse-detaljer-titel" class="popup uddannelse-popup">
+        <header class="uddannelse-popup-top">
+            <h2 id="uddannelse-detaljer-titel">Uddannelse</h2>
+            <button type="button" class="ikon-knap uddannelse-popup-luk" popovertarget="uddannelse-detaljer" popovertargetaction="hide" aria-label="Luk uddannelsesdetaljer"><img src="assets/figma/kryds.svg" alt=""></button>
         </header>
-        <div class="job-popup-tekst">
+        <div class="uddannelse-popup-tekst">
             <p data-ai-beskrivelse></p>
             <p data-ai-match-grund></p>
             <p data-ai-match-talent></p>
@@ -78,15 +78,15 @@
         </div>
     </div>
 
-    <!-- POP-UP: Farveforklaring. Kopiér blokken og giv den et nyt id for en ny pop-up. -->
-    <div id="farver" popover="auto" role="dialog" aria-labelledby="farver-titel" class="popup info-panel farve-popup farve-popup-lang">
+    <!-- POP-UP: Farveforklaring -->
+    <div id="farveforklaring" popover="auto" role="dialog" aria-labelledby="farveforklaring-titel" class="popup info-panel farve-popup-lang">
         <header class="info-top">
             <img src="assets/figma/lang-info.png" alt="" class="lang-info">
             <div>
                 <div class="lille-overskrift">Talenter og interesser</div>
-                <h1 id="farver-titel">Hvad betyder farverne?</h1>
+                <h1 id="farveforklaring-titel">Hvad betyder farverne?</h1>
             </div>
-            <button type="button" class="luk-info ikon-knap" popovertarget="farver" popovertargetaction="hide" aria-label="Luk"><img src="assets/figma/luk-rund.png" alt=""></button>
+            <button type="button" class="luk-info ikon-knap" popovertarget="farveforklaring" popovertargetaction="hide" aria-label="Luk"><img src="assets/figma/luk-rund.png" alt=""></button>
         </header>
 
         <div class="farve-forklaringer">
@@ -161,7 +161,7 @@
             </div>
         </section>
         </div>
-        <button type="button" class="knap info-luk" popovertarget="farver" popovertargetaction="hide">LUK</button>
+        <button type="button" class="knap info-luk" popovertarget="farveforklaring" popovertargetaction="hide">LUK</button>
     </div>
 
     <!-- POP-UP: Introduktionsvideo. Kopiér blokken og giv den et nyt id for en ny pop-up. -->

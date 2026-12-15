@@ -582,7 +582,7 @@ img.kompas {
     cursor: default;
 }
 
-.intro-link {
+.intro-knap {
     display: block;
     margin: 8px 7px 21px auto;
     border: 0;
@@ -997,7 +997,7 @@ progress::-webkit-progress-value {
 
 
 /* ==================================================
-   6. RESULTAT OG JOB-/UDDANNELSESMATCHES
+   6. SWIPE-RESULTAT OG UDDANNELSESMATCH
    ================================================== */
 
 .side-resultat {
@@ -1005,7 +1005,7 @@ progress::-webkit-progress-value {
 }
 
 .side-resultat .sidehoved {
-    min-height: 204px;
+    min-height: 166px;
     padding-top: 44px;
 }
 
@@ -1014,8 +1014,8 @@ progress::-webkit-progress-value {
 }
 
 .side-resultat h1,
-.side-matches h1,
-.side-flere-matches h1 {
+.side-uddannelsesmatch h1,
+.side-flere-uddannelsesmatch h1 {
     font-size: 24px;
     line-height: 29px;
 }
@@ -1032,8 +1032,8 @@ progress::-webkit-progress-value {
 }
 
 .resultat-kort {
-    height: 314px;
     padding-top: 5px;
+    padding-bottom: 23px;
     margin-bottom: 11px;
 }
 
@@ -1044,24 +1044,16 @@ progress::-webkit-progress-value {
     position: relative;
 }
 
-/* Ringdiagrammer uden grafik: ret farver og procenter her ved behov.
-   Tallene står som almindelig HTML; JavaScript kan senere beregne procenterne. */
-.donut {
+/* JavaScript fylder ringen med farverne fra interesse- eller talentprofilen. */
+.ringdiagram {
     width: 100%;
     height: 100%;
     position: relative;
     border-radius: 50%;
+    background-color: #e4e9ef;
 }
 
-.donut-interesse {
-    background: conic-gradient(#b52e68 0% 10%, #7843b5 10% 50%, #345bc4 50% 66.67%, #185c45 66.67% 100%);
-}
-
-.donut-talent {
-    background: conic-gradient(#32c4df 0% 30%, #c47bf5 30% 50%, #09c9a8 50% 100%);
-}
-
-.donut::after {
+.ringdiagram::after {
     content: "";
     position: absolute;
     inset: 14%;
@@ -1090,7 +1082,7 @@ progress::-webkit-progress-value {
 }
 
 .resultat-kort .farver {
-    margin: 33px 8px 0 25px;
+    margin: 21px 8px 0 25px;
 }
 
 .farver span {
@@ -1117,7 +1109,7 @@ progress::-webkit-progress-value {
 
 .resultat-tekst {
     min-height: 83px;
-    padding: 20px 15px 10px;
+    padding: 20px 15px 16px;
     margin: 0 6px 0;
 }
 
@@ -1129,34 +1121,34 @@ progress::-webkit-progress-value {
     margin-top: 23px;
 }
 
-.side-matches,
-.side-flere-matches {
+.side-uddannelsesmatch,
+.side-flere-uddannelsesmatch {
     min-height: max(100vh, 1231px);
 }
 
-.side-matches .sidehoved,
-.side-flere-matches .sidehoved {
+.side-uddannelsesmatch .sidehoved,
+.side-flere-uddannelsesmatch .sidehoved {
     min-height: 174px;
     padding-top: 51px;
     gap: 11px;
 }
 
-.side-flere-matches .sidehoved {
+.side-flere-uddannelsesmatch .sidehoved {
     min-height: 176px;
 }
 
-.side-matches .sidehoved .ikon,
-.side-flere-matches .sidehoved .ikon {
+.side-uddannelsesmatch .sidehoved .ikon,
+.side-flere-uddannelsesmatch .sidehoved .ikon {
     margin-top: -10px;
 }
 
-.side-matches .sidehoved h1,
-.side-flere-matches .sidehoved h1 {
+.side-uddannelsesmatch .sidehoved h1,
+.side-flere-uddannelsesmatch .sidehoved h1 {
     max-width: 225px;
 }
 
-.side-matches .sidehoved p,
-.side-flere-matches .sidehoved p {
+.side-uddannelsesmatch .sidehoved p,
+.side-flere-uddannelsesmatch .sidehoved p {
     max-width: 260px;
     margin-top: 7px;
     color: #808898;
@@ -1198,28 +1190,28 @@ progress::-webkit-progress-value {
     margin-left: auto;
 }
 
-.job-kort {
+.match-kort {
     min-height: 547px;
     padding: 22px 14px 30px;
 }
 
-.flere-job-kort {
+.match-kort-lang {
     min-height: 900px;
 }
 
-.job-intro {
+.match-overskrift {
     position: relative;
     height: 76px;
     text-align: center;
 }
 
-.job-intro h2 {
+.match-overskrift h2 {
     font-size: 18px;
     line-height: 22px;
     font-weight: 400;
 }
 
-.job-hjaelp {
+.match-hjaelp {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1227,7 +1219,7 @@ progress::-webkit-progress-value {
     margin: 8px auto 0;
 }
 
-.job-hjaelp span {
+.match-hjaelp span {
     color: white;
     background-color: #333333;
     font-size: 12px;
@@ -1236,48 +1228,50 @@ progress::-webkit-progress-value {
     border-radius: 20px;
 }
 
-.job-hjaelp img {
+.match-hjaelp img {
     width: 22px;
     height: 22px;
 }
 
-.job-video,
-.job-info {
+.match-video,
+.match-info {
     position: absolute;
     object-fit: contain;
 }
 
-.job-video {
+.match-video {
     width: 57px;
     height: 57px;
     left: 10px;
     top: 7px;
 }
 
-.job-info {
+.match-info {
     width: 47px;
     height: 47px;
     right: 11px;
     top: 12px;
 }
 
-.hex-rakke {
+.sekskant-raekke {
     display: flex;
     justify-content: center;
     gap: 6px;
 }
 
-.hex-rakke + .hex-rakke {
+.sekskant-raekke + .sekskant-raekke {
     margin-top: -14px;
 }
 
 /* Hver sekskant er en selvstændig byggeklods.
    Baggrunden er jeres originale SVG fra Figma, teksten er HTML. */
-.job {
+.match-sekskant {
     background-color: transparent;
     border: 0;
     width: 94px;
+    max-width: calc((100% - 12px) / 3);
     height: 79px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1287,31 +1281,31 @@ progress::-webkit-progress-value {
     font-size: 10px;
     line-height: 12px;
     font-weight: 800;
+    overflow-wrap: anywhere;
+    cursor: pointer;
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
 }
 
-button.job { cursor: pointer; }
+.match-lilla { background-image: url("assets/figma/polygon27-5c3e2.svg"); }
+.match-groen { background-image: url("assets/figma/polygon29-135b6.svg"); }
+.match-blaa { background-image: url("assets/figma/polygon38-91def.svg"); }
+.match-magenta { background-image: url("assets/figma/polygon36-22787.svg"); }
 
-.job-lilla { background-image: url("assets/figma/polygon27-5c3e2.svg"); }
-.job-groen { background-image: url("assets/figma/polygon29-135b6.svg"); }
-.job-blaa { background-image: url("assets/figma/polygon38-91def.svg"); }
-.job-magenta { background-image: url("assets/figma/polygon36-22787.svg"); }
-
-.job-gruppe + .job-gruppe {
+.match-gruppe + .match-gruppe {
     margin-top: 34px;
 }
 
-.flere-job-kort .job-gruppe + .job-gruppe {
+.match-kort-lang .match-gruppe + .match-gruppe {
     margin-top: 47px;
 }
 
-.job-gruppe .job-intro.kort-intro {
+.match-gruppe .match-overskrift.match-overskrift-kompakt {
     height: 70px;
 }
 
-.job-kort .knap {
+.match-kort .knap {
     margin-top: 40px;
 }
 
@@ -1682,7 +1676,7 @@ button.job { cursor: pointer; }
     margin-bottom: 13px;
 }
 
-.maal-gruppe.sidste {
+.maal-gruppe.sidste-maal-gruppe {
     min-height: 94px;
 }
 
@@ -2284,43 +2278,6 @@ button.job { cursor: pointer; }
     margin-top: 8px;
 }
 
-/* A4 - 1: En byggeklods til hver jobbeskrivelse. */
-.job-popup {
-    width: 322px;
-    border-radius: 12px;
-    padding: 6px 12px 12px 18px;
-}
-
-.job-popup-top {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-left: 64px;
-}
-
-.job-popup-top h2 {
-    flex: 1;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 23px;
-}
-
-.job-popup-luk {
-    width: 23px;
-    height: 23px;
-    flex-shrink: 0;
-}
-
-.job-popup-tekst {
-    margin: 6px 6px 0 64px;
-}
-
-.job-popup-tekst p {
-    font-size: 12px;
-    line-height: 14px;
-    margin-top: 9px;
-}
-
 .reward-popup {
     width: 378px;
     padding: 52px 24px 34px;
@@ -2442,8 +2399,6 @@ button.job { cursor: pointer; }
     .popup .info-top { gap: 10px; padding-left: 15px; }
     .popup .info-top h1 { font-size: 26px; line-height: 30px; }
     .popup .info-top .lang-info { width: 25px; height: 72px; }
-    .job-popup-top { padding-left: 37px; }
-    .job-popup-tekst { margin-left: 37px; }
     .reward-top { gap: 12px; }
     .reward-top h2 { font-size: 21px; line-height: 25px; }
     .maal-valg { padding-left: 25px; padding-right: 31px; }
@@ -2457,9 +2412,9 @@ button.job { cursor: pointer; }
     .kategori-kort p { font-size: 11px; }
     .swipe-kort { height: 572px; }
     .swipe-knapper { padding-left: 10px; padding-right: 10px; }
-    .job { font-size: 9px; }
-    .job-info { right: 0; width: 39px; }
-    .job-video { left: 0; width: 48px; }
+    .match-sekskant { font-size: 9px; }
+    .match-info { right: 0; width: 39px; }
+    .match-video { left: 0; width: 48px; }
     .match-diagramkort .farver { column-gap: 16px; }
     .side-achievements .sidehoved .streak { font-size: 15px; }
     .spil-sti { margin-left: -12px; margin-right: -12px; }

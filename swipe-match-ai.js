@@ -1,7 +1,7 @@
 // AI-GENERERET AF CODEX – rangerer uddannelser og udfylder den fælles detalje-pop-up.
 const fremhaevedeAI = document.querySelector("[data-ai-match-gode]");
 const mindreOplagteAI = document.querySelector("[data-ai-match-mindre]");
-const popoverAI = document.querySelector("#uddannelse-ai");
+const popoverAI = document.querySelector("#uddannelse-detaljer");
 
 function interessePointAI(uddannelse) {
     const [primaer, sekundaer] = uddannelse.interesser;
@@ -37,15 +37,15 @@ function visSekskanterAI(beholder, liste, mindreOplagt) {
         const position = indeks % 5;
         if (position === 0 || position === 3) {
             raekke = document.createElement("div");
-            raekke.className = "hex-rakke";
+            raekke.className = "sekskant-raekke";
             beholder.append(raekke);
         }
 
         const knap = document.createElement("button");
         knap.type = "button";
-        knap.className = "job job-" + swipeTemaerAI[uddannelse.interesser[0]].sekskant;
+        knap.className = "match-sekskant match-" + swipeTemaerAI[uddannelse.interesser[0]].sekskant;
         knap.textContent = uddannelse.navn;
-        knap.setAttribute("popovertarget", "uddannelse-ai");
+        knap.setAttribute("popovertarget", popoverAI.id);
         knap.addEventListener("click", () => visUddannelseAI(uddannelse, mindreOplagt));
         raekke.append(knap);
     }

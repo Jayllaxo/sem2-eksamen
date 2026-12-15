@@ -93,14 +93,11 @@ function tegnRingAI(element, grupper, point) {
     for (const [id, gruppe] of Object.entries(grupper)) {
         const slut = sum ? start + point[id] / sum * 100 : 0;
         if (slut > start) {
-            farver.push(gruppe.farve + " " + start + "% " + slut + "%");
+            farver.push(gruppe.farve + " " + start + "%", gruppe.farve + " " + slut + "%");
         }
         start = slut;
     }
-    element.style.background = farver.length > 1 ? "conic-gradient(" + farver.join(", ") + ")" : "#e4e9ef";
-    if (farver.length === 1) {
-        element.style.background = Object.entries(grupper).find(([id]) => point[id] > 0)[1].farve;
-    }
+    element.style.background = farver.length ? "conic-gradient(" + farver.join(", ") + ")" : "#e4e9ef";
     element.setAttribute("aria-label", Object.entries(grupper).map(([id, gruppe]) => gruppe.navn + " " + point[id]).join(", "));
 }
 
@@ -115,6 +112,9 @@ if (talentRingAI) {
 }
 for (const tal of document.querySelectorAll("[data-ai-interesse-tal]")) {
     tal.textContent = swipeProfilAI.interesser[tal.dataset.aiInteresseTal] + " %";
+}
+for (const tal of document.querySelectorAll("[data-ai-talent-tal]")) {
+    tal.textContent = demoTalenterAI[tal.dataset.aiTalentTal].point;
 }
 
 for (const note of document.querySelectorAll("[data-ai-profil-kilde]")) {

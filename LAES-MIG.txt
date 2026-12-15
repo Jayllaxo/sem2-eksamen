@@ -2,7 +2,7 @@ PLAY YOUR TALENT – KODEVERSION 3 (Johan)
 =======================================
 
 Start med index.html i PhpStorm og åbn siden i en nyere browser.
-HTML og CSS står for layoutet. Tre små JavaScript-filer driver introduktionen,
+HTML og CSS står for layoutet. JavaScript bruges til bundmenuen, introduktionen,
 målaktiveringen og Swipe Your Talent. Projektet bruger ingen biblioteker eller build-trin.
 Designet tager udgangspunkt i Prototype (Version 3) i jeres Figma.
 Alle skrifttyper er lokale (Lato og Inter i assets/fonts/).
@@ -64,15 +64,17 @@ CSS er samlet i style.css:
   Ikonerne ligger i app-ikoner/ og assets/figma/. data-fane angiver, om siden hører
   under Talenter eller Programmer. En åben programliste fremhæver Programmer.
 - .swipe-kort, .swipe-knapper: spørgsmålskortet og de fem knapper.
+- .ringdiagram og .match-sekskant: grafen og de klikbare uddannelsesforslag.
 - .popup: størrelse og udseende på alle pop-ups.
-- # og punktum: # matcher et id; . matcher et class-navn.
+- Søg efter fx .kort for at finde en klasse i CSS. Søg efter fx #farveforklaring
+  for at finde et id. class="kort smalt-kort" giver elementet to klasser.
+  Bindestreg holder et klassenavn sammen. Mellemrum adskiller flere klasser.
 Ændr fx font-size, margin, padding, background-color og width.
 En sides særlige regler har et navn som .side-forside.
 
 Brug almindelig HTML til tekst, formularer, menupunkter og kort.
 Talentbjælkerne har width i HTML, så I kan ændre dem enkeltvis.
-De to ringdiagrammer har farveprocenter i CSS under .donut-interesse
-og .donut-talent. Fordelingen skal senere beregnes ud fra de rigtige svar.
+Ringdiagrammernes farver og værdier kommer fra swipe-profil-ai.js.
 I udviklingsstien ligger trin og streger separat.
 Flyt dem ved at ændre top og left i HTML.
 
@@ -80,7 +82,7 @@ Flyt dem ved at ændre top og left i HTML.
 ------------------------------------------------
 Uddannelsesforslagene står samlet i uddannelser-ai.js.
 Siderne matches.html og flere-matches.html bruger en fælles pop-up pr. side
-med id="uddannelse-ai". Når man klikker på en sekskant, udfylder
+med id="uddannelse-detaljer". Når man klikker på en sekskant, udfylder
 swipe-match-ai.js pop-up'en med teksten for den valgte uddannelse.
 Andre almindelige pop-ups bruger en knap med popovertarget og en HTML-blok
 med samme id. Alle id'er skal være unikke på siden.
@@ -127,7 +129,7 @@ Tag Swipe fra introduktionen for at se resultatet af jeres egne svar.
 - swipe-match-ai.js rangerer uddannelserne efter interesser. Ved lige mange
   interessepoint afgør det relevante talent i demoprofilen rækkefølgen.
   Uddannelsens sekskant åbner en fælles pop-up med tekst og et UG-link.
-- swipe-ai.css tilpasser resultatkort og pop-up til det eksisterende design.
+- swipe-ai.css tilpasser profilnoterne og uddannelses-pop-up'en.
 Demotalentprofilen har samme værdier som forsiden. Uddannelsesforslagene viser
 et vejledende match i kataloget. Læs de faktiske adgangskrav hos UG.
 
@@ -139,7 +141,7 @@ Læs filen sammen med den HTML-side, den hører til:
 - aktiver-maal.js læser ?maal= fra adressen og udfylder formularen i aktiver-maal.html.
   Eksempel: ?maal=arbejdsmiljoe finder elementet med id="arbejdsmiljoe" i skabelonen.
 
-Kommandoer og tegn i de tre filer:
+Kommandoer og tegn i JavaScript:
 - const giver et navn til et element eller en værdi. let bruges, når værdien kan skifte,
   fx når nummeret på et Swipe-udsagn skal sættes tilbage til 1.
 - = sætter en værdi. === sammenligner to værdier, og !== tjekker, om de er forskellige.
