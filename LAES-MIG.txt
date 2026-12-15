@@ -13,8 +13,8 @@ index.html                 Første forside. Introduktionen åbner oven på den.
 introduktion.js            Åbner introduktionen og husker Vis ikke igen.
 forside-med-maal.html      Forsiden efter Swipe og mål (fast demo-tilstand).
 swipe-intro.html           Introduktion til Swipe Your Talent.
-swipe.html                 Alle 30 udsagn, ét spørgsmålskort og én fælles hjælp.
-swipe.js                   Kategorier, billeder og navigation.
+swipe.html                 Udsagn, kategorier, billeder og det fælles spørgsmålskort.
+swipe.js                   Viser det aktuelle udsagn og opdaterer navigationen.
 resultat.html              Fast resultat-eksempel og redigerbart diagram.
 matches.html               Eksempler på job- og uddannelsesmatch.
 flere-matches.html          Flere matchforslag.
@@ -24,8 +24,8 @@ karriere.html              Karriere og arbejdsliv.
 personlig-udvikling.html    Personlig udvikling.
 trivsel.html               Trivsel og motivation.
 relationer.html            Relationer og samarbejde.
-aktiver-maal.html          Fælles aktiveringsside for de 20 foreslåede mål.
-aktiver-maal.js            Navne, kategorifarver og foreslåede challenges.
+aktiver-maal.html          De 20 foreslåede mål, deres challenges og den fælles formular.
+aktiver-maal.js            Finder målet og udfylder formularen.
 opret-maal.html            Tomt formular-eksempel for egendefineret mål.
 mine-maal.html             Måloversigt med links til challenges.
 faerdiggjorte-maal.html    Eksempel på afsluttede mål.
@@ -48,10 +48,11 @@ Knapper, der åbner en pop-up, er button-tags med popovertarget.
 Forsidens introduktion åbnes med JavaScript som en dialog.
 
 Sådan retter I et foreslået mål:
-- Find navnet på målet i aktiver-maal.js. Her ligger også dets challenges.
+- Find kommentaren MÅL OG CHALLENGES i aktiver-maal.html.
+  Målets navn står i span. Dets challenges står i den indrykkede liste.
 - Kategorisiden har en synlig linktekst og et link som
   aktiver-maal.html?maal=arbejdsmiljoe. Værdien efter ?maal= peger på målet
-  i aktiver-maal.js. Ret også den synlige linktekst, hvis I skifter målets navn.
+  i HTML-listen. Ret også den synlige linktekst, hvis I skifter målets navn.
 - Ret den fælles formular og skabelonen til challenge-feltet i aktiver-maal.html.
 
 CSS er samlet i style.css:
@@ -101,13 +102,50 @@ Lange pop-ups kan scrolles på en lille skærm.
 ------------------------
 Find kommentaren UDSAGN i swipe.html. Ret teksten mellem <li> og </li>.
 Rækkefølgen i listen er den rækkefølge, udsagnene vises i.
-data-kategori henviser til listen kategorier i swipe.js, hvor overskrift og billede ligger.
+data-kategori henviser til en kategori i samme HTML-skabelon.
 Spørgsmålskortet og hjælpen ligger også i swipe.html. Udseendet ligger i afsnit 5 i style.css.
 Adresseenden #spm-2 viser spørgsmål 2. JavaScript opdaterer kort og fremdrift.
 Ja, nej og ved ikke går videre, og tilbagepilen går ét spørgsmål tilbage.
 Krydset fører tilbage til swipe-intro.html. Efter sidste spørgsmål åbnes demoresultatet fra Figma.
 
-5. DETTE SKAL I SELV GØRE MED JAVASCRIPT
+5. SÅDAN LÆSER I JAVASCRIPT
+--------------------------
+Læs filen sammen med den HTML-side, den hører til:
+- introduktion.js åbner introduktionen og husker Vis ikke igen. Alt indhold står i index.html.
+- swipe.js læser udsagnene fra swipe.html og opdaterer kortet, når I går frem eller tilbage.
+- aktiver-maal.js læser ?maal= fra adressen og udfylder formularen i aktiver-maal.html.
+  Eksempel: ?maal=arbejdsmiljoe finder elementet med id="arbejdsmiljoe" i skabelonen.
+
+Kommandoer og tegn i de tre filer:
+- const giver et navn til et element eller en værdi. let bruges, når værdien kan skifte,
+  fx når nummeret på et Swipe-udsagn skal sættes tilbage til 1.
+- = sætter en værdi. === sammenligner to værdier, og !== tjekker, om de er forskellige.
+  ! betyder "ikke", && betyder "og", og || bruges til at vælge en standardværdi.
+  betingelse ? A : B vælger A, hvis betingelsen passer, ellers B.
+- function samler koden til en opgave. visSporgsmaal() kører fx funktionen med det navn.
+  () => { ... } er en kort måde at skrive en funktion på.
+- if kører koden i klammerne, hvis betingelsen passer. else dækker det andet tilfælde.
+  try forsøger at køre koden. catch bruges her, hvis browseren blokerer adgangen til lager.
+- querySelector("#maal-navn") finder det første HTML-element med id'et maal-navn.
+  querySelectorAll(".swipe-svar") finder alle elementer med klassen swipe-svar.
+  getElementById finder et bestemt id, og closest går opad til det nærmeste match.
+- Number omdanner tekst til et tal. replace udskifter et stykke tekst, fx "#spm-"
+  med en tom tekst. trim fjerner ekstra mellemrum før og efter et udsagn.
+  length tæller elementerne i en liste. [0] vælger det første element.
+- En <template> indeholder HTML, som browseren holder skjult. .content læser dens indhold,
+  og dataset læser fx data-kategori som .dataset.kategori.
+- textContent ændrer synlig tekst, value ændrer værdien i et felt, src skifter et billede,
+  og href ændrer, hvor et link fører hen. setAttribute ændrer en attribut som aria-label.
+- classList.toggle slår en CSS-klasse til eller fra. hidden styrer, om et element er skjult.
+- forEach udfører samme opgave for hvert element i en liste. Ved mål kopierer
+  cloneNode(true) skabelonen til et challenge-felt, og before indsætter kopien.
+- addEventListener reagerer på fx et klik, en ændring af et flueben eller et nyt #spm-nummer.
+  showModal åbner introduktionen og holder fokus i dialogen, indtil den lukkes.
+- getItem læser et valg fra browserens lager, og setItem gemmer det. localStorage husker
+  Vis ikke igen mellem besøg, og sessionStorage husker lukningen i den nuværende fane.
+- defer på <script> får browseren til at vente med at køre JavaScript, til HTML er læst.
+
+6. DETTE SKAL I SELV GØRE MED JAVASCRIPT
 ----------------------------------------
 - Rigtigt swipe med fingeren, registrering og genbrug af svar fra Swipe.
 - Beregning af interesseprofil og personlige jobforslag.

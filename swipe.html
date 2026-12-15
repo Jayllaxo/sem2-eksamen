@@ -15,9 +15,23 @@
     <main class="indhold">
         <noscript><p>Slå JavaScript til for at åbne Swipe Your Talent.</p></noscript>
         <!-- UDSAGN: Ret teksten i li-elementerne her. Rækkefølgen er den, brugeren ser.
-             data-kategori peger på en kategori og et billede i swipe.js.
+             data-kategori peger på en kategori i samme skabelon.
              Listen ligger i en template, så kun det aktuelle udsagn vises på kortet. -->
-        <template id="swipe-udsagn">
+        <template id="swipe-indhold">
+            <!-- KATEGORIER: Hver kategori har en overskrift og et billede. -->
+            <ul>
+                <li id="sociale-relationer" data-billede="sociale-relationer.png">Sociale relationer og fællesskaber</li>
+                <li id="kreativitet" data-billede="kreativitet.png">Kreativitet og ideudvikling</li>
+                <li id="problemloesning" data-billede="problemloesning.png">Problemløsning og fordybelse</li>
+                <li id="omsorg" data-billede="omsorg.png">Omsorg og hjælp</li>
+                <li id="struktur" data-billede="struktur.png">Struktur og organisering</li>
+                <li id="praktisk-arbejde" data-billede="praktisk-arbejde.png">Praktisk arbejde og aktivitet</li>
+                <li id="laering" data-billede="laering.png">Læring og udvikling</li>
+                <li id="ledelse" data-billede="ledelse.png">Ledelse og indflydelse</li>
+                <li id="konkurrence" data-billede="konkurrence.png">Konkurrence og resultater</li>
+                <li id="frihed" data-billede="frihed.png">Frihed og selvstændighed</li>
+            </ul>
+
             <ol>
                 <li data-kategori="sociale-relationer">Jeg bliver glad af at tilbringe tid sammen med min familie.</li>
                 <li data-kategori="kreativitet">Jeg kan godt lide at omsætte mine idéer til virkelighed.</li>

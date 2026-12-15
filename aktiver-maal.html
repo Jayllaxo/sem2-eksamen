@@ -9,6 +9,107 @@
 </head>
 <body>
 
+    <!-- MÅL OG CHALLENGES: Ret navnene i span og forslagene i de indrykkede lister.
+         Målets id skal være det samme som værdien efter ?maal= på kategorisiden.
+         data-kategori er sidens filnavn uden .html. data-raekker er feltets højde. -->
+    <template id="maal-liste">
+        <ul data-kategori="uddannelse" data-farve="blaa">
+            <li id="passende-uddannelse">
+                <span>Find en uddannelse, der passer til mig.</span>
+                <ul>
+                    <li data-raekker="4">Udvælg tre talenter fra din talentprofil, som du gerne vil bruge på din fremtidige uddannelse.</li>
+                    <li data-raekker="4">Skriv fem aktiviteter eller emner, som du finder spændende og nyder at beskæftige dig med.</li>
+                    <li data-raekker="5">Tag Swipe your talent testen og svar på forskellige arbejdsopgaver og faglige aktiviteter for at blive klogere på dine præferencer.</li>
+                </ul>
+            </li>
+            <li id="videreuddannelse">
+                <span>Undersøg mine muligheder for videreuddannelse.</span>
+            </li>
+            <li id="uddannelsesmuligheder">
+                <span>Udforsk mine uddannelsesmuligheder.</span>
+            </li>
+            <li id="overgang-til-arbejdsliv">
+                <span>Forbered mig på overgangen fra studie til arbejdsliv.</span>
+            </li>
+        </ul>
+        <ul data-kategori="karriere" data-farve="orange">
+            <li id="job-der-matcher">
+                <span>Find et job, der matcher mine talenter.</span>
+                <ul>
+                    <li data-raekker="3">Tag Swipe Your Talent testen og bliv klogere på dine interesser.</li>
+                    <li data-raekker="3">Sammenlign dine talenter og interesser med kompetencerne i et jobopslag.</li>
+                    <li data-raekker="3">Fremhæv dine talenter og personlige styrker i dit CV.</li>
+                </ul>
+            </li>
+            <li id="arbejdsmiljoe">
+                <span>Find ud af, hvilket arbejdsmiljø jeg trives bedst i.</span>
+            </li>
+            <li id="motivation-i-arbejdslivet">
+                <span>Find ud af, hvad der motiverer mig i mit arbejdsliv.</span>
+            </li>
+            <li id="energi-paa-arbejdet">
+                <span>Bliv klogere på, hvad der giver og dræner min energi på arbejdet.</span>
+            </li>
+        </ul>
+        <ul data-kategori="personlig-udvikling" data-farve="lilla">
+            <li id="saet-ord-paa-styrker">
+                <span>Lær at sætte ord på mine styrker.</span>
+                <ul>
+                    <li data-raekker="4">Udvælg tre af dine talenter fra din talentprofil, og beskriv med dine egne ord, hvad de betyder for dig.</li>
+                    <li data-raekker="3">Spørg to personer, der kender dig godt, hvilke styrker de ser hos dig.</li>
+                    <li data-raekker="4">Beskriv en konkret situation, hvor du har brugt en af dine styrker, og hvilken forskel den gjorde.</li>
+                </ul>
+            </li>
+            <li id="brug-mine-talenter">
+                <span>Lær at anvende mine talenter i praksis.</span>
+            </li>
+            <li id="udvikl-kompetencer">
+                <span>Identificér de kompetencer, jeg gerne vil udvikle.</span>
+            </li>
+            <li id="tag-imod-feedback">
+                <span>Bliv bedre til at tage imod feedback.</span>
+            </li>
+        </ul>
+        <ul data-kategori="trivsel" data-farve="groen">
+            <li id="bedre-balance">
+                <span>Skab en bedre balance mellem studie, arbejde og fritid.</span>
+            </li>
+            <li id="find-min-energi">
+                <span>Find ud af, hvad der giver mig energi.</span>
+                <ul>
+                    <li data-raekker="4">Find tre arbejdsopgaver fra tidligere jobs eller uddannelse, som du har glædet dig til at udføre.</li>
+                    <li data-raekker="3">Sammenlign dine valgte arbejdsopgaver med dine toptalenter fra Play Your Talent.</li>
+                    <li data-raekker="4">Sammensæt en arbejdsdag med fem arbejdsopgaver, som du gerne vil have fylder mere i dit fremtidige arbejdsliv.</li>
+                </ul>
+            </li>
+            <li id="find-min-motivation">
+                <span>Find ud af, hvad der motiverer mig.</span>
+            </li>
+            <li id="kom-i-gang">
+                <span>Bliv bedre til at komme i gang med mine opgaver.</span>
+            </li>
+        </ul>
+        <ul data-kategori="relationer" data-farve="lilla">
+            <li id="haandter-konflikter">
+                <span>Bliv bedre til at håndtere konflikter.</span>
+                <ul>
+                    <li data-raekker="4">Gennemgå din talentprofil, og identificér tre kompetencer, du allerede mestrer, og tre, du gerne vil blive bedre til.</li>
+                    <li data-raekker="4">Find et jobopslag, der interesserer dig, og identificér de kompetencer, du mangler eller gerne vil styrke.</li>
+                    <li data-raekker="4">Udvælg tre kompetencer, du gerne vil udvikle, og beskriv, hvordan de kan hjælpe dig i dit fremtidige arbejdsliv.</li>
+                </ul>
+            </li>
+            <li id="rolle-i-team">
+                <span>Find min naturlige rolle i et team.</span>
+            </li>
+            <li id="forskellige-personligheder">
+                <span>Lær at samarbejde med forskellige personligheder.</span>
+            </li>
+            <li id="andres-styrker">
+                <span>Lær at forstå og anerkende andres styrker.</span>
+            </li>
+        </ul>
+    </template>
+
 <div class="app side-aktiver" id="aktiver-side">
 
     <!-- TOP: Logo fra jeres Figma-fil -->

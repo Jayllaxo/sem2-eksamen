@@ -1,10 +1,11 @@
+// # efterfølges af det id, som elementet har i index.html.
 const introduktion = document.querySelector("#introduktion");
 const aabnIntroduktion = document.querySelector("#aabn-introduktion");
 const skjulIntroduktion = document.querySelector("#skjul-introduktion");
 const skjulNoegle = "pyt-skjul-introduktion";
 const setNoegle = "pyt-introduktion-set";
 
-// Vis dialogen ved første besøg i fanen. Den kan altid åbnes fra forsiden.
+// localStorage husker valget mellem besøg. sessionStorage gælder for den aktuelle fane.
 let setIFanen = false;
 try {
     skjulIntroduktion.checked = localStorage.getItem(skjulNoegle) === "ja";
@@ -13,32 +14,28 @@ try {
     // Hvis browseren blokerer lageret, kan dialogen stadig åbnes og lukkes.
 }
 
-aabnIntroduktion.addEventListener("click", () => {
-    introduktion.showModal();
-});
+// addEventListener kører funktionen, når brugeren klikker på knappen.
+aabnIntroduktion.addEventListener("click", () => introduktion.showModal());
 
 introduktion.addEventListener("close", () => {
     aabnIntroduktion.focus({ preventScroll: true });
     try {
         sessionStorage.setItem(setNoegle, "ja");
     } catch {
-        // Valget om lukning kan ikke huskes mellem sidebesøg.
+        // Uden lager kan browseren ikke huske lukningen.
     }
 });
 
-// Afkrydsningen huskes, også når appen åbnes i en ny fane.
 skjulIntroduktion.addEventListener("change", () => {
     try {
-        if (skjulIntroduktion.checked) {
-            localStorage.setItem(skjulNoegle, "ja");
-        } else {
-            localStorage.removeItem(skjulNoegle);
-        }
+        const valg = skjulIntroduktion.checked ? "ja" : "nej";
+        localStorage.setItem(skjulNoegle, valg);
     } catch {
-        // Afkrydsningen fungerer kun frem til næste besøg, hvis lageret er slået fra.
+        // Uden lager kan browseren ikke huske fluebenet.
     }
 });
 
+// ! betyder "ikke", og && betyder "og": Åbn kun, hvis begge udsagn passer.
 if (!setIFanen && !skjulIntroduktion.checked) {
     introduktion.showModal();
 }
