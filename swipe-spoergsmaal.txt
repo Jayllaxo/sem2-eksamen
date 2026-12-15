@@ -1,4 +1,4 @@
-Spørgsmål fra Figma – original reference. Den aktive quiz redigeres i quiz.js.
+Spørgsmål fra Figma – original reference. De aktive Swipe-spørgsmål redigeres i swipe.js.
 
 1. Sociale relationer og fællesskaber
 Jeg bliver glad af at tilbringe tid sammen med min familie.

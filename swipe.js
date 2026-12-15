@@ -12,7 +12,7 @@ const kategorier = {
     "frihed": { navn: "Frihed og selvstændighed", billede: "frihed.png" },
 };
 
-// SPØRGSMÅL: Rækkefølgen her bestemmer rækkefølgen i quizzen.
+// SPØRGSMÅL: Rækkefølgen her bestemmer rækkefølgen i Swipe Your Talent.
 const sporgsmaal = [
     { kategori: "sociale-relationer", tekst: "Jeg bliver glad af at tilbringe tid sammen med min familie." },
     { kategori: "kreativitet", tekst: "Jeg kan godt lide at omsætte mine idéer til virkelighed." },
@@ -46,14 +46,14 @@ const sporgsmaal = [
     { kategori: "frihed", tekst: "Jeg kan godt lide, at mine dage er forskellige." },
 ];
 
-const quizTrin = document.querySelector("#quiz-trin");
-const fremdrift = document.querySelector(".quiz-fremdrift progress");
-const fremdriftTekst = document.querySelector(".quiz-fremdrift span");
-const overskrift = document.querySelector(".quiz-kategori");
-const billede = document.querySelector(".quiz-billede");
-const udsagn = document.querySelector(".quiz-sporgsmaal");
+const swipeTrin = document.querySelector("#swipe-trin");
+const fremdrift = document.querySelector(".swipe-fremdrift progress");
+const fremdriftTekst = document.querySelector(".swipe-fremdrift span");
+const overskrift = document.querySelector(".swipe-kategori");
+const billede = document.querySelector(".swipe-billede");
+const udsagn = document.querySelector(".swipe-sporgsmaal");
 const forrige = document.querySelector("#forrige-sporgsmaal");
-const svar = document.querySelectorAll(".quiz-svar");
+const svar = document.querySelectorAll(".swipe-svar");
 
 function visSporgsmaal() {
     // #spm-2 betyder spørgsmål 2. Adressen lader browserens Tilbage-knap virke.
@@ -69,23 +69,23 @@ function visSporgsmaal() {
     billede.src = "assets/figma/" + kategori.billede;
     udsagn.textContent = aktuelt.tekst;
     // To illustrationer har særskilte størrelser i style.css.
-    quizTrin.classList.toggle("quiz-to", aktuelt.kategori === "kreativitet");
-    quizTrin.classList.toggle("quiz-tre", aktuelt.kategori === "problemloesning");
+    swipeTrin.classList.toggle("swipe-to", aktuelt.kategori === "kreativitet");
+    swipeTrin.classList.toggle("swipe-tre", aktuelt.kategori === "problemloesning");
 
     fremdrift.max = sporgsmaal.length;
     fremdrift.value = nummer;
     fremdriftTekst.textContent = nummer + " af " + sporgsmaal.length;
     fremdrift.setAttribute("aria-label", "Spørgsmål " + fremdriftTekst.textContent);
 
-    forrige.href = nummer === 1 ? "swipe.html" : "#spm-" + (nummer - 1);
-    forrige.setAttribute("aria-label", nummer === 1 ? "Tilbage til quizintroduktion" : "Forrige spørgsmål");
+    forrige.href = nummer === 1 ? "swipe-intro.html" : "#spm-" + (nummer - 1);
+    forrige.setAttribute("aria-label", nummer === 1 ? "Tilbage til introduktionen" : "Forrige spørgsmål");
 
     // Alle tre svar går videre. Efter sidste spørgsmål åbnes demoresultatet.
     const naeste = nummer === sporgsmaal.length ? "resultat.html" : "#spm-" + (nummer + 1);
     svar.forEach((link) => {
         link.href = naeste;
     });
-    quizTrin.hidden = false;
+    swipeTrin.hidden = false;
 }
 
 window.addEventListener("hashchange", visSporgsmaal);

@@ -3,7 +3,7 @@ PLAY YOUR TALENT – KODEVERSION 3 (Johan)
 
 Start med index.html i PhpStorm og åbn siden i en nyere browser.
 HTML og CSS står for layoutet. Tre små JavaScript-filer driver introduktionen,
-målaktiveringen og quizzen. Projektet bruger ingen biblioteker eller build-trin.
+målaktiveringen og Swipe Your Talent. Projektet bruger ingen biblioteker eller build-trin.
 Designet tager udgangspunkt i Prototype (Version 3) i jeres Figma.
 Alle skrifttyper er lokale (Lato og Inter i assets/fonts/).
 
@@ -11,10 +11,10 @@ Alle skrifttyper er lokale (Lato og Inter i assets/fonts/).
 -------------------
 index.html                 Første forside. Introduktionen åbner oven på den.
 introduktion.js            Åbner introduktionen og husker Vis ikke igen.
-forside-med-maal.html      Forsiden efter quiz/mål (fast demo-tilstand).
-swipe.html                 Introduktion til Swipe Your Talent.
-quiz.html                  Ét quizkort og én fælles hjælp.
-quiz.js                    Kategorier, billeder, alle 30 spørgsmål og navigation.
+forside-med-maal.html      Forsiden efter Swipe og mål (fast demo-tilstand).
+swipe-intro.html           Introduktion til Swipe Your Talent.
+swipe.html                 Ét spørgsmålskort og én fælles hjælp.
+swipe.js                   Kategorier, billeder, alle 30 spørgsmål og navigation.
 resultat.html              Fast resultat-eksempel og redigerbart diagram.
 matches.html               Eksempler på job- og uddannelsesmatch.
 flere-matches.html          Flere matchforslag.
@@ -36,7 +36,7 @@ challenges-...-2.html      Tomme byggeklodser til to andre mål.
 udviklingssti.html         Sti og samlet progression.
 achievements.html          Medaljer, progression og Målknuseren-pop-up.
 style.css                  CSS til alle sider, i 12 nummererede afsnit.
-quiz-spoergsmaal.txt        Oprindelig reference fra Figma. Ret quizzen i quiz.js.
+swipe-spoergsmaal.txt       Oprindelig reference fra Figma. Ret spørgsmålene i swipe.js.
 assets/figma/              Illustrationer, ikoner og former fra Figma.
 app-ikoner/                Jeres eksisterende ikoner.
 
@@ -59,7 +59,7 @@ CSS er samlet i style.css:
 - .kort: fælles udseende på kort.
 - .knap: fælles mørk knap.
 - .bundmenu og .menu-punkt: de fem lige brede navigationsfelter.
-- .quiz-kort, .quiz-knapper: alle quizkort og de samme fem knapper.
+- .swipe-kort, .swipe-knapper: spørgsmålskortet og de fem knapper.
 - .popup: størrelse og udseende på alle pop-ups.
 - # og punktum: # matcher et id; . matcher et class-navn.
 Ændr fx font-size, margin, padding, background-color og width.
@@ -84,7 +84,7 @@ tekst og farve. Skift også popovertarget på LUK-knappen, og id/aria-labelledby
 på pop-up-overskriften, så de passer. Alle id'er skal være unikke på siden.
 
 Andre pop-ups:
-- Quizhjælp: åbnes med i-knappen på alle 30 spørgsmål; samme pop-up.
+- Hjælp til Swipe: åbnes med i-knappen på alle 30 spørgsmål; samme pop-up.
 - Talenter og interesser: i-knappen på matchoversigterne.
 - Mine talenter (fire farver): i-knapper på målkategorier og færdige mål.
 - Målbeskrivelse: i-knappen på forsiden og Mine mål.
@@ -98,18 +98,18 @@ Andre pop-ups:
 De almindelige pop-ups lukkes med LUK/kryds, ved klik udenfor eller Escape.
 Lange pop-ups kan scrolles på en lille skærm.
 
-4. QUIZZEN – ÉT FÆLLES KORT
+4. SWIPE YOUR TALENT – ÉT FÆLLES KORT
 ------------------------
-Ret teksten og rækkefølgen i listen sporgsmaal i quiz.js.
+Ret teksten og rækkefølgen i listen sporgsmaal i swipe.js.
 Listen kategorier i samme fil bestemmer overskrift og billede for hver kategori.
-Quizkortet og hjælpen ligger i quiz.html. Udseendet ligger i afsnit 5 i style.css.
+Spørgsmålskortet og hjælpen ligger i swipe.html. Udseendet ligger i afsnit 5 i style.css.
 Adresseenden #spm-2 viser spørgsmål 2. JavaScript opdaterer kort og fremdrift.
 Ja, nej og ved ikke går videre, og tilbagepilen går ét spørgsmål tilbage.
-X fører til swipe-introen. Efter sidste spørgsmål åbnes demoresultatet fra Figma.
+Krydset fører tilbage til swipe-intro.html. Efter sidste spørgsmål åbnes demoresultatet fra Figma.
 
 5. DETTE SKAL I SELV GØRE MED JAVASCRIPT
 ----------------------------------------
-- Rigtigt swipe med fingeren, registrering og genbrug af quizsvar.
+- Rigtigt swipe med fingeren, registrering og genbrug af svar fra Swipe.
 - Beregning af interesseprofil og personlige jobforslag.
 - Gemme, hente og slette mål, tilføje/fjerne challenges, datoer og indstillinger.
 - Gøre måloversigter og forsidens før/efter-tilstand dynamiske.
@@ -119,7 +119,7 @@ X fører til swipe-introen. Efter sidste spørgsmål åbnes demoresultatet fra F
 - Videoer: indsæt jeres video-URL. HTML kan afspille en video uden JS.
 
 De faktisk viste Figma-sider og eksempler er forbundet.
-Introduktionens visningsvalg gemmes i browseren. Mål og quizsvar er stadig demo.
+Introduktionens visningsvalg gemmes i browseren. Mål og svar fra Swipe er stadig demo.
 De øvrige appfaner er ikke udviklet i denne prototype.
 Dato- og tidsfelter er ægte HTML-felter, så deres visning kan variere
 fra browser til browser. Der er ikke iPhone-tid eller batteribjælke i toppen.

@@ -1,6 +1,6 @@
 /* ==================================================
    1. SKRIFTTYPER OG FARVER
-   Designmanualen: Lato. Quizteksten bruger Inter
+   Designmanualen: Lato. Spørgsmålene i Swipe bruger Inter
    som i Prototype (Version 3).
    ================================================== */
 
@@ -589,27 +589,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     min-height: 50px;
 }
 
-.side-swipe {
+.side-swipe-intro {
     min-height: max(100vh, 799px);
 }
 
-.side-swipe .sidehoved {
+.side-swipe-intro .sidehoved {
     min-height: 199px;
     padding-top: 24px;
     gap: 10px;
 }
 
-.side-swipe .sidehoved-tekst p {
+.side-swipe-intro .sidehoved-tekst p {
     color: #808898;
     max-width: 260px;
     margin-top: 6px;
 }
 
-.side-swipe .lille-overskrift {
+.side-swipe-intro .lille-overskrift {
     color: #808898;
 }
 
-.side-swipe .ikon {
+.side-swipe-intro .ikon {
     margin-top: 10px;
 }
 
@@ -627,16 +627,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     object-fit: contain;
 }
 
-.side-swipe .start-knap {
+.side-swipe-intro .start-knap {
     margin-top: 84px;
 }
 
 
 /* ==================================================
-   5. QUIZKORT OG FORKLARING
+   5. SWIPE YOUR TALENT OG HJÆLP
    ================================================== */
 
-.side-quiz {
+.side-swipe {
     min-height: max(100vh, 799px);
 }
 
@@ -670,18 +670,18 @@ progress::-webkit-progress-value {
     border-radius: 4px 0 0 4px;
 }
 
-/* Samme kortstørrelse og knapbjælke hele quizzen igennem. */
-.side-quiz .indhold {
+/* Samme kortstørrelse og knapbjælke igennem Swipe Your Talent. */
+.side-swipe .indhold {
     padding-top: 1px;
 }
 
-.quiz-fremdrift {
+.swipe-fremdrift {
     width: 270px;
     max-width: 100%;
     margin: 24px auto 18px;
 }
 
-.quiz-kort {
+.swipe-kort {
     width: 315px;
     max-width: 100%;
     height: 572px;
@@ -692,7 +692,7 @@ progress::-webkit-progress-value {
     position: relative;
 }
 
-.quiz-kategori {
+.swipe-kategori {
     padding: 25px 30px 0;
     font-size: 16px;
     line-height: 19px;
@@ -701,7 +701,7 @@ progress::-webkit-progress-value {
     color: #262b39;
 }
 
-.quiz-luk {
+.swipe-luk {
     position: absolute;
     top: 5px;
     right: 5px;
@@ -709,7 +709,7 @@ progress::-webkit-progress-value {
     height: 25px;
 }
 
-.quiz-illustration {
+.swipe-illustration {
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -717,7 +717,7 @@ progress::-webkit-progress-value {
     margin-top: 41px;
 }
 
-.quiz-billede {
+.swipe-billede {
     width: 387px;
     height: 258px;
     max-width: calc(100vw - 6px);
@@ -726,19 +726,19 @@ progress::-webkit-progress-value {
 }
 
 /* De forskellige illustrationer kan justeres individuelt. */
-.quiz-to .quiz-billede {
+.swipe-to .swipe-billede {
     width: 357px;
     height: 238px;
     margin-top: 5px;
 }
 
-.quiz-tre .quiz-billede {
+.swipe-tre .swipe-billede {
     width: 351px;
     height: 234px;
     margin-top: 10px;
 }
 
-.quiz-sporgsmaal {
+.swipe-sporgsmaal {
     width: 280px;
     max-width: calc(100% - 24px);
     margin: 41px auto 0;
@@ -749,11 +749,11 @@ progress::-webkit-progress-value {
     font-weight: 400;
 }
 
-.quiz-tre .quiz-sporgsmaal {
+.swipe-tre .swipe-sporgsmaal {
     font-weight: 700;
 }
 
-.quiz-knapper {
+.swipe-knapper {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -802,12 +802,12 @@ progress::-webkit-progress-value {
     background-color: #70ff98;
 }
 
-.svar-knap .info-quiz {
+.svar-knap .info-swipe {
     width: 38px;
     height: 38px;
 }
 
-/* Quizhjælpen er en rigtig pop-up, der åbnes på samme side. */
+/* Hjælpen til Swipe er en rigtig pop-up, der åbnes på samme side. */
 .info-panel {
     width: 374px;
     background-color: #f4f7fb;
@@ -2378,8 +2378,8 @@ button.job { cursor: pointer; }
     .kategori-kort { gap: 9px; padding-left: 14px; padding-right: 12px; }
     .kategori-kort h2 { font-size: 16px; }
     .kategori-kort p { font-size: 11px; }
-    .quiz-kort { height: 572px; }
-    .quiz-knapper { padding-left: 10px; padding-right: 10px; }
+    .swipe-kort { height: 572px; }
+    .swipe-knapper { padding-left: 10px; padding-right: 10px; }
     .job { font-size: 9px; }
     .job-info { right: 0; width: 39px; }
     .job-video { left: 0; width: 48px; }
