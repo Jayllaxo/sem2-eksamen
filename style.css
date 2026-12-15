@@ -222,6 +222,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     overflow: hidden;
 }
 
+/* PNG'en har lidt mere gennemsigtig luft i bunden. Flyt motivet ned til midten. */
+img.kompas {
+    transform: translateY(4.5%);
+}
+
 .rundt-ikon img.kompas {
     width: 108px;
     height: 72px;
@@ -355,10 +360,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     font-weight: 700;
 }
 
-.program-punkt img {
+.program-punkt > img,
+.program-kompas {
     width: 18px;
     height: 18px;
+    flex-shrink: 0;
     object-fit: contain;
+}
+
+.program-kompas {
+    --kompas-synlighed: 1;
 }
 
 .program-punkt[aria-disabled="true"] {

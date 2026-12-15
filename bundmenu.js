@@ -5,7 +5,7 @@ const bundmenu = document.querySelector(".bundmenu");
 bundmenu.innerHTML = `
     <nav class="menu-punkter" aria-label="Hovedmenu">
         <a class="menu-punkt menu-talenter" href="index.html">
-            <span class="menu-kompas"><img src="assets/figma/kompas.png" alt=""></span>
+            <span class="menu-kompas"><img class="kompas" src="assets/figma/kompas.png" alt=""></span>
             <span>Talenter</span>
         </a>
         <button type="button" class="menu-punkt menu-programmer" popovertarget="programmer-menu">
@@ -29,7 +29,8 @@ bundmenu.innerHTML = `
     <!-- PROGRAMLISTE: Links kan åbne en side. De to inaktive punkter er almindelig tekst. -->
     <nav id="programmer-menu" class="programmer-menu" popover="auto" aria-label="Programmer">
         <a class="program-punkt" href="swipe-intro.html">
-            <img src="assets/figma/talent-kompas.png" alt="">Swipe Your Talent
+            <span class="menu-kompas program-kompas"><img class="kompas" src="assets/figma/kompas.png" alt=""></span>
+            Swipe Your Talent
         </a>
         <a class="program-punkt" href="maal.html">
             <img src="assets/figma/maal-ikon.png" alt="">Mål
