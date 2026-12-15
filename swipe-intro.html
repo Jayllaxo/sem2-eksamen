@@ -6,6 +6,8 @@
     <title>Introduktion til Swipe Your Talent – Play Your Talent</title>
     <link rel="stylesheet" href="style.css">
     <script src="bundmenu.js" defer></script>
+    <!-- AI-GENERERET AF CODEX: Lokalt forsøg med Swipe-svar og uddannelsesmatch. -->
+    <script src="swipe-profil-ai.js" defer></script>
 </head>
 <body>
 
@@ -30,12 +32,15 @@
             </div>
         </header>
 
-        <!-- PLADS TIL VIDEO: Tilføj video senere -->
+        <!-- INTROVIDEO: Læg jeres MP4 i assets, og sæt src="assets/swipe-intro.mp4" på video-tagget. -->
         <section class="kort video-boks">
-            <button type="button" class="video-afspil ikon-knap" popovertarget="introduktion" aria-label="Se introduktion"><img src="app-ikoner/02-afspil.png" alt=""></button>
+            <video controls playsinline preload="metadata" aria-label="Introduktionsvideo til Swipe Your Talent">
+                Din browser kan ikke afspille videoen.
+            </video>
+            <p class="video-pladsholder">Introvideo</p>
         </section>
 
-        <a class="knap start-knap" href="swipe.html#spm-1">Start din interesserejse <img src="assets/figma/hvid-pil.png" alt="" class="pil"></a>
+        <a class="knap start-knap" href="swipe.html#spm-1" data-ai-swipe-start>Start din interesserejse <img src="assets/figma/hvid-pil.png" alt="" class="pil"></a>
 
     </main>
 
@@ -43,21 +48,6 @@
     <footer class="bundmenu" data-fane="programmer"></footer>
 
 </div>
-
-    <!-- POP-UP: Introduktionsvideo. Kopiér blokken og giv den et nyt id for en ny pop-up. -->
-    <div id="introduktion" popover="auto" role="dialog" aria-labelledby="introduktion-titel" class="popup intro-popup">
-        <button type="button" class="popup-luk ikon-knap" popovertarget="introduktion" popovertargetaction="hide" aria-label="Luk"><img src="assets/figma/luk-rund.png" alt=""></button>
-        <div class="lille-overskrift">Se intro video</div>
-        <h1 id="introduktion-titel">Introduktion</h1>
-        <p>Du har nu taget din første talenttest og fået et resultat der giver dig en fornemmelse af hvad der giver og hvad der dræner din energi.</p>
-        <p><strong>Swipe Your Talent</strong><br>Du kan nu tage Swipe Your Talent testen og få en guideline til hvad du interesserer dig for og dermed hvilken karriere eller uddannelsesvej du skal gå.</p>
-        <p><strong>Mål</strong><br>Sæt dine egne mål eller vælg nogle af de prædefinerede mål, for at udvikle på dine svagheder eller styrker. Kun du sætter grænsen for din egen udvikling.</p>
-        <!-- Figma viser et videobillede. Erstat billedet med jeres video/iframe, når URL'en er klar. -->
-        <div class="intro-video">
-            <img src="assets/figma/intro-video.png" alt="Intro til appens programmer – videoforhåndsvisning">
-        </div>
-        <label class="intro-tjek"><input type="checkbox"> Vis ikke igen</label>
-    </div>
 
 </body>
 </html>

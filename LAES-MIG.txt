@@ -15,9 +15,9 @@ forside-med-maal.html      Forsiden efter Swipe og mål (fast demo-tilstand).
 swipe-intro.html           Introduktion til Swipe Your Talent.
 swipe.html                 Udsagn, kategorier, billeder og det fælles spørgsmålskort.
 swipe.js                   Viser det aktuelle udsagn og opdaterer navigationen.
-resultat.html              Fast resultat-eksempel og redigerbart diagram.
-matches.html               Eksempler på job- og uddannelsesmatch.
-flere-matches.html          Flere matchforslag.
+resultat.html              Swipe-resultat med diagram og en kort profiltekst.
+matches.html               5 mest oplagte og 3 mindre oplagte uddannelsesmatch.
+flere-matches.html         15 mest oplagte og 8 mindre oplagte uddannelsesmatch.
 maal.html                  Fem målkategorier med fungerende links.
 uddannelse.html            Uddannelse og fremtid.
 karriere.html              Karriere og arbejdsliv.
@@ -78,14 +78,12 @@ Flyt dem ved at ændre top og left i HTML.
 
 3. POP-UPS: SÅDAN LAVER I EN TIL ET NYT FORSLAG
 ------------------------------------------------
-Eksemplet Multimediedesigner ligger på matches.html og flere-matches.html.
-Find knappen med popovertarget="multimediedesign".
-Find pop-up-blokken længere nede på samme HTML-side med
-id="multimediedesign" og popover="auto".
-
-Kopiér hele blokken og knappen, skift id'et begge steder, og ret titel,
-tekst og farve. Skift også popovertarget på LUK-knappen, og id/aria-labelledby
-på pop-up-overskriften, så de passer. Alle id'er skal være unikke på siden.
+Uddannelsesforslagene står samlet i uddannelser-ai.js.
+Siderne matches.html og flere-matches.html bruger en fælles pop-up pr. side
+med id="uddannelse-ai". Når man klikker på en sekskant, udfylder
+swipe-match-ai.js pop-up'en med teksten for den valgte uddannelse.
+Andre almindelige pop-ups bruger en knap med popovertarget og en HTML-blok
+med samme id. Alle id'er skal være unikke på siden.
 
 Andre pop-ups:
 - Programmer: åbnes i bundmenuen. Swipe Your Talent og Mål er links.
@@ -113,7 +111,25 @@ data-kategori henviser til en kategori i samme HTML-skabelon.
 Spørgsmålskortet og hjælpen ligger også i swipe.html. Udseendet ligger i afsnit 5 i style.css.
 Adresseenden #spm-2 viser spørgsmål 2. JavaScript opdaterer kort og fremdrift.
 Ja, nej og ved ikke går videre, og tilbagepilen går ét spørgsmål tilbage.
-Krydset fører tilbage til swipe-intro.html. Efter sidste spørgsmål åbnes demoresultatet fra Figma.
+Krydset fører tilbage til swipe-intro.html. Efter sidste spørgsmål åbnes jeres Swipe-resultat.
+For at tilføje en introvideo på Swipe-startsiden, læg en MP4 i assets og indsæt
+fx src="assets/swipe-intro.mp4" på video-tagget i swipe-intro.html.
+
+AI-GENERERET AF CODEX – LOKAL PRØVE MED UDDANNELSESMATCH
+For at prøve det hurtigt kan I åbne resultat.html direkte og se de mærkede eksempelsvar.
+Tag Swipe fra introduktionen for at se resultatet af jeres egne svar.
+- swipe-profil-ai.js gemmer svar i browserfanen og tegner diagrammet. Ja giver 2,
+  ved ikke giver 1, og nej giver 0. De fire interessegrupper får point i procent
+  af det mulige antal point i hver gruppe. Ringens størrelse pr. tema viser andelen af de samlede point.
+- uddannelser-ai.js indeholder korte, AI-omskrevne beskrivelser med UG-links.
+  Hver uddannelse har to interesse-tags, hvor det første tæller dobbelt.
+  Tags og talentkoblinger er eksempler og kan justeres i samme fil.
+- swipe-match-ai.js rangerer uddannelserne efter interesser. Ved lige mange
+  interessepoint afgør det relevante talent i demoprofilen rækkefølgen.
+  Uddannelsens sekskant åbner en fælles pop-up med tekst og et UG-link.
+- swipe-ai.css tilpasser resultatkort og pop-up til det eksisterende design.
+Demotalentprofilen har samme værdier som forsiden. Uddannelsesforslagene viser
+et vejledende match i kataloget. Læs de faktiske adgangskrav hos UG.
 
 5. SÅDAN LÆSER I JAVASCRIPT
 --------------------------
@@ -154,8 +170,7 @@ Kommandoer og tegn i de tre filer:
 
 6. DETTE SKAL I SELV GØRE MED JAVASCRIPT
 ----------------------------------------
-- Rigtigt swipe med fingeren, registrering og genbrug af svar fra Swipe.
-- Beregning af interesseprofil og personlige jobforslag.
+- Rigtigt swipe med fingeren og adgang til faktiske talentprofiler.
 - Gemme, hente og slette mål, tilføje/fjerne challenges, datoer og indstillinger.
 - Gøre måloversigter og forsidens før/efter-tilstand dynamiske.
 - Beregne progression, flytte markøren på stien og opdatere medaljer.
@@ -164,7 +179,8 @@ Kommandoer og tegn i de tre filer:
 - Videoer: indsæt jeres video-URL. HTML kan afspille en video uden JS.
 
 De faktisk viste Figma-sider og eksempler er forbundet.
-Introduktionens visningsvalg gemmes i browseren. Mål og svar fra Swipe er stadig demo.
+Introduktionens visningsvalg gemmes i browseren. Swipe-svar gemmes midlertidigt i fanen.
+Mål og talentprofil er stadig demo.
 De øvrige appfaner er ikke udviklet i denne prototype.
 Dato- og tidsfelter er ægte HTML-felter, så deres visning kan variere
 fra browser til browser.

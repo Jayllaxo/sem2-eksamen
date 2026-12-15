@@ -648,13 +648,23 @@ img.kompas {
 }
 
 .side-swipe-intro {
-    min-height: max(100vh, 799px);
+    min-height: 100dvh;
+}
+
+.side-swipe-intro .indhold {
+    display: flex;
+    flex-direction: column;
 }
 
 .side-swipe-intro .sidehoved {
-    min-height: 199px;
-    padding-top: 24px;
+    padding-top: clamp(14px, 3dvh, 24px);
+    padding-bottom: 16px;
     gap: 10px;
+}
+
+.side-swipe-intro h1 {
+    font-size: clamp(24px, 8vw, 32px);
+    line-height: 1.15;
 }
 
 .side-swipe-intro .sidehoved-tekst p {
@@ -671,22 +681,36 @@ img.kompas {
     margin-top: 10px;
 }
 
-.video-boks {
-    height: 289px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
+.side-swipe-intro .video-boks {
+    height: clamp(96px, 28dvh, 250px);
+    margin: clamp(8px, 1.5dvh, 12px) 0 16px;
+    padding: 0;
+    overflow: hidden;
 }
 
-.video-boks img {
-    width: 48px;
-    height: 48px;
+.video-boks video {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
 }
 
+/* Vis pladsholderen, indtil video-tagget får en kilde. */
+.video-boks video:not([src]),
+.video-boks video[src] + .video-pladsholder {
+    display: none;
+}
+
+.video-pladsholder {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: #536176;
+}
+
 .side-swipe-intro .start-knap {
-    margin-top: 84px;
+    /* Brug den ledige plads over knappen og giv korte skærme mindre bundluft. */
+    margin: auto auto clamp(16px, calc(16dvh - 75px), 62px);
 }
 
 
@@ -2258,11 +2282,6 @@ button.job { cursor: pointer; }
     font-size: 12px;
     font-weight: 700;
     margin-top: 8px;
-}
-
-.video-afspil {
-    width: 48px;
-    height: 48px;
 }
 
 /* A4 - 1: En byggeklods til hver jobbeskrivelse. */

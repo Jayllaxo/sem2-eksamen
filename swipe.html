@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="style.css">
     <script src="bundmenu.js" defer></script>
     <script src="swipe.js" defer></script>
+    <!-- AI-GENERERET AF CODEX: Lokalt forsøg med Swipe-svar og uddannelsesmatch. -->
+    <script src="swipe-profil-ai.js" defer></script>
 </head>
 <body>
 
@@ -82,12 +84,12 @@
                 </div>
                 <p class="swipe-sporgsmaal" aria-live="polite"></p>
 
-                <!-- SVAR: swipe.js opdaterer linkene til forrige og næste spørgsmål. -->
+                <!-- SVAR: swipe.js opdaterer linkene. AI-prøven gemmer 0, 1 eller 2 point. -->
                 <div class="swipe-knapper">
                     <a class="svar-knap" id="forrige-sporgsmaal" href="swipe-intro.html" aria-label="Tilbage til introduktionen"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
-                    <a class="svar-knap swipe-svar roed" href="resultat.html" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
-                    <a class="svar-knap swipe-svar" href="resultat.html" aria-label="Ved ikke">🤷</a>
-                    <a class="svar-knap swipe-svar groen" href="resultat.html" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
+                    <a class="svar-knap swipe-svar roed" href="resultat.html" aria-label="Nej" data-ai-svar="0"><img src="assets/figma/quiz-nej.svg" alt=""></a>
+                    <a class="svar-knap swipe-svar" href="resultat.html" aria-label="Ved ikke" data-ai-svar="1">🤷</a>
+                    <a class="svar-knap swipe-svar groen" href="resultat.html" aria-label="Ja" data-ai-svar="2"><img src="assets/figma/hjerte.svg" alt=""></a>
                     <button class="svar-knap ikon-knap" type="button" popovertarget="swipe-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="swipe-hjaelp-ikon"></button>
                 </div>
             </div>

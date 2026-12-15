@@ -16,6 +16,8 @@ function visSporgsmaal() {
     }
 
     // Lister starter ved 0 i JavaScript, så spørgsmål 1 ligger på plads 0.
+    // AI-GENERERET AF CODEX: Giv svarregistreringen nummeret på det viste spørgsmål.
+    swipeTrin.dataset.aiSpoergsmaal = nummer;
     const aktuelt = udsagn[nummer - 1];
     const kategoriId = aktuelt.dataset.kategori;
     const kategori = swipeIndhold.getElementById(kategoriId);

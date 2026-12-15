@@ -6,6 +6,11 @@
     <title>Job- og uddannelsesmuligheder – Play Your Talent</title>
     <link rel="stylesheet" href="style.css">
     <script src="bundmenu.js" defer></script>
+    <!-- AI-GENERERET AF CODEX: Lokalt forsøg med Swipe-svar og uddannelsesmatch. -->
+    <script src="swipe-profil-ai.js" defer></script>
+    <link rel="stylesheet" href="swipe-ai.css">
+    <script src="uddannelser-ai.js" defer></script>
+    <script src="swipe-match-ai.js" defer></script>
 </head>
 <body>
 
@@ -25,8 +30,8 @@
             <a class="ikon" href="resultat.html" aria-label="Tilbage"><img src="assets/figma/tilbage.png" alt=""></a>
             <div class="sidehoved-tekst">
 
-                <h1>Job/uddannelses muligheder</h1>
-                <p>Se dine muligheder for hvilke jobs/ uddannelser der vil passe til dig.</p>
+                <h1>Dine uddannelsesmatch</h1>
+                <p>Se, hvilke uddannelser der ligger tættest på dine interesser og talenter.</p>
             </div>
         </header>
 
@@ -34,57 +39,45 @@
         <section class="kort smalt-kort match-diagramkort">
             <div class="to-diagrammer">
                 <div>
-                    <div class="lille-diagram donut donut-interesse" role="img" aria-label="Interesseprofil"></div>
+                    <div class="lille-diagram donut donut-interesse" role="img" aria-label="Interesseprofil" data-ai-interesse-ring></div>
                     <p>Interesser</p>
                 </div>
                 <div>
-                    <div class="lille-diagram donut donut-talent" role="img" aria-label="Talentprofil"></div>
-                    <p>Talenter</p>
+                    <div class="lille-diagram donut donut-talent" role="img" aria-label="Demotalentprofil" data-ai-talent-ring></div>
+                    <p>Demotalenter</p>
                 </div>
             </div>
             <div class="farver">
-                <span><i class="farve magenta"></i>Mennesker<b class="farve-tal">3</b></span>
-                <span><i class="farve cyan"></i>Tænkende<b class="farve-tal">3</b></span>
-                <span><i class="farve lilla"></i>Kreativitet<b class="farve-tal">12</b></span>
-                <span><i class="farve mint"></i>Relaterende<b class="farve-tal">5</b></span>
-                <span><i class="farve blaa"></i>Handling<b class="farve-tal">5</b></span>
+                <span><i class="farve magenta"></i>Mennesker<b class="farve-tal" data-ai-interesse-tal="mennesker"></b></span>
+                <span><i class="farve cyan"></i>Tænkende<b class="farve-tal">4</b></span>
+                <span><i class="farve lilla"></i>Kreativitet<b class="farve-tal" data-ai-interesse-tal="kreativitet"></b></span>
+                <span><i class="farve mint"></i>Relaterende<b class="farve-tal">2</b></span>
+                <span><i class="farve blaa"></i>Handling<b class="farve-tal" data-ai-interesse-tal="handling"></b></span>
                 <span><i class="farve lyslilla"></i>Fremaddrivende<b class="farve-tal">2</b></span>
-                <span><i class="farve groen-farve"></i>Ambition<b class="farve-tal">10</b></span>
-                <span><i class="farve gul"></i>Påvirkende<b class="farve-tal">0</b></span>
+                <span><i class="farve groen-farve"></i>Ambition<b class="farve-tal" data-ai-interesse-tal="ambition"></b></span>
+                <span><i class="farve gul"></i>Påvirkende<b class="farve-tal">2</b></span>
             </div>
         </section>
 
-        <!-- FORSLAG: Hver sekskant er en lille selvstændig byggeklods -->
+        <!-- AI-GENERERET AF CODEX: swipe-match-ai.js fylder sekskanterne med rangerede uddannelser. -->
+        <p class="ai-profil-kilde" data-ai-profil-kilde>AI-prøvevisning</p>
         <section class="kort smalt-kort job-kort">
             <div class="job-gruppe">
                 <div class="job-intro">
                     <button type="button" class="job-video ikon-knap" popovertarget="introduktion" aria-label="Se introduktion"><img src="app-ikoner/02-afspil.png" alt=""></button>
-                    <h2>Passer godt til dig</h2>
+                    <h2>Mest oplagte match</h2>
                     <div class="job-hjaelp"><span>Tryk for detaljer</span><img src="assets/figma/haand.svg" alt=""></div>
                     <button type="button" class="job-info ikon-knap" popovertarget="farver" aria-label="Hvad betyder farverne?"><img src="app-ikoner/03-information.png" alt=""></button>
                 </div>
-                <div class="hex-rakke">
-                <!-- Klikbar byggeklods. Kopiér knappen og pop-up’en nederst for hvert nyt forslag. -->
-                <button type="button" class="job job-lilla" popovertarget="multimediedesign">Multimediedesigner</button>
-                <div class="job job-lilla">Designteknolog</div>
-                <div class="job job-groen">Arkitekt</div>
-            </div>
-            <div class="hex-rakke">
-                <div class="job job-lilla">Mediegrafiker</div>
-                <div class="job job-groen">Digital konceptudvikling</div>
-            </div>
+                <div data-ai-match-gode="5"></div>
             </div>
 
             <div class="job-gruppe">
                 <div class="job-intro kort-intro">
-                    <h2>Passer mindre godt til dig</h2>
+                    <h2>Mindre oplagte match</h2>
                     <div class="job-hjaelp"><span>Tryk for detaljer</span><img src="assets/figma/haand.svg" alt=""></div>
                 </div>
-                <div class="hex-rakke">
-                <div class="job job-magenta">Handelsuddannelsen</div>
-                <div class="job job-magenta">Social- og sundhedsassistent</div>
-                <div class="job job-blaa">Finansøkonom</div>
-            </div>
+                <div data-ai-match-mindre="3"></div>
             </div>
             <a class="knap" href="flere-matches.html">Se flere forslag <img src="assets/figma/hvid-pil.png" alt="" class="pil"></a>
         </section>
@@ -96,16 +89,17 @@
 
 </div>
 
-    <!-- POP-UP: A4 - 1: eksempel. Kopiér denne pop-up til de øvrige jobforslag; skift id, titel, farve og tekst. Kopiér blokken og giv den et nyt id for en ny pop-up. -->
-    <div id="multimediedesign" popover="auto" role="dialog" aria-labelledby="multimediedesign-titel" class="popup job-popup">
+    <!-- AI-GENERERET AF CODEX: Hver sekskant udfylder og åbner denne pop-up. -->
+    <div id="uddannelse-ai" popover="auto" role="dialog" aria-labelledby="uddannelse-ai-titel" class="popup job-popup ai-uddannelse-popup">
         <header class="job-popup-top">
-            <h2 id="multimediedesign-titel">Multimediedesign</h2>
-            <img src="assets/figma/multimediedesign.svg" alt="" class="sekskant">
-            <button type="button" class="ikon-knap job-popup-luk" popovertarget="multimediedesign" popovertargetaction="hide" aria-label="Luk"><img src="assets/figma/kryds.svg" alt=""></button>
+            <h2 id="uddannelse-ai-titel">Uddannelse</h2>
+            <button type="button" class="ikon-knap job-popup-luk" popovertarget="uddannelse-ai" popovertargetaction="hide" aria-label="Luk uddannelsesdetaljer"><img src="assets/figma/kryds.svg" alt=""></button>
         </header>
         <div class="job-popup-tekst">
-            <p>På multimediedesigneruddannelsen kombinerer du kreativitet, teknologi og kommunikation. Du lærer at designe digitale løsninger, udvikle hjemmesider og skabe indhold med fokus på brugeroplevelser.</p>
-            <p>For dig der er kreativ, nysgerrig og motiveres af at udvikle idéer og finde løsninger på problemer.</p>
+            <p data-ai-beskrivelse></p>
+            <p data-ai-match-grund></p>
+            <p data-ai-match-talent></p>
+            <a data-ai-match-kilde href="https://www.ug.dk/">Læs mere på UG.dk</a>
         </div>
     </div>
 

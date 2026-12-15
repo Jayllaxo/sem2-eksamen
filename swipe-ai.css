@@ -1,0 +1,79 @@
+/* AI-GENERERET AF CODEX – ekstra stil til det lokale Swipe-forsøg.
+   Genbruger den eksisterende app, Figma-sekskanterne og pop-up-designet. */
+
+.side-resultat .sidehoved {
+    min-height: 166px;
+}
+
+.side-resultat .resultat-kort {
+    height: auto;
+    padding-bottom: 23px;
+}
+
+.side-resultat .resultat-kort .farver {
+    margin-top: 21px;
+}
+
+.ai-profil-kilde {
+    margin: 0 6px 12px;
+    color: #536176;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.resultat-tekst .ai-profil-kilde {
+    margin: 9px 0 0;
+    font-weight: 400;
+}
+
+.resultat-tekst[data-ai-resultat] {
+    padding-bottom: 16px;
+}
+
+[data-ai-match-gode] .job,
+[data-ai-match-mindre] .job {
+    flex-shrink: 0;
+    max-width: calc((100% - 12px) / 3);
+    overflow-wrap: anywhere;
+}
+
+.ai-uddannelse-popup {
+    padding: 18px 22px;
+}
+
+.ai-uddannelse-popup .job-popup-top {
+    padding: 0 34px 0 0;
+    align-items: flex-start;
+}
+
+/* Placér luk-knappen fra pop-up'ens kant, uanset hvor lang overskriften er. */
+.ai-uddannelse-popup .job-popup-luk {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+}
+
+.ai-uddannelse-popup .job-popup-top h2 {
+    padding: 0;
+    margin: 0 0 8px;
+}
+
+.ai-uddannelse-popup .job-popup-tekst {
+    margin: 0;
+    padding: 0;
+}
+
+.ai-uddannelse-popup .job-popup-tekst p {
+    margin: 10px 0;
+}
+
+.ai-uddannelse-popup a {
+    display: inline-block;
+    margin-top: 6px;
+    color: #175f76;
+    text-decoration: underline;
+    font-weight: 700;
+}

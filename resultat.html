@@ -6,6 +6,9 @@
     <title>Resultatet – Play Your Talent</title>
     <link rel="stylesheet" href="style.css">
     <script src="bundmenu.js" defer></script>
+    <!-- AI-GENERERET AF CODEX: Lokalt forsøg med Swipe-svar og uddannelsesmatch. -->
+    <script src="swipe-profil-ai.js" defer></script>
+    <link rel="stylesheet" href="swipe-ai.css">
 </head>
 <body>
 
@@ -26,14 +29,14 @@
             <div class="sidehoved-tekst">
 
                 <h1>Resultatet</h1>
-                <p>Her ser du et overblik over resultatet af Swipe Your Talent.<br>Tryk videre for at se sammenkoblingen mellem dine 2 test og find ud af hvilke karriere eller uddannelsesveje der passer bedst til dig.</p>
+                <p>Se, hvilke interesser dine svar peger på. Gå videre til at se uddannelser, der matcher din profil.</p>
             </div>
         </header>
 
-        <!-- DIAGRAM: Denne version viser et fast eksempel fra Figma -->
+        <!-- AI-GENERERET AF CODEX: interesseprofil og kort beskrivelse. -->
         <section class="kort smalt-kort resultat-kort">
             <div class="diagram">
-                <div class="donut donut-interesse" role="img" aria-label="Interesser: Mennesker 3, Handling 5, Kreativitet 12, Ambition 10"></div>
+                <div class="donut donut-interesse" role="img" aria-label="Mine interesser" data-ai-interesse-ring></div>
                 <div class="diagram-tekst">Mine interesser</div>
             </div>
             <div class="farver">
@@ -44,8 +47,9 @@
             </div>
         </section>
 
-        <section class="kort resultat-tekst">
-            <p>Du kan godt lide at være kreativ og gå i dybden med det du laver. Du sætter pris på resultater og at udnytte dine talenter.</p>
+        <section class="kort resultat-tekst" data-ai-resultat>
+            <p data-ai-profiltekst>Her vises en kort opsummering af Swipe-resultatet.</p>
+            <p class="ai-profil-kilde" data-ai-profil-kilde>AI-prøvevisning</p>
         </section>
         <a class="knap" href="matches.html">Se dine matches <img src="assets/figma/hvid-pil.png" alt="" class="pil"></a>
 
