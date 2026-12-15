@@ -14,11 +14,11 @@ try {
     // Hvis browseren blokerer lageret, kan dialogen stadig åbnes og lukkes.
 }
 
-// addEventListener kører funktionen, når brugeren klikker på knappen.
-aabnIntroduktion.addEventListener("click", () => introduktion.showModal());
+// ?. fortsætter kun, hvis knappen er med i HTML.
+aabnIntroduktion?.addEventListener("click", () => introduktion.showModal());
 
 introduktion.addEventListener("close", () => {
-    aabnIntroduktion.focus({ preventScroll: true });
+    aabnIntroduktion?.focus({ preventScroll: true });
     try {
         sessionStorage.setItem(setNoegle, "ja");
     } catch {

@@ -517,11 +517,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .talent-lilla { background-color: #bf89ec; }
 .talent-groen { background-color: #6bc7b0; }
 
-.talent-profil-knap {
+.talent-profil-etiket {
     width: 100%;
     margin: 20px auto 0;
     min-height: 42px;
     font-weight: 400;
+    cursor: default;
 }
 
 .intro-link {

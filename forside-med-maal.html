@@ -54,8 +54,8 @@
                     <div class="talent-farve talent-groen" style="width: 50%;"></div>
                 </div>
             </div>
-            <!-- Den egentlige talentprofil findes ikke som skærm i Prototype 3. Farveforklaringen kan åbnes. -->
-            <button type="button" class="knap talent-profil-knap" popovertarget="farver">Se min talent profil</button>
+            <!-- PYNT: span bevarer udseendet uden at fungere som en knap. -->
+            <span class="knap talent-profil-etiket">Se min talent profil</span>
         </section>
         <button type="button" class="intro-link" popovertarget="introduktion">Introduktion</button>
 
@@ -109,50 +109,6 @@
     </footer>
 
 </div>
-
-    <!-- POP-UP: Farveforklaring. Kopiér blokken og giv den et nyt id for en ny pop-up. -->
-    <div id="farver" popover="auto" role="dialog" aria-labelledby="farver-titel" class="popup info-panel farve-popup">
-        <header class="info-top">
-            <img src="assets/figma/lang-info.png" alt="" class="lang-info">
-            <div>
-                <div class="lille-overskrift">Mine talenter</div>
-                <h1 id="farver-titel">Hvad betyder farverne?</h1>
-            </div>
-            <button type="button" class="luk-info ikon-knap" popovertarget="farver" popovertargetaction="hide" aria-label="Luk"><img src="assets/figma/luk-rund.png" alt=""></button>
-        </header>
-
-        <div class="farve-forklaringer">
-        <section class="farve-forklaring">
-            <img src="assets/figma/farve-blaa.svg" alt="" class="farve-sekskant">
-            <div>
-                <h3>Blå talenter - Tænkende</h3>
-                <p>De blå talenter er tænkende talenter og omhandler den måde du behandler information på.</p>
-            </div>
-        </section>
-        <section class="farve-forklaring">
-            <img src="assets/figma/farve-lilla.svg" alt="" class="farve-sekskant">
-            <div>
-                <h3>Lilla talenter - Fremaddrivende</h3>
-                <p>De lilla talenter er fremaddrevne talenter og omhandler de tankeprocesser, der motiverer dig til handling.</p>
-            </div>
-        </section>
-        <section class="farve-forklaring">
-            <img src="assets/figma/farve-orange.svg" alt="" class="farve-sekskant">
-            <div>
-                <h3>Orange talenter - Påvirkende</h3>
-                <p>De orange talenter er påvirkende talenter og omhandler de tankeprocesser du har for at påvirke andre mennesker.</p>
-            </div>
-        </section>
-        <section class="farve-forklaring">
-            <img src="assets/figma/farve-groen.svg" alt="" class="farve-sekskant">
-            <div>
-                <h3>Grønne talenter - Relaterende</h3>
-                <p>De grønne talenter er relaterende og omhandler de tankeprocesser du bruger for at skabe relationer til andre mennesker.</p>
-            </div>
-        </section>
-        </div>
-        <button type="button" class="knap info-luk" popovertarget="farver" popovertargetaction="hide">LUK</button>
-    </div>
 
     <!-- POP-UP: Mål-information. Kopiér blokken og giv den et nyt id for en ny pop-up. -->
     <div id="maal-info" popover="auto" role="dialog" aria-labelledby="maal-info-titel" class="popup maal-popup">

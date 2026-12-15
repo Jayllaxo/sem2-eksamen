@@ -90,7 +90,8 @@ Andre pop-ups:
 - Målbeskrivelse: i-knappen på forsiden og Mine mål.
 - Målknuseren: klik på medaljen i Achievements for at se belønningen som demo.
 - Introduktion: åbner automatisk oven på index.html første gang i fanen.
-  Luk med krydset eller Escape. Knappen Introduktion kan åbne den igen.
+  Luk med krydset eller Escape. Hvis knappen Introduktion er med på forsiden,
+  kan den åbne dialogen igen.
   Vis ikke igen gemmes i browseren. Fjern fluebenet for at se introduktionen
   automatisk igen i en ny fane. Ret tekst og videoforhåndsvisning i index.html.
   Videoen kan tilsluttes, når I har URL'en.
