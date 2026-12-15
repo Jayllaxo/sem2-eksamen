@@ -73,7 +73,7 @@ body {
     background-color: #f4f7fb;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow: clip;
 }
 
 img {
@@ -140,6 +140,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ==================================================
    2. FÆLLES TOP, OVERSKRIFT OG BUNDMENU
    ================================================== */
+
+/* Statuslinjen er en fast illustration fra Figma. Den mørke ø tegnes med CSS. */
+.statuslinje {
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    aspect-ratio: 1252 / 168;
+    background: #1b4c62 url("assets/figma/statuslinje.png") center / 100% 100% no-repeat;
+}
+
+.statuslinje::after {
+    content: "";
+    position: absolute;
+    inset: 20% 28.5% 12%;
+    border-radius: 999px;
+    background-color: #07090c;
+}
 
 .top {
     height: 29px;
@@ -243,14 +260,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     object-fit: contain;
 }
 
-/* Fem ens felter, så menuen altid er symmetrisk.
-   Den er HTML og CSS, ikke længere et skærmbillede. */
+/* Fem ens felter med de lokale ikoner. Menuen bliver i bunden under rulning. */
 .bundmenu {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    flex-shrink: 0;
     width: 100%;
     background-color: #ffffff;
     border-top: 1px solid #dfe5eb;
     box-shadow: 0 -3px 10px #00000006;
-    padding: 8px 8px 0;
+    padding: 8px 8px 40px;
+    padding-bottom: max(40px, env(safe-area-inset-bottom));
     margin-top: auto;
 }
 
@@ -271,7 +292,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     font-size: 10px;
     line-height: 12px;
     font-weight: 600;
-    color: #808898;
+    color: #687485;
     border-radius: 12px;
 }
 
@@ -298,25 +319,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     opacity: 0.62;
 }
 
-.menu-turkis {
-    color: #429fb9;
-}
-
-/* Farven gør det lysegrå standardikon turkis på aktive menupunkter. */
-.menu-turkis .menu-ikon {
-    filter: brightness(0) saturate(100%) invert(53%) sepia(43%) saturate(594%) hue-rotate(145deg) brightness(94%) contrast(88%);
-}
-
 .menu-aktiv {
+    color: #117a91;
     background-color: #e7f6f7;
 }
 
-.hjem-indikator {
-    height: 5px;
-    width: 139px;
-    border-radius: 8px;
-    background-color: #9c9c9c;
-    margin: 28px auto 7px;
+/* Det aktive ikon farves turkis. Selve ikonet genbruges fra projektets billeder. */
+.menu-aktiv .menu-ikon,
+.menu-aktiv .menu-kompas img {
+    filter: brightness(0) saturate(100%) invert(39%) sepia(63%) saturate(1057%) hue-rotate(151deg);
+    opacity: 1;
 }
 
 
