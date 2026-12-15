@@ -58,7 +58,7 @@ Sådan retter I et foreslået mål:
 CSS er samlet i style.css:
 - .kort: fælles udseende på kort.
 - .knap: fælles mørk knap.
-- .statuslinje: den dekorative telefonlinje, som bruger assets/figma/statuslinje.png.
+- .statuslinje: den smalle blå kant øverst i appen.
 - .bundmenu og .menu-punkt: de fem lige brede navigationsfelter nederst.
   Ikonerne ligger i app-ikoner/ og assets/figma/. Klassen menu-aktiv markerer det valgte felt.
 - .swipe-kort, .swipe-knapper: spørgsmålskortet og de fem knapper.
@@ -163,4 +163,4 @@ De faktisk viste Figma-sider og eksempler er forbundet.
 Introduktionens visningsvalg gemmes i browseren. Mål og svar fra Swipe er stadig demo.
 De øvrige appfaner er ikke udviklet i denne prototype.
 Dato- og tidsfelter er ægte HTML-felter, så deres visning kan variere
-fra browser til browser. Statuslinjen i toppen viser tid og batteri fra Figma-billedet.
+fra browser til browser.

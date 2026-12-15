@@ -141,21 +141,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
    2. FÆLLES TOP, OVERSKRIFT OG BUNDMENU
    ================================================== */
 
-/* Statuslinjen er en fast illustration fra Figma. Den mørke ø tegnes med CSS. */
+/* Den blå topkant ligger under telefonens egen statuslinje. */
 .statuslinje {
-    position: relative;
     flex-shrink: 0;
-    width: 100%;
-    aspect-ratio: 1252 / 168;
-    background: #1b4c62 url("assets/figma/statuslinje.png") center / 100% 100% no-repeat;
-}
-
-.statuslinje::after {
-    content: "";
-    position: absolute;
-    inset: 20% 28.5% 12%;
-    border-radius: 999px;
-    background-color: #07090c;
+    height: 6px;
+    background-color: #1b4c62;
 }
 
 .top {
