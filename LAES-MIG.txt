@@ -13,8 +13,8 @@ index.html                 Første forside. Introduktionen åbner oven på den.
 introduktion.js            Åbner introduktionen og husker Vis ikke igen.
 forside-med-maal.html      Forsiden efter Swipe og mål (fast demo-tilstand).
 swipe-intro.html           Introduktion til Swipe Your Talent.
-swipe.html                 Ét spørgsmålskort og én fælles hjælp.
-swipe.js                   Kategorier, billeder, alle 30 spørgsmål og navigation.
+swipe.html                 Alle 30 udsagn, ét spørgsmålskort og én fælles hjælp.
+swipe.js                   Kategorier, billeder og navigation.
 resultat.html              Fast resultat-eksempel og redigerbart diagram.
 matches.html               Eksempler på job- og uddannelsesmatch.
 flere-matches.html          Flere matchforslag.
@@ -36,7 +36,6 @@ challenges-...-2.html      Tomme byggeklodser til to andre mål.
 udviklingssti.html         Sti og samlet progression.
 achievements.html          Medaljer, progression og Målknuseren-pop-up.
 style.css                  CSS til alle sider, i 12 nummererede afsnit.
-swipe-spoergsmaal.txt       Oprindelig reference fra Figma. Ret spørgsmålene i swipe.js.
 assets/figma/              Illustrationer, ikoner og former fra Figma.
 app-ikoner/                Jeres eksisterende ikoner.
 
@@ -100,9 +99,10 @@ Lange pop-ups kan scrolles på en lille skærm.
 
 4. SWIPE YOUR TALENT – ÉT FÆLLES KORT
 ------------------------
-Ret teksten og rækkefølgen i listen sporgsmaal i swipe.js.
-Listen kategorier i samme fil bestemmer overskrift og billede for hver kategori.
-Spørgsmålskortet og hjælpen ligger i swipe.html. Udseendet ligger i afsnit 5 i style.css.
+Find kommentaren UDSAGN i swipe.html. Ret teksten mellem <li> og </li>.
+Rækkefølgen i listen er den rækkefølge, udsagnene vises i.
+data-kategori henviser til listen kategorier i swipe.js, hvor overskrift og billede ligger.
+Spørgsmålskortet og hjælpen ligger også i swipe.html. Udseendet ligger i afsnit 5 i style.css.
 Adresseenden #spm-2 viser spørgsmål 2. JavaScript opdaterer kort og fremdrift.
 Ja, nej og ved ikke går videre, og tilbagepilen går ét spørgsmål tilbage.
 Krydset fører tilbage til swipe-intro.html. Efter sidste spørgsmål åbnes demoresultatet fra Figma.

@@ -12,39 +12,9 @@ const kategorier = {
     "frihed": { navn: "Frihed og selvstændighed", billede: "frihed.png" },
 };
 
-// SPØRGSMÅL: Rækkefølgen her bestemmer rækkefølgen i Swipe Your Talent.
-const sporgsmaal = [
-    { kategori: "sociale-relationer", tekst: "Jeg bliver glad af at tilbringe tid sammen med min familie." },
-    { kategori: "kreativitet", tekst: "Jeg kan godt lide at omsætte mine idéer til virkelighed." },
-    { kategori: "problemloesning", tekst: "Jeg er nysgerrig på, hvordan ting fungerer." },
-    { kategori: "omsorg", tekst: "Jeg bliver glad, når jeg kan hjælpe andre." },
-    { kategori: "struktur", tekst: "Jeg kan godt lide at planlægge ting på forhånd." },
-    { kategori: "praktisk-arbejde", tekst: "Jeg trives med opgaver, hvor jeg bruger mine hænder." },
-    { kategori: "laering", tekst: "Jeg bliver motiveret af at tilegne mig ny viden." },
-    { kategori: "ledelse", tekst: "Jeg bliver motiveret af at sætte nye projekter i gang." },
-    { kategori: "konkurrence", tekst: "Jeg trives med at have et klart mål at arbejde hen imod." },
-    { kategori: "frihed", tekst: "Jeg kan godt lide at løse opgaver på min egen måde." },
-    { kategori: "sociale-relationer", tekst: "Jeg kan godt lide at lære nye mennesker at kende." },
-    { kategori: "kreativitet", tekst: "Jeg synes, det er spændende at udforske nye idéer." },
-    { kategori: "problemloesning", tekst: "Jeg trives med opgaver, der kræver problemløsning." },
-    { kategori: "omsorg", tekst: "Jeg synes, det er spændende at høre om andres oplevelser." },
-    { kategori: "struktur", tekst: "Jeg kan godt lide at skabe orden og struktur." },
-    { kategori: "praktisk-arbejde", tekst: "Jeg nyder at bygge, fremstille eller reparere ting." },
-    { kategori: "laering", tekst: "Jeg synes, det er spændende at fordybe mig i nye emner." },
-    { kategori: "ledelse", tekst: "Jeg går op i at inspirere andre til at gøre deres bedste." },
-    { kategori: "konkurrence", tekst: "Jeg kan godt lide at udfordre mig selv." },
-    { kategori: "frihed", tekst: "Jeg kan godt lide at opleve nye ting og steder." },
-    { kategori: "sociale-relationer", tekst: "Jeg foretrækker at være sammen med andre frem for at være alene." },
-    { kategori: "kreativitet", tekst: "Jeg kan godt lide at sætte mit personlige præg på ting." },
-    { kategori: "problemloesning", tekst: "Jeg kan lide at samle forskellige informationer for at forstå helheden." },
-    { kategori: "omsorg", tekst: "Jeg finder glæde i at se andre udvikle sig." },
-    { kategori: "struktur", tekst: "Jeg kan godt lide at skabe overblik ved at organisere ting." },
-    { kategori: "praktisk-arbejde", tekst: "Jeg trives bedst, når jeg er i bevægelse." },
-    { kategori: "laering", tekst: "Jeg bliver motiveret af nye udfordringer." },
-    { kategori: "ledelse", tekst: "Jeg kan godt lide at være med til at træffe vigtige beslutninger." },
-    { kategori: "konkurrence", tekst: "Jeg bliver motiveret af at konkurrere mod andre." },
-    { kategori: "frihed", tekst: "Jeg kan godt lide, at mine dage er forskellige." },
-];
+// Hent udsagnene fra listen i swipe.html i den rækkefølge, de står.
+const udsagnSkabelon = document.querySelector("#swipe-udsagn");
+const sporgsmaal = udsagnSkabelon.content.querySelectorAll("li");
 
 const swipeTrin = document.querySelector("#swipe-trin");
 const fremdrift = document.querySelector(".swipe-fremdrift progress");
@@ -64,13 +34,14 @@ function visSporgsmaal() {
     }
 
     const aktuelt = sporgsmaal[nummer - 1];
-    const kategori = kategorier[aktuelt.kategori];
+    const kategoriId = aktuelt.dataset.kategori;
+    const kategori = kategorier[kategoriId];
     overskrift.textContent = kategori.navn;
     billede.src = "assets/figma/" + kategori.billede;
-    udsagn.textContent = aktuelt.tekst;
+    udsagn.textContent = aktuelt.textContent.trim();
     // To illustrationer har særskilte størrelser i style.css.
-    swipeTrin.classList.toggle("swipe-to", aktuelt.kategori === "kreativitet");
-    swipeTrin.classList.toggle("swipe-tre", aktuelt.kategori === "problemloesning");
+    swipeTrin.classList.toggle("swipe-to", kategoriId === "kreativitet");
+    swipeTrin.classList.toggle("swipe-tre", kategoriId === "problemloesning");
 
     fremdrift.max = sporgsmaal.length;
     fremdrift.value = nummer;

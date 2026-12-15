@@ -14,6 +14,44 @@
     <!-- SIDENS INDHOLD -->
     <main class="indhold">
         <noscript><p>Slå JavaScript til for at åbne Swipe Your Talent.</p></noscript>
+        <!-- UDSAGN: Ret teksten i li-elementerne her. Rækkefølgen er den, brugeren ser.
+             data-kategori peger på en kategori og et billede i swipe.js.
+             Listen ligger i en template, så kun det aktuelle udsagn vises på kortet. -->
+        <template id="swipe-udsagn">
+            <ol>
+                <li data-kategori="sociale-relationer">Jeg bliver glad af at tilbringe tid sammen med min familie.</li>
+                <li data-kategori="kreativitet">Jeg kan godt lide at omsætte mine idéer til virkelighed.</li>
+                <li data-kategori="problemloesning">Jeg er nysgerrig på, hvordan ting fungerer.</li>
+                <li data-kategori="omsorg">Jeg bliver glad, når jeg kan hjælpe andre.</li>
+                <li data-kategori="struktur">Jeg kan godt lide at planlægge ting på forhånd.</li>
+                <li data-kategori="praktisk-arbejde">Jeg trives med opgaver, hvor jeg bruger mine hænder.</li>
+                <li data-kategori="laering">Jeg bliver motiveret af at tilegne mig ny viden.</li>
+                <li data-kategori="ledelse">Jeg bliver motiveret af at sætte nye projekter i gang.</li>
+                <li data-kategori="konkurrence">Jeg trives med at have et klart mål at arbejde hen imod.</li>
+                <li data-kategori="frihed">Jeg kan godt lide at løse opgaver på min egen måde.</li>
+                <li data-kategori="sociale-relationer">Jeg kan godt lide at lære nye mennesker at kende.</li>
+                <li data-kategori="kreativitet">Jeg synes, det er spændende at udforske nye idéer.</li>
+                <li data-kategori="problemloesning">Jeg trives med opgaver, der kræver problemløsning.</li>
+                <li data-kategori="omsorg">Jeg synes, det er spændende at høre om andres oplevelser.</li>
+                <li data-kategori="struktur">Jeg kan godt lide at skabe orden og struktur.</li>
+                <li data-kategori="praktisk-arbejde">Jeg nyder at bygge, fremstille eller reparere ting.</li>
+                <li data-kategori="laering">Jeg synes, det er spændende at fordybe mig i nye emner.</li>
+                <li data-kategori="ledelse">Jeg går op i at inspirere andre til at gøre deres bedste.</li>
+                <li data-kategori="konkurrence">Jeg kan godt lide at udfordre mig selv.</li>
+                <li data-kategori="frihed">Jeg kan godt lide at opleve nye ting og steder.</li>
+                <li data-kategori="sociale-relationer">Jeg foretrækker at være sammen med andre frem for at være alene.</li>
+                <li data-kategori="kreativitet">Jeg kan godt lide at sætte mit personlige præg på ting.</li>
+                <li data-kategori="problemloesning">Jeg kan lide at samle forskellige informationer for at forstå helheden.</li>
+                <li data-kategori="omsorg">Jeg finder glæde i at se andre udvikle sig.</li>
+                <li data-kategori="struktur">Jeg kan godt lide at skabe overblik ved at organisere ting.</li>
+                <li data-kategori="praktisk-arbejde">Jeg trives bedst, når jeg er i bevægelse.</li>
+                <li data-kategori="laering">Jeg bliver motiveret af nye udfordringer.</li>
+                <li data-kategori="ledelse">Jeg kan godt lide at være med til at træffe vigtige beslutninger.</li>
+                <li data-kategori="konkurrence">Jeg bliver motiveret af at konkurrere mod andre.</li>
+                <li data-kategori="frihed">Jeg kan godt lide, at mine dage er forskellige.</li>
+            </ol>
+        </template>
+
         <!-- SPØRGSMÅLSKORT: swipe.js udfylder dette ene kort med det aktuelle spørgsmål. -->
         <section id="swipe-trin" hidden>
             <div class="fremdrift swipe-fremdrift">
@@ -34,7 +72,7 @@
                     <a class="svar-knap swipe-svar roed" href="resultat.html" aria-label="Nej"><img src="assets/figma/quiz-nej.svg" alt=""></a>
                     <a class="svar-knap swipe-svar" href="resultat.html" aria-label="Ved ikke">🤷</a>
                     <a class="svar-knap swipe-svar groen" href="resultat.html" aria-label="Ja"><img src="assets/figma/hjerte.svg" alt=""></a>
-                    <button class="svar-knap ikon-knap" type="button" popovertarget="swipe-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="info-swipe"></button>
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="swipe-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="swipe-hjaelp-ikon"></button>
                 </div>
             </div>
         </section>
