@@ -1,0 +1,91 @@
+Spørgsmål fra Figma – original reference. Den aktive quiz redigeres i quiz.js.
+
+1. Sociale relationer og fællesskaber
+Jeg bliver glad af at tilbringe tid sammen med min familie.
+
+2. Kreativitet og ideudvikling
+Jeg kan godt lide at omsætte mine idéer til virkelighed.
+
+3. Problemløsning og fordybelse
+Jeg er nysgerrig på, hvordan ting fungerer.
+
+4. Omsorg og hjælp
+Jeg bliver glad, når jeg kan hjælpe andre.
+
+5. Struktur og organisering
+Jeg kan godt lide at planlægge ting på forhånd.
+
+6. Praktisk arbejde og aktivitet
+Jeg trives med opgaver, hvor jeg bruger mine hænder.
+
+7. Læring og udvikling
+Jeg bliver motiveret af at tilegne mig ny viden.
+
+8. Ledelse og indflydelse
+Jeg bliver motiveret af at sætte nye projekter i gang.
+
+9. Konkurrence og resultater
+Jeg trives med at have et klart mål at arbejde hen imod.
+
+10. Frihed og selvstændighed
+Jeg kan godt lide at løse opgaver på min egen måde.
+
+11. Sociale relationer og fællesskaber
+Jeg kan godt lide at lære nye mennesker at kende.
+
+12. Kreativitet og ideudvikling
+Jeg synes, det er spændende at udforske nye idéer.
+
+13. Problemløsning og fordybelse
+Jeg trives med opgaver, der kræver problemløsning.
+
+14. Omsorg og hjælp
+Jeg synes, det er spændende at høre om andres oplevelser.
+
+15. Struktur og organisering
+Jeg kan godt lide at skabe orden og struktur.
+
+16. Praktisk arbejde og aktivitet
+Jeg nyder at bygge, fremstille eller reparere ting.
+
+17. Læring og udvikling
+Jeg synes, det er spændende at fordybe mig i nye emner.
+
+18. Ledelse og indflydelse
+Jeg går op i at inspirere andre til at gøre deres bedste.
+
+19. Konkurrence og resultater
+Jeg kan godt lide at udfordre mig selv.
+
+20. Frihed og selvstændighed
+Jeg kan godt lide at opleve nye ting og steder.
+
+21. Sociale relationer og fællesskaber
+Jeg foretrækker at være sammen med andre frem for at være alene.
+
+22. Kreativitet og ideudvikling
+Jeg kan godt lide at sætte mit personlige præg på ting.
+
+23. Problemløsning og fordybelse
+Jeg kan lide at samle forskellige informationer for at forstå helheden.
+
+24. Omsorg og hjælp
+Jeg finder glæde i at se andre udvikle sig.
+
+25. Struktur og organisering
+Jeg kan godt lide at skabe overblik ved at organisere ting.
+
+26. Praktisk arbejde og aktivitet
+Jeg trives bedst, når jeg er i bevægelse.
+
+27. Læring og udvikling
+Jeg bliver motiveret af nye udfordringer.
+
+28. Ledelse og indflydelse
+Jeg kan godt lide at være med til at træffe vigtige beslutninger.
+
+29. Konkurrence og resultater
+Jeg bliver motiveret af at konkurrere mod andre.
+
+30. Frihed og selvstændighed
+Jeg kan godt lide, at mine dage er forskellige.

@@ -1,0 +1,125 @@
+PLAY YOUR TALENT – KODEVERSION 3 (Johan)
+=======================================
+
+Start med index.html i PhpStorm og åbn siden i en nyere browser.
+HTML og CSS står for layoutet. Tre små JavaScript-filer driver introduktionen,
+målaktiveringen og quizzen. Projektet bruger ingen biblioteker eller build-trin.
+Designet tager udgangspunkt i Prototype (Version 3) i jeres Figma.
+Alle skrifttyper er lokale (Lato og Inter i assets/fonts/).
+
+1. SIDERNES OPBYGNING
+-------------------
+index.html                 Første forside. Introduktionen åbner oven på den.
+introduktion.js            Åbner introduktionen og husker Vis ikke igen.
+forside-med-maal.html      Forsiden efter quiz/mål (fast demo-tilstand).
+swipe.html                 Introduktion til Swipe Your Talent.
+quiz.html                  Ét quizkort og én fælles hjælp.
+quiz.js                    Kategorier, billeder, alle 30 spørgsmål og navigation.
+resultat.html              Fast resultat-eksempel og redigerbart diagram.
+matches.html               Eksempler på job- og uddannelsesmatch.
+flere-matches.html          Flere matchforslag.
+maal.html                  Fem målkategorier med fungerende links.
+uddannelse.html            Uddannelse og fremtid.
+karriere.html              Karriere og arbejdsliv.
+personlig-udvikling.html    Personlig udvikling.
+trivsel.html               Trivsel og motivation.
+relationer.html            Relationer og samarbejde.
+aktiver-maal.html          Fælles aktiveringsside for de 20 foreslåede mål.
+aktiver-maal.js            Navne, kategorifarver og foreslåede challenges.
+opret-maal.html            Tomt formular-eksempel for egendefineret mål.
+mine-maal.html             Måloversigt med links til challenges.
+faerdiggjorte-maal.html    Eksempel på afsluttede mål.
+challenges.html            Uddannelseschallenges og udviklingssti.
+challenges-karriere.html   Karrierechallenges.
+challenges-relationer.html Relationschallenges.
+challenges-...-2.html      Tomme byggeklodser til to andre mål.
+udviklingssti.html         Sti og samlet progression.
+achievements.html          Medaljer, progression og Målknuseren-pop-up.
+style.css                  CSS til alle sider, i 12 nummererede afsnit.
+quiz-spoergsmaal.txt        Oprindelig reference fra Figma. Ret quizzen i quiz.js.
+assets/figma/              Illustrationer, ikoner og former fra Figma.
+app-ikoner/                Jeres eksisterende ikoner.
+
+2. SÅDAN JUSTERER I BYGGEKLODSERNE
+---------------------------------
+Koden er opdelt i header, main, section og footer.
+Kopiér et helt section-tag (fx class="kort") for at tilføje flere kort.
+Knapper, der skifter side, er a-tags med href.
+Knapper, der åbner en pop-up, er button-tags med popovertarget.
+Forsidens introduktion åbnes med JavaScript som en dialog.
+
+Sådan retter I et foreslået mål:
+- Find navnet på målet i aktiver-maal.js. Her ligger også dets challenges.
+- Kategorisiden har en synlig linktekst og et link som
+  aktiver-maal.html?maal=arbejdsmiljoe. Værdien efter ?maal= peger på målet
+  i aktiver-maal.js. Ret også den synlige linktekst, hvis I skifter målets navn.
+- Ret den fælles formular og skabelonen til challenge-feltet i aktiver-maal.html.
+
+CSS er samlet i style.css:
+- .kort: fælles udseende på kort.
+- .knap: fælles mørk knap.
+- .bundmenu og .menu-punkt: de fem lige brede navigationsfelter.
+- .quiz-kort, .quiz-knapper: alle quizkort og de samme fem knapper.
+- .popup: størrelse og udseende på alle pop-ups.
+- # og punktum: # matcher et id; . matcher et class-navn.
+Ændr fx font-size, margin, padding, background-color og width.
+En sides særlige regler har et navn som .side-forside.
+
+Brug almindelig HTML til tekst, formularer, menupunkter og kort.
+Talentbjælkerne har width i HTML, så I kan ændre dem enkeltvis.
+De to ringdiagrammer har farveprocenter i CSS under .donut-interesse
+og .donut-talent. Fordelingen skal senere beregnes ud fra de rigtige svar.
+I udviklingsstien ligger trin og streger separat.
+Flyt dem ved at ændre top og left i HTML.
+
+3. POP-UPS: SÅDAN LAVER I EN TIL ET NYT FORSLAG
+------------------------------------------------
+Eksemplet Multimediedesigner ligger på matches.html og flere-matches.html.
+Find knappen med popovertarget="multimediedesign".
+Find pop-up-blokken længere nede på samme HTML-side med
+id="multimediedesign" og popover="auto".
+
+Kopiér hele blokken og knappen, skift id'et begge steder, og ret titel,
+tekst og farve. Skift også popovertarget på LUK-knappen, og id/aria-labelledby
+på pop-up-overskriften, så de passer. Alle id'er skal være unikke på siden.
+
+Andre pop-ups:
+- Quizhjælp: åbnes med i-knappen på alle 30 spørgsmål; samme pop-up.
+- Talenter og interesser: i-knappen på matchoversigterne.
+- Mine talenter (fire farver): i-knapper på målkategorier og færdige mål.
+- Målbeskrivelse: i-knappen på forsiden og Mine mål.
+- Målknuseren: klik på medaljen i Achievements for at se belønningen som demo.
+- Introduktion: åbner automatisk oven på index.html første gang i fanen.
+  Luk med krydset eller Escape. Knappen Introduktion kan åbne den igen.
+  Vis ikke igen gemmes i browseren. Fjern fluebenet for at se introduktionen
+  automatisk igen i en ny fane. Ret tekst og videoforhåndsvisning i index.html.
+  Videoen kan tilsluttes, når I har URL'en.
+
+De almindelige pop-ups lukkes med LUK/kryds, ved klik udenfor eller Escape.
+Lange pop-ups kan scrolles på en lille skærm.
+
+4. QUIZZEN – ÉT FÆLLES KORT
+------------------------
+Ret teksten og rækkefølgen i listen sporgsmaal i quiz.js.
+Listen kategorier i samme fil bestemmer overskrift og billede for hver kategori.
+Quizkortet og hjælpen ligger i quiz.html. Udseendet ligger i afsnit 5 i style.css.
+Adresseenden #spm-2 viser spørgsmål 2. JavaScript opdaterer kort og fremdrift.
+Ja, nej og ved ikke går videre, og tilbagepilen går ét spørgsmål tilbage.
+X fører til swipe-introen. Efter sidste spørgsmål åbnes demoresultatet fra Figma.
+
+5. DETTE SKAL I SELV GØRE MED JAVASCRIPT
+----------------------------------------
+- Rigtigt swipe med fingeren, registrering og genbrug af quizsvar.
+- Beregning af interesseprofil og personlige jobforslag.
+- Gemme, hente og slette mål, tilføje/fjerne challenges, datoer og indstillinger.
+- Gøre måloversigter og forsidens før/efter-tilstand dynamiske.
+- Beregne progression, flytte markøren på stien og opdatere medaljer.
+- Automatisk vise Målknuseren-pop-up efter 10 gennemførte mål.
+- Tilføje indhold til de øvrige job-pop-ups og mål/challenges.
+- Videoer: indsæt jeres video-URL. HTML kan afspille en video uden JS.
+
+De faktisk viste Figma-sider og eksempler er forbundet.
+Introduktionens visningsvalg gemmes i browseren. Mål og quizsvar er stadig demo.
+De øvrige appfaner er ikke udviklet i denne prototype.
+Dato- og tidsfelter er ægte HTML-felter, så deres visning kan variere
+fra browser til browser. Der er ikke iPhone-tid eller batteribjælke i toppen.
