@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Swipe Your Talent – Play Your Talent</title>
     <link rel="stylesheet" href="style.css">
+    <script src="bundmenu.js" defer></script>
     <script src="swipe.js" defer></script>
 </head>
 <body>
@@ -94,32 +95,8 @@
 
     </main>
 
-    <!-- BUNDMENU: Fem lige brede felter.
-         AI-Buddy tager demoen tilbage til forsiden. De øvrige appfaner er uden for jeres Figma-prototype. -->
-    <footer class="bundmenu">
-        <nav class="menu-punkter" aria-label="Hovedmenu">
-            <div class="menu-punkt" aria-disabled="true">
-                <div class="menu-kompas"><img src="assets/figma/kompas.png" alt=""></div>
-                <span>Talenter</span>
-            </div>
-            <div class="menu-punkt" aria-disabled="true">
-                <img class="menu-ikon" src="app-ikoner/05-oversigt.png" alt="">
-                <span>Programmer</span>
-            </div>
-            <div class="menu-punkt" aria-disabled="true">
-                <img class="menu-ikon" src="app-ikoner/06-faellesskab.png" alt="">
-                <span>Kollegaer</span>
-            </div>
-            <a class="menu-punkt menu-aktiv" href="index.html" aria-label="AI-Buddy – til forsiden">
-                <img class="menu-ikon" src="app-ikoner/07-uddannelse.png" alt="">
-                <span>AI-Buddy</span>
-            </a>
-            <div class="menu-punkt" aria-disabled="true">
-                <img class="menu-ikon" src="app-ikoner/08-indstillinger.png" alt="">
-                <span>Mere</span>
-            </div>
-        </nav>
-    </footer>
+    <!-- BUNDMENU: Indholdet redigeres samlet i bundmenu.js. -->
+    <footer class="bundmenu" data-fane="programmer"></footer>
 
 </div>
 

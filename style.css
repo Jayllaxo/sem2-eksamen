@@ -141,10 +141,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
    2. FÆLLES TOP, OVERSKRIFT OG BUNDMENU
    ================================================== */
 
-/* Den blå topkant ligger under telefonens egen statuslinje. */
+/* Topfeltet har samme proportioner som den oprindelige statuslinje. */
 .statuslinje {
     flex-shrink: 0;
-    height: 6px;
+    width: 100%;
+    aspect-ratio: 1252 / 168;
     background-color: #1b4c62;
 }
 
@@ -252,6 +253,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Fem ens felter med de lokale ikoner. Menuen bliver i bunden under rulning. */
 .bundmenu {
+    --bundmenu-bundluft: max(40px, env(safe-area-inset-bottom));
     position: sticky;
     bottom: 0;
     z-index: 3;
@@ -260,8 +262,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     background-color: #ffffff;
     border-top: 1px solid #dfe5eb;
     box-shadow: 0 -3px 10px #00000006;
-    padding: 8px 8px 40px;
-    padding-bottom: max(40px, env(safe-area-inset-bottom));
+    padding: 8px 8px var(--bundmenu-bundluft);
     margin-top: auto;
 }
 
@@ -282,14 +283,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     font-size: 10px;
     line-height: 12px;
     font-weight: 600;
-    color: #687485;
+    color: var(--menufarve, #687485);
+    background-color: var(--menubaggrund, transparent);
     border-radius: 12px;
+}
+
+.menu-programmer {
+    border: 0;
+    padding: 0;
+    cursor: pointer;
 }
 
 .menu-ikon {
     width: 24px;
     height: 24px;
     object-fit: contain;
+    filter: var(--menufilter, none);
 }
 
 .menu-kompas {
@@ -306,19 +315,54 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     height: 38px;
     max-width: none;
     flex-shrink: 0;
-    opacity: 0.62;
+    opacity: var(--kompas-synlighed, 0.62);
+    filter: var(--menufilter, none);
 }
 
-.menu-aktiv {
-    color: #117a91;
-    background-color: #e7f6f7;
+/* data-fane viser sidens fane. En åben programliste fremhæver altid Programmer. */
+.bundmenu[data-fane="talenter"]:not(:has(#programmer-menu:popover-open)) .menu-talenter,
+.bundmenu[data-fane="programmer"] .menu-programmer,
+.bundmenu:has(#programmer-menu:popover-open) .menu-programmer {
+    --menufarve: #117a91;
+    --menubaggrund: #e7f6f7;
+    --menufilter: brightness(0) saturate(100%) invert(39%) sepia(63%) saturate(1057%) hue-rotate(151deg);
+    --kompas-synlighed: 1;
 }
 
-/* Det aktive ikon farves turkis. Selve ikonet genbruges fra projektets billeder. */
-.menu-aktiv .menu-ikon,
-.menu-aktiv .menu-kompas img {
-    filter: brightness(0) saturate(100%) invert(39%) sepia(63%) saturate(1057%) hue-rotate(151deg);
-    opacity: 1;
+/* Pop-up'en ligger lige over bundmenuen uden at dække resten af siden med en baggrund. */
+.programmer-menu {
+    position: fixed;
+    inset: auto 0 calc(var(--bundmenu-bundluft) + 61px);
+    width: min(212px, calc(100% - 24px));
+    max-height: calc(100dvh - var(--bundmenu-bundluft) - 73px);
+    margin: 0 auto;
+    padding: 6px 12px;
+    border: 1px solid #eef2f6;
+    border-radius: 9px;
+    background-color: white;
+    box-shadow: 0 8px 28px #1f2a441f;
+    overflow: auto;
+}
+
+.program-punkt {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 10px;
+    color: #1f2a44;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.program-punkt img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.program-punkt[aria-disabled="true"] {
+    color: #687485;
 }
 
 

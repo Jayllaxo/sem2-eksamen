@@ -36,6 +36,7 @@ challenges-...-2.html      Tomme byggeklodser til to andre mål.
 udviklingssti.html         Sti og samlet progression.
 achievements.html          Medaljer, progression og Målknuseren-pop-up.
 style.css                  CSS til alle sider, i 12 nummererede afsnit.
+bundmenu.js                Fælles HTML til bundmenuen og pop-up'en Programmer.
 assets/figma/              Illustrationer, ikoner og former fra Figma.
 app-ikoner/                Jeres eksisterende ikoner.
 
@@ -58,9 +59,10 @@ Sådan retter I et foreslået mål:
 CSS er samlet i style.css:
 - .kort: fælles udseende på kort.
 - .knap: fælles mørk knap.
-- .statuslinje: den smalle blå kant øverst i appen.
+- .statuslinje: det blå felt øverst i appen.
 - .bundmenu og .menu-punkt: de fem lige brede navigationsfelter nederst.
-  Ikonerne ligger i app-ikoner/ og assets/figma/. Klassen menu-aktiv markerer det valgte felt.
+  Ikonerne ligger i app-ikoner/ og assets/figma/. data-fane angiver, om siden hører
+  under Talenter eller Programmer. En åben programliste fremhæver Programmer.
 - .swipe-kort, .swipe-knapper: spørgsmålskortet og de fem knapper.
 - .popup: størrelse og udseende på alle pop-ups.
 - # og punktum: # matcher et id; . matcher et class-navn.
@@ -86,6 +88,8 @@ tekst og farve. Skift også popovertarget på LUK-knappen, og id/aria-labelledby
 på pop-up-overskriften, så de passer. Alle id'er skal være unikke på siden.
 
 Andre pop-ups:
+- Programmer: åbnes i bundmenuen. Swipe Your Talent og Mål er links.
+  Talent check-in og Pulsmåling er inaktive. Rediger menuteksterne i bundmenu.js.
 - Hjælp til Swipe: åbnes med i-knappen på alle 30 spørgsmål; samme pop-up.
 - Talenter og interesser: i-knappen på matchoversigterne.
 - Mine talenter (fire farver): i-knapper på målkategorier og færdige mål.
