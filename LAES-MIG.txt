@@ -7,6 +7,12 @@ målaktiveringen og Swipe Your Talent. Projektet bruger ingen biblioteker eller 
 Designet tager udgangspunkt i Prototype (Version 3) i jeres Figma.
 Alle skrifttyper er lokale (Lato og Inter i assets/fonts/).
 
+ÅBN SOM APP PÅ IPHONE
+Åbn projektets webadresse i Safari. Vælg Del, Føj til hjemmeskærm og Slå Åbn som
+webapp til. Åbn derefter ikonet fra hjemmeskærmen. app.webmanifest angiver
+forsiden og appikonet. Åbn en adresse via en lokal server eller webhosting,
+så Safari kan hente filerne.
+
 1. SIDERNES OPBYGNING
 -------------------
 index.html                 Første forside. Introduktionen åbner oven på den.
@@ -60,6 +66,8 @@ CSS er samlet i style.css:
 - .kort: fælles udseende på kort.
 - .knap: fælles mørk knap.
 - .statuslinje: det blå felt øverst i appen.
+- På mobil fylder appen hele browservinduet. viewport-fit=cover i HTML og
+  safe-area-inset i CSS giver plads til telefonens skærmkanter.
 - .bundmenu og .menu-punkt: de fem lige brede navigationsfelter nederst.
   Ikonerne ligger i app-ikoner/ og assets/figma/. data-fane angiver, om siden hører
   under Talenter eller Programmer. En åben programliste fremhæver Programmer.

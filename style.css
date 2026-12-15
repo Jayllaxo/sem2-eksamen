@@ -64,11 +64,11 @@ body {
     color: #000000;
 }
 
-/* Figma bruger en iPhone 16-ramme på 393 px.
-   max-width lader siden blive mindre på smalle mobiler. */
+/* På computer beholder appen bredden fra Figma. Mobilreglen står nederst. */
 .app {
     max-width: 393px;
     min-height: 100vh;
+    min-height: 100dvh;
     margin: 0 auto;
     background-color: #f4f7fb;
     display: flex;
@@ -162,8 +162,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .indhold {
+    --side-luft: 15px;
     flex: 1;
-    padding: 0 15px;
+    padding-left: max(var(--side-luft), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--side-luft), env(safe-area-inset-right, 0px));
 }
 
 /* Sideoverskriften ligger ved siden af et ikon.
@@ -267,7 +269,8 @@ img.kompas {
     background-color: #ffffff;
     border-top: 1px solid #dfe5eb;
     box-shadow: 0 -3px 10px #00000006;
-    padding: 8px 8px var(--bundmenu-bundluft);
+    padding: 8px max(8px, env(safe-area-inset-right, 0px))
+        var(--bundmenu-bundluft) max(8px, env(safe-area-inset-left, 0px));
     margin-top: auto;
 }
 
@@ -1654,7 +1657,7 @@ progress::-webkit-progress-value {
 }
 
 .side-aktiver .gem-maal {
-    margin: 30px auto 0;
+    margin: 30px auto;
 }
 
 .side-mine-maal {
@@ -2402,7 +2405,7 @@ progress::-webkit-progress-value {
     .reward-top { gap: 12px; }
     .reward-top h2 { font-size: 21px; line-height: 25px; }
     .maal-valg { padding-left: 25px; padding-right: 31px; }
-    .indhold { padding-left: 12px; padding-right: 12px; }
+    .indhold { --side-luft: 12px; }
     .sidehoved { gap: 5px; margin-left: 0; margin-right: 0; }
     .sidehoved-tekst p { font-size: 13px; line-height: 16px; }
     .sidehoved .ikon { width: 44px; }
@@ -2418,4 +2421,38 @@ progress::-webkit-progress-value {
     .match-diagramkort .farver { column-gap: 16px; }
     .side-achievements .sidehoved .streak { font-size: 15px; }
     .spil-sti { margin-left: -12px; margin-right: -12px; }
+}
+
+/* Mobilvisningen bruger hele browservinduet. Top og bund giver plads til telefonens kanter. */
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+    body {
+        background-color: #f4f7fb;
+    }
+
+    .app {
+        width: 100%;
+        max-width: none;
+        min-height: 100dvh;
+        margin: 0;
+    }
+
+    .statuslinje {
+        aspect-ratio: auto;
+        height: max(53px, env(safe-area-inset-top, 0px));
+    }
+}
+
+/* Når appen åbnes fra hjemmeskærmen, følger kanterne statusfeltet og menuen. */
+@media (display-mode: standalone) {
+    html {
+        background-color: #1b4c62;
+    }
+
+    body {
+        background-color: #fff;
+    }
+
+    .bundmenu {
+        --bundmenu-bundluft: max(10px, env(safe-area-inset-bottom, 0px));
+    }
 }
