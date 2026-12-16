@@ -1484,7 +1484,7 @@ progress::-webkit-progress-value {
 }
 
 .maal-valg span {
-    max-width: 226px;
+    max-width: 100%;
 }
 
 .maal-valg .plus {
@@ -1724,6 +1724,7 @@ progress::-webkit-progress-value {
 
 .maal-navn {
     flex: 1;
+    max-width: none;
     font-size: 14px;
     font-weight: 600;
 }
