@@ -31,10 +31,27 @@ const demoTalenterAI = {
 
 function laesSwipeSvarAI() {
     try {
-        return JSON.parse(sessionStorage.getItem(swipeSvarNoegleAI));
+        const resultat = JSON.parse(sessionStorage.getItem(swipeSvarNoegleAI));
+        return Array.isArray(resultat?.svar) ? resultat : null;
     } catch {
         return null;
     }
+}
+
+function swipeErFaerdigAI(resultat) {
+    return resultat && resultat.antal > 0 && resultat.svar.filter(Boolean).length === resultat.antal;
+}
+
+const forsideSwipeAI = document.querySelector("[data-ai-swipe-forside]");
+if (forsideSwipeAI) {
+    const tekst = forsideSwipeAI.querySelector("span");
+    const startTekst = tekst.textContent;
+    const startLink = forsideSwipeAI.getAttribute("href");
+    window.addEventListener("pageshow", () => {
+        const faerdig = swipeErFaerdigAI(laesSwipeSvarAI());
+        forsideSwipeAI.href = faerdig ? "resultat.html" : startLink;
+        tekst.textContent = faerdig ? "Se dit resultat" : startTekst;
+    });
 }
 
 function gemSwipeSvarAI(nummer, antal, kategori, point) {
@@ -50,7 +67,30 @@ function gemSwipeSvarAI(nummer, antal, kategori, point) {
 }
 
 const startSwipeAI = document.querySelector("[data-ai-swipe-start]");
-startSwipeAI?.addEventListener("click", () => {
+if (startSwipeAI) {
+    // Læs fremdriften, også når man vender tilbage via browserens tilbageknap.
+    window.addEventListener("pageshow", () => {
+        const resultat = laesSwipeSvarAI();
+        const tekst = startSwipeAI.querySelector("span");
+        startSwipeAI.href = "swipe.html#spm-1";
+        tekst.textContent = "Start din interesserejse";
+        if (!resultat?.svar.some(Boolean)) return;
+
+        const manglendeSvar = resultat.svar.findIndex((svar) => !svar);
+        const besvaret = manglendeSvar === -1 ? resultat.svar.length : manglendeSvar;
+        if (swipeErFaerdigAI(resultat)) {
+            startSwipeAI.href = "resultat.html";
+            tekst.textContent = "Se dit resultat";
+        } else {
+            startSwipeAI.href = "swipe.html#spm-" + (besvaret + 1);
+            tekst.textContent = "Fortsæt din interesserejse";
+        }
+    });
+}
+
+// Først et tryk på Tag testen igen sletter svarene i fanen.
+const tagTestIgenAI = document.querySelector("[data-ai-swipe-igen]");
+tagTestIgenAI?.addEventListener("click", () => {
     try {
         sessionStorage.removeItem(swipeSvarNoegleAI);
     } catch {
@@ -71,7 +111,7 @@ if (swipeTrinAI) {
 
 function beregnSwipeProfilAI() {
     const resultat = laesSwipeSvarAI();
-    const klar = resultat && resultat.antal > 0 && resultat.svar.filter(Boolean).length === resultat.antal;
+    const klar = swipeErFaerdigAI(resultat);
     const interesser = { mennesker: 25, kreativitet: 92, handling: 65, ambition: 50 };
     if (klar) {
         for (const [id, tema] of Object.entries(swipeTemaerAI)) {
@@ -85,6 +125,9 @@ function beregnSwipeProfilAI() {
 }
 
 const swipeProfilAI = beregnSwipeProfilAI();
+if (tagTestIgenAI) {
+    tagTestIgenAI.hidden = swipeProfilAI.demo;
+}
 
 function tegnRingAI(element, grupper, point) {
     const sum = Object.values(point).reduce((sum, tal) => sum + tal, 0);

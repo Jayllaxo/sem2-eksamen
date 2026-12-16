@@ -834,10 +834,6 @@ progress::-webkit-progress-value {
     font-weight: 400;
 }
 
-.swipe-tre .swipe-sporgsmaal {
-    font-weight: 700;
-}
-
 .swipe-knapper {
     display: flex;
     align-items: center;
