@@ -1392,7 +1392,7 @@ progress::-webkit-progress-value {
 /* Se mine mål - mørkeblå knap */
 .mine-maal-knap {
     width: 269px;
-    min-height: 30px;
+    min-height: 35px;
     padding: 5px 12px;
     margin: 30px auto;
     font-size: 16px;
