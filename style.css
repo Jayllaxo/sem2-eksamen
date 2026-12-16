@@ -1385,6 +1385,15 @@ progress::-webkit-progress-value {
     margin: 21px auto 0;
 }
 
+/* Se mine mål - mørkeblå knap */
+.mine-maal-knap {
+    width: 269px;
+    min-height: 35px;
+    padding: 5px 12px;
+    margin: 30px auto;
+    font-size: 16px;
+}
+
 .side-kategori {
     min-height: max(100vh, 941px);
 }
