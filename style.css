@@ -665,6 +665,11 @@ img.kompas {
     gap: 10px;
 }
 
+/* Placering af informationsikon */
+.side-swipe-intro .info-ikon {
+    top: 15px;
+}
+
 .side-swipe-intro h1 {
     font-size: clamp(24px, 8vw, 32px);
     line-height: 1.15;
