@@ -1,0 +1,66 @@
+/* AI-GENERERET AF CODEX – noter og uddannelsesdetaljer til Swipe. */
+
+.ai-profil-kilde {
+    margin: 0 6px 12px;
+    color: #536176;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.resultat-tekst .ai-profil-kilde {
+    margin: 9px 0 0;
+    font-weight: 400;
+}
+
+.swipe-igen {
+    display: block;
+    width: fit-content;
+    margin: -8px auto 16px;
+    color: #175f76;
+    text-decoration: underline;
+}
+
+.swipe-igen[hidden] {
+    display: none;
+}
+
+.uddannelse-popup {
+    width: 322px;
+    border-radius: 12px;
+    padding: 18px 22px;
+}
+
+.uddannelse-popup-top {
+    padding-right: 34px;
+}
+
+/* Placér luk-knappen fra pop-up'ens kant, uanset hvor lang overskriften er. */
+.uddannelse-popup-luk {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+}
+
+.uddannelse-popup-top h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 23px;
+}
+
+.uddannelse-popup-tekst p {
+    margin: 10px 0;
+    font-size: 12px;
+    line-height: 14px;
+}
+
+.uddannelse-popup a {
+    display: inline-block;
+    margin-top: 6px;
+    color: #175f76;
+    text-decoration: underline;
+    font-weight: 700;
+}
