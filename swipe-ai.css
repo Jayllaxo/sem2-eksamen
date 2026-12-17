@@ -12,6 +12,18 @@
     font-weight: 400;
 }
 
+.swipe-igen {
+    display: block;
+    width: fit-content;
+    margin: -8px auto 16px;
+    color: #175f76;
+    text-decoration: underline;
+}
+
+.swipe-igen[hidden] {
+    display: none;
+}
+
 .uddannelse-popup {
     width: 322px;
     border-radius: 12px;

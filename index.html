@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="da" xmlns="http://www.w3.org/1999/html">
+<html lang="da">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="bundmenu.js" defer></script>
     <script src="introduktion.js" defer></script>
+    <script src="swipe-profil-ai.js" defer></script>
 </head>
 <body>
 
@@ -70,7 +71,7 @@
         <section class="kort forside-kort">
             <h2>Swipe your talent</h2>
             <p class="maal-graa">Find ud af hvad dine interesser er og få hjælp til at finde din uddannelse eller karriere vej.</p>
-            <a class="knap" href="swipe-intro.html">Start din interesserejse <img src="assets/figma/hvid-pil.png" alt="" class="pil"></a>
+            <a class="knap" href="swipe-intro.html" data-ai-swipe-forside><span>Start din interesse</span> <img src="assets/figma/hvid-pil.png" alt="" class="pil"></a>
         </section>
 
         <!-- KORT 2: Mål -->
@@ -97,15 +98,7 @@
         <button type="button" class="popup-luk ikon-knap" popovertarget="maal-info" popovertargetaction="hide" aria-label="Luk"><img src="assets/figma/luk-rund.png" alt=""></button>
         <div class="lille-overskrift">Mine mål</div>
         <h1 id="maal-info-titel">Mål</h1>
-        <p>Har du gennemført ‘Play Your Talent’ og ‘Swipe Your Talent’-testene, kan du nu sætte dine egne mål og omsætte din viden om dine talenter og interesser til handling.</p>
-
-        <p>Ved at sætte mål for dig selv skaber du retning for din personlige og faglige udvikling. Målene hjælper dig med at fastholde dit fokus, udfordre dig selv og blive mere bevidst om dine styrker og udviklingsmuligheder.</p>
-
-        <p>Tryk ind på ‘Mål’, og opret dine egne mål eller vælg mellem de prædefinerede mål, alt efter hvad du ønsker at udvikle.<br>
-            Brug de små challenges til at komme tættere på at fuldføre dit mål.<br>
-            Undervejs kan du følge din progression på din udviklingssti, opnå medaljer og låse op for belønninger, som du kan bruge uden for appen.</p>
-
-        <p>Du bestemmer selv tempoet og retningen for din udvikling. Kun du sætter grænsen for din egen udvikling.</p>
+        <p>Sæt dine egne mål eller vælg nogle af de prædefinerede mål, for at udvikle på dine svagheder eller styrker. Kun du sætter grænsen for din egen udvikling.</p>
     </div>
 
     <!-- INTRODUKTION: introduktion.js åbner dialogen oven på forsiden ved appstart. -->
