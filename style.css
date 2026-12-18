@@ -224,6 +224,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     overflow: hidden;
 }
 
+.side-maal .rundt-ikon {
+    width: 40px;
+    height: 40px;
+}
+
 /* PNG'en har lidt mere gennemsigtig luft i bunden. Flyt motivet ned til midten. */
 img.kompas {
     transform: translateY(4.5%);
@@ -1326,14 +1331,21 @@ progress::-webkit-progress-value {
 .side-maal .sidehoved {
     min-height: 168px;
     margin-left: -6px;
-    gap: 0;
+    gap: 10px;
     padding-top: 37px;
 }
 
 .side-maal .sidehoved .ikon {
+    width: 45px;
+    height: 45px;
+    margin-top: 9px;
+}
+
+.side-maal .sidehoved .ikon img {
     width: 54px;
     height: 54px;
-    margin-top: 9px;
+    max-width: none;
+    flex-shrink: 0;
 }
 
 .side-maal .sidehoved-tekst p {
