@@ -1,111 +1,417 @@
 <!DOCTYPE html>
+
+<!-- Angiver, at sidens sprog er dansk -->
 <html lang="da">
+
 <head>
+
+    <!-- Gør det muligt at vise danske tegn som æ, ø og å -->
     <meta charset="UTF-8">
+
+    <!-- Tilpasser siden til brugerens skærmstørrelse -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Henter oplysninger om appen fra manifest-filen -->
     <link rel="manifest" href="app.webmanifest">
+
+    <!-- Appens ikon, når den tilføjes til hjemmeskærmen på en Apple-enhed -->
     <link rel="apple-touch-icon" href="assets/Logo.png">
+
+    <!-- Gør det muligt at vise hjemmesiden som en app på Apple-enheder -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Sidens titel, som vises i browserfanen -->
     <title>Trivsel og Motivation – Play Your Talent</title>
+
+    <!-- Henter vores fælles CSS-fil, som styrer sidens design -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Henter vores fælles bundmenu.
+         Defer sørger for, at HTML-koden indlæses, før JavaScript udføres. -->
     <script src="bundmenu.js" defer></script>
+
 </head>
+
 <body>
 
+<!-- SIDENS OVERORDNEDE BEHOLDER -->
+
+<!-- App er den fælles klasse, som bruges til appens overordnede layout.
+     Side-kategori og kort-kategori bruges til at style denne type kategoriside.
+     Flere klasser gør det muligt at genbruge styling fra vores CSS-fil. -->
 <div class="app side-kategori kort-kategori" id="top">
+
+    <!-- Efterligner telefonens statuslinje.
+         Aria-hidden skjuler elementet for skærmlæsere,
+         da det kun har en visuel funktion. -->
     <div class="statuslinje" aria-hidden="true"></div>
 
+
+    <!-- TOPPEN AF SIDEN -->
+
     <header class="top">
+
+        <!-- Play Your Talents logo -->
         <img src="assets/figma/logo.png" alt="Play Your Talent" class="logo">
+
+        <!-- Den grønne sekskant repræsenterer kategorien Trivsel og Motivation.
+             Alt er tom, da billedet fungerer som et dekorativt element. -->
         <img src="assets/figma/sekskant-groen.svg" alt="" class="sekskant kategori-badge">
+
     </header>
+
+
     <!-- SIDENS INDHOLD -->
+
+    <!-- Main indeholder sidens primære indhold -->
     <main class="indhold">
+
+
         <!-- SIDENS OVERSKRIFT -->
+
         <header class="sidehoved">
-            <a class="ikon" href="maal.html" aria-label="Tilbage"><img src="assets/figma/tilbage.png" alt=""></a>
+
+            <!-- Tilbageknap, som fører brugeren tilbage til oversigten over målkategorier.
+                 Aria-label beskriver knappens funktion for skærmlæsere. -->
+            <a class="ikon" href="maal.html" aria-label="Tilbage">
+                <img src="assets/figma/tilbage.png" alt="">
+            </a>
+
+
+            <!-- Beholder til sidens overskrifter og introduktionstekst -->
             <div class="sidehoved-tekst">
+
+                <!-- Lille overskrift, som viser hvilken del af appen brugeren befinder sig i -->
                 <div class="lille-overskrift">Mål</div>
+
+                <!-- Sidens primære overskrift -->
                 <h1>Trivsel og Motivation</h1>
+
+                <!-- Kort beskrivelse af kategoriens formål -->
                 <p>Vælg og opnå mål, der kan hjælpe dig med din trivsel og motivation.</p>
+
             </div>
-            <button type="button" class="info-ikon ikon-knap" popovertarget="farveforklaring" aria-label="Hvad betyder farverne?"><img src="app-ikoner/03-information.png" alt=""></button>
+
+
+            <!-- Informationsknap -->
+
+            <!-- Popovertarget henviser til pop-up-vinduets id.
+                 Når brugeren trykker på knappen, åbnes farveforklaringen.
+                 Dette fungerer gennem HTML uden ekstra JavaScript. -->
+            <button type="button"
+                    class="info-ikon ikon-knap"
+                    popovertarget="farveforklaring"
+                    aria-label="Hvad betyder farverne?">
+
+                <img src="app-ikoner/03-information.png" alt="">
+
+            </button>
+
         </header>
-        <!-- FORDELE -->
+
+
+
+        <!-- FORDELE VED AT ARBEJDE MED MÅL -->
+
+        <!-- Section samler indhold, der hører tematisk sammen.
+             Kort, smalt-kort og fordele-kort er CSS-klasser,
+             som styrer boksens udseende, størrelse og placering. -->
         <section class="kort smalt-kort fordele-kort">
+
             <h2>Hvad kan målene hjælpe dig med?</h2>
+
+            <!-- Ul opretter en liste uden nummerering.
+                 Hvert li-element indeholder en fordel ved at arbejde med målene.
+
+                 Formålet er at gøre det tydeligt for brugeren,
+                 hvilken værdi målene kan have i hverdagen. -->
             <ul class="maal-fordele">
+
                 <li>🎯 Forstå hvad der giver dig energi</li>
+
                 <li>🎯 Identificere, hvad der dræner dig</li>
+
                 <li>🎯 Skabe mere overskud i hverdagen</li>
+
                 <li>🎯 Forstå din egen motivation</li>
+
                 <li>🎯 Fastholde din motivation</li>
+
                 <li>🎯 Prioritere dine egne behov</li>
+
             </ul>
+
         </section>
 
-        <!-- MULIGE MÅL: Værdien efter ?maal= findes i aktiver-maal.js. -->
+
+
+        <!-- PRÆDEFINEREDE MÅL -->
+
+        <!-- Denne sektion indeholder de mål, som brugeren
+             kan vælge inden for Trivsel og Motivation. -->
         <section class="maal-liste">
+
+            <!-- Klassen centreret bruges til at centrere teksten -->
             <h2 class="centreret">Mål</h2>
-            <p class="centreret maal-graa">Vælg et mål og opnå det ved hjælp af overskuelige udfordringer.</p>
-            <a class="maal-valg" href="aktiver-maal.html?maal=bedre-balance"><span>Skab en bedre balance mellem studie, arbejde og fritid.</span><img src="assets/figma/plus.svg" alt="" class="plus"></a>
-            <a class="maal-valg" href="aktiver-maal.html?maal=find-min-energi"><span>Find ud af, hvad der giver mig energi.</span><img src="assets/figma/plus.svg" alt="" class="plus"></a>
-            <a class="maal-valg" href="aktiver-maal.html?maal=find-min-motivation"><span>Find ud af, hvad der motiverer mig.</span><img src="assets/figma/plus.svg" alt="" class="plus"></a>
-            <a class="maal-valg" href="aktiver-maal.html?maal=kom-i-gang"><span>Bliv bedre til at komme i gang med mine opgaver.</span><img src="assets/figma/plus.svg" alt="" class="plus"></a>
-            <a class="knap lyseblaa-knap" href="opret-maal.html">Opret mit eget mål <img src="assets/figma/plus.svg" alt="" class="plus"></a>
+
+            <!-- Klassen maal-graa giver teksten dens grå farve -->
+            <p class="centreret maal-graa">
+                Vælg et mål og opnå det ved hjælp af overskuelige udfordringer.
+            </p>
+
+
+            <!-- Alle de prædefinerede mål fører til aktiver-maal.html.
+
+                 Værdien efter ?maal= fortæller JavaScript,
+                 hvilket mål brugeren har valgt.
+
+                 Aktiver-maal.js læser værdien fra URL'en
+                 og finder det tilhørende mål og dets challenges
+                 i HTML-skabelonen på aktiveringssiden.
+
+                 På den måde kan vi genbruge den samme HTML-side
+                 til flere forskellige mål. -->
+
+
+            <!-- MÅL 1: Bedre balance -->
+
+            <a class="maal-valg" href="aktiver-maal.html?maal=bedre-balance">
+
+                <!-- Span indeholder målets navn -->
+                <span>Skab en bedre balance mellem studie, arbejde og fritid.</span>
+
+                <!-- Plusikonet viser visuelt, at brugeren kan vælge målet -->
+                <img src="assets/figma/plus.svg" alt="" class="plus">
+
+            </a>
+
+
+            <!-- MÅL 2: Find min energi -->
+
+            <a class="maal-valg" href="aktiver-maal.html?maal=find-min-energi">
+
+                <span>Find ud af, hvad der giver mig energi.</span>
+
+                <img src="assets/figma/plus.svg" alt="" class="plus">
+
+            </a>
+
+
+            <!-- MÅL 3: Find min motivation -->
+
+            <a class="maal-valg" href="aktiver-maal.html?maal=find-min-motivation">
+
+                <span>Find ud af, hvad der motiverer mig.</span>
+
+                <img src="assets/figma/plus.svg" alt="" class="plus">
+
+            </a>
+
+
+            <!-- MÅL 4: Kom i gang med opgaver -->
+
+            <a class="maal-valg" href="aktiver-maal.html?maal=kom-i-gang">
+
+                <span>Bliv bedre til at komme i gang med mine opgaver.</span>
+
+                <img src="assets/figma/plus.svg" alt="" class="plus">
+
+            </a>
+
+
+
+            <!-- OPRET EGET MÅL -->
+
+            <!-- Hvis de prædefinerede mål ikke passer til brugerens behov,
+                 kan brugeren navigere videre til siden for oprettelse af egne mål.
+
+                 Klassen knap giver linket vores fælles knapdesign.
+                 Lyseblaa-knap tilpasser knappens farve. -->
+            <a class="knap lyseblaa-knap" href="opret-maal.html">
+
+                Opret mit eget mål
+
+                <img src="assets/figma/plus.svg" alt="" class="plus">
+
+            </a>
+
         </section>
 
     </main>
 
-    <!-- BUNDMENU: Indholdet redigeres samlet i bundmenu.js. -->
+
+
+    <!-- BUNDMENU -->
+
+    <!-- Bundmenuen indsættes automatisk gennem bundmenu.js.
+
+         Vi genbruger den samme bundmenu på flere sider,
+         så vi kun behøver at redigere menuens indhold ét sted.
+
+         Data-fane angiver, hvilken del af appen brugeren befinder sig i,
+         og kan bruges til at style det aktive menupunkt. -->
     <footer class="bundmenu" data-fane="programmer"></footer>
 
 </div>
 
-    <!-- POP-UP: Farveforklaring -->
-    <div id="farveforklaring" popover="auto" role="dialog" aria-labelledby="farveforklaring-titel" class="popup info-panel">
-        <header class="info-top">
-            <img src="assets/figma/lang-info.png" alt="" class="lang-info">
-            <div>
-                <div class="lille-overskrift">Mine talenter</div>
-                <h1 id="farveforklaring-titel">Hvad betyder farverne?</h1>
-            </div>
-            <button type="button" class="luk-info ikon-knap" popovertarget="farveforklaring" popovertargetaction="hide" aria-label="Luk"><img src="assets/figma/luk-rund.png" alt=""></button>
-        </header>
 
-        <div class="farve-forklaringer">
-        <section class="farve-forklaring">
-            <img src="assets/figma/farve-blaa.svg" alt="" class="farve-sekskant">
-            <div>
-                <h3>Blå talenter - Tænkende</h3>
-                <p>De blå talenter er tænkende talenter og omhandler den måde du behandler information på.</p>
-            </div>
-        </section>
-        <section class="farve-forklaring">
-            <img src="assets/figma/farve-lilla.svg" alt="" class="farve-sekskant">
-            <div>
-                <h3>Lilla talenter - Fremaddrivende</h3>
-                <p>De lilla talenter er fremaddrevne talenter og omhandler de tankeprocesser, der motiverer dig til handling.</p>
-            </div>
-        </section>
-        <section class="farve-forklaring">
-            <img src="assets/figma/farve-orange.svg" alt="" class="farve-sekskant">
-            <div>
-                <h3>Orange talenter - Påvirkende</h3>
-                <p>De orange talenter er påvirkende talenter og omhandler de tankeprocesser du har for at påvirke andre mennesker.</p>
-            </div>
-        </section>
-        <section class="farve-forklaring">
-            <img src="assets/figma/farve-groen.svg" alt="" class="farve-sekskant">
-            <div>
-                <h3>Grønne talenter - Relaterende</h3>
-                <p>De grønne talenter er relaterende og omhandler de tankeprocesser du bruger for at skabe relationer til andre mennesker.</p>
-            </div>
-        </section>
+
+<!-- POP-UP: FARVEFORKLARING -->
+
+<!-- Id forbinder pop-up-vinduet med informationsknappen.
+
+     Popover="auto" betyder, at vinduet som udgangspunkt er skjult,
+     indtil brugeren åbner det.
+
+     Brugeren kan også lukke vinduet ved at trykke udenfor det
+     eller ved at trykke på Escape.
+
+     Role="dialog" fortæller hjælpemidler, at elementet er et dialogvindue.
+
+     Aria-labelledby henviser til vinduets overskrift,
+     så skærmlæsere kan formidle, hvad vinduet handler om. -->
+<div id="farveforklaring"
+     popover="auto"
+     role="dialog"
+     aria-labelledby="farveforklaring-titel"
+     class="popup info-panel">
+
+
+    <!-- POP-UP-VINDUETS TOP -->
+
+    <header class="info-top">
+
+        <!-- Dekorativt informationsikon -->
+        <img src="assets/figma/lang-info.png" alt="" class="lang-info">
+
+        <div>
+
+            <div class="lille-overskrift">Mine talenter</div>
+
+            <!-- Overskriftens id bruges af aria-labelledby -->
+            <h1 id="farveforklaring-titel">Hvad betyder farverne?</h1>
+
         </div>
-        <button type="button" class="knap info-luk" popovertarget="farveforklaring" popovertargetaction="hide">LUK</button>
+
+
+        <!-- Lukkeknap til pop-up-vinduet.
+
+             Popovertarget fortæller, hvilket vindue knappen tilhører.
+             Popovertargetaction="hide" betyder, at vinduet lukkes,
+             når brugeren trykker på knappen. -->
+        <button type="button"
+                class="luk-info ikon-knap"
+                popovertarget="farveforklaring"
+                popovertargetaction="hide"
+                aria-label="Luk">
+
+            <img src="assets/figma/luk-rund.png" alt="">
+
+        </button>
+
+    </header>
+
+
+
+    <!-- FORKLARING AF TALENTFARVER -->
+
+    <!-- Beholder til de fire talentfarver og deres beskrivelser -->
+    <div class="farve-forklaringer">
+
+
+        <!-- BLÅ TALENTER -->
+
+        <!-- Hver section indeholder en farvet sekskant,
+             en overskrift og en beskrivelse af talentgruppen.
+
+             Vi genbruger de samme CSS-klasser til alle fire grupper,
+             så de får et ensartet design. -->
+        <section class="farve-forklaring">
+
+            <img src="assets/figma/farve-blaa.svg" alt="" class="farve-sekskant">
+
+            <div>
+
+                <h3>Blå talenter - Tænkende</h3>
+
+                <p>De blå talenter er tænkende talenter og omhandler den måde du behandler information på.</p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- LILLA TALENTER -->
+
+        <section class="farve-forklaring">
+
+            <img src="assets/figma/farve-lilla.svg" alt="" class="farve-sekskant">
+
+            <div>
+
+                <h3>Lilla talenter - Fremaddrivende</h3>
+
+                <p>De lilla talenter er fremaddrevne talenter og omhandler de tankeprocesser, der motiverer dig til handling.</p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ORANGE TALENTER -->
+
+        <section class="farve-forklaring">
+
+            <img src="assets/figma/farve-orange.svg" alt="" class="farve-sekskant">
+
+            <div>
+
+                <h3>Orange talenter - Påvirkende</h3>
+
+                <p>De orange talenter er påvirkende talenter og omhandler de tankeprocesser du har for at påvirke andre mennesker.</p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- GRØNNE TALENTER -->
+
+        <section class="farve-forklaring">
+
+            <img src="assets/figma/farve-groen.svg" alt="" class="farve-sekskant">
+
+            <div>
+
+                <h3>Grønne talenter - Relaterende</h3>
+
+                <p>De grønne talenter er relaterende og omhandler de tankeprocesser du bruger for at skabe relationer til andre mennesker.</p>
+
+            </div>
+
+        </section>
+
     </div>
+
+
+    <!-- LUKKEKNAP I BUNDEN -->
+
+    <!-- Giver brugeren endnu en mulighed for at lukke pop-up-vinduet,
+         efter at have læst farveforklaringerne. -->
+    <button type="button"
+            class="knap info-luk"
+            popovertarget="farveforklaring"
+            popovertargetaction="hide">
+
+        LUK
+
+    </button>
+
+</div>
 
 </body>
 </html>

@@ -2,186 +2,528 @@
 <html lang="da">
 <head>
     <meta charset="UTF-8">
+
+    <!-- Tilpasser siden til forskellige skærmstørrelser -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Gør det muligt at tilføje hjemmesiden som en app -->
     <link rel="manifest" href="app.webmanifest">
     <link rel="apple-touch-icon" href="assets/Logo.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Sidens titel som vises i browserens fane -->
     <title>Job- og uddannelsesmuligheder – Play Your Talent</title>
+
+    <!-- Linker HTML til vores fælles CSS-fil -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Henter JavaScript-filen til vores fælles bundmenu.
+    Defer gør at HTML bliver indlæst, inden JavaScript udføres -->
     <script src="bundmenu.js" defer></script>
+
+
     <!-- AI-GENERERET AF CODEX: Lokalt forsøg med Swipe-svar og uddannelsesmatch. -->
+
+    <!-- JavaScript-fil til brugerens Swipe-profil -->
     <script src="swipe-profil-ai.js" defer></script>
+
+    <!-- Ekstra CSS-fil til styling af de AI-genererede funktioner -->
     <link rel="stylesheet" href="swipe-ai.css">
+
+    <!-- JavaScript-fil til uddannelsesdata -->
     <script src="uddannelser-ai.js" defer></script>
+
+    <!-- JavaScript-fil til visning af brugerens uddannelsesmatch -->
     <script src="swipe-match-ai.js" defer></script>
+
 </head>
 <body>
 
+<!-- Samler hele sidens indhold.
+Side-flere-uddannelsesmatch gør det muligt
+at style denne side separat i CSS -->
 <div class="app side-flere-uddannelsesmatch">
+
+    <!-- Efterligner statuslinjen på en mobil.
+    Aria-hidden gør at skærmlæsere springer den over -->
     <div class="statuslinje" aria-hidden="true"></div>
 
-    <!-- TOP: Logo fra jeres Figma-fil -->
-    <header class="top">
 
+    <!-- APPENS LOGO -->
+    <header class="top">
         <img src="assets/figma/logo.png" alt="Play Your Talent" class="logo">
     </header>
 
-    <!-- SIDENS INDHOLD -->
+
+    <!-- SIDENS PRIMÆRE INDHOLD -->
     <main class="indhold">
+
         <!-- SIDENS OVERSKRIFT -->
         <header class="sidehoved">
-            <a class="ikon" href="matches.html" aria-label="Tilbage"><img src="assets/figma/tilbage.png" alt=""></a>
-            <div class="sidehoved-tekst">
 
+            <!-- Tilbageknap som fører brugeren tilbage til matchsiden.
+            Aria-label beskriver knappens funktion for skærmlæsere -->
+            <a class="ikon" href="matches.html" aria-label="Tilbage">
+                <img src="assets/figma/tilbage.png" alt="">
+            </a>
+
+            <!-- Samler overskriften og beskrivelsen,
+            så de kan placeres samlet ved siden af tilbageknappen -->
+            <div class="sidehoved-tekst">
                 <h1>Dine uddannelsesmatch</h1>
                 <p>Se, hvilke uddannelser der ligger tættest på dine interesser og talenter.</p>
             </div>
+
         </header>
 
+
         <!-- AI-GENERERET AF CODEX: swipe-match-ai.js fylder sekskanterne med rangerede uddannelser. -->
+
+        <!-- Data-ai-profil-kilde bruges til at identificere
+        tekstfeltet, der viser information om profilens datagrundlag -->
         <p class="ai-profil-kilde" data-ai-profil-kilde>AI-prøvevisning</p>
+
+
+        <!-- OVERSIGT OVER UDDANNELSESMATCH -->
+
+        <!-- Vi genbruger vores eksisterende kort-klasser.
+        Match-kort og match-kort-lang gør det muligt
+        at tilpasse udseendet til denne side -->
         <section class="kort smalt-kort match-kort match-kort-lang">
+
+
+            <!-- MEST OPLAGTE MATCH -->
+
+            <!-- Samler overskriften, knapperne og uddannelsesmatchene
+            i en gruppe, så de kan styles samlet -->
             <div class="match-gruppe">
+
                 <div class="match-overskrift">
-                    <button type="button" class="match-video ikon-knap" popovertarget="introduktion" aria-label="Se introduktion"><img src="app-ikoner/02-afspil.png" alt=""></button>
+
+                    <!-- AFSPILNINGSKNAP -->
+
+                    <!-- Bruger button, da knappen skal åbne en pop-up
+                    og ikke føre brugeren videre til en ny side.
+
+                    Popovertarget henviser til id'et introduktion
+                    på vores pop-up længere nede i koden -->
+                    <button type="button" class="match-video ikon-knap" popovertarget="introduktion" aria-label="Se introduktion">
+                        <img src="app-ikoner/02-afspil.png" alt="">
+                    </button>
+
                     <h2>Mest oplagte match</h2>
-                    <div class="match-hjaelp"><span>Tryk for detaljer</span><img src="assets/figma/haand.svg" alt=""></div>
-                    <button type="button" class="match-info ikon-knap" popovertarget="farveforklaring" aria-label="Hvad betyder farverne?"><img src="app-ikoner/03-information.png" alt=""></button>
+
+
+                    <!-- VISUEL VEJLEDNING -->
+
+                    <!-- Teksten og håndikonet skal gøre brugeren
+                    opmærksom på, at sekskanterne kan klikkes på -->
+                    <div class="match-hjaelp">
+                        <span>Tryk for detaljer</span>
+                        <img src="assets/figma/haand.svg" alt="">
+                    </div>
+
+
+                    <!-- INFORMATIONSKNAP -->
+
+                    <!-- Åbner pop-up-vinduet med en forklaring
+                    af farverne på talenter og interesser -->
+                    <button type="button" class="match-info ikon-knap" popovertarget="farveforklaring" aria-label="Hvad betyder farverne?">
+                        <img src="app-ikoner/03-information.png" alt="">
+                    </button>
+
                 </div>
+
+
+                <!-- DYNAMISK VISNING AF UDDANNELSER -->
+
+                <!-- Denne div er tom i HTML, da uddannelserne
+                indsættes gennem JavaScript.
+
+                Data-ai-match-gode angiver, at der ønskes
+                vist 15 af de mest oplagte uddannelsesmatch.
+
+                På den måde behøver vi ikke skrive hver enkelt
+                uddannelse direkte ind i HTML-koden -->
                 <div data-ai-match-gode="15"></div>
+
             </div>
 
+
+            <!-- MINDRE OPLAGTE MATCH -->
+
+            <!-- Samme opbygning som den første gruppe.
+            Match-overskrift-kompakt gør det muligt
+            at tilpasse overskriftens layout gennem CSS -->
             <div class="match-gruppe">
+
                 <div class="match-overskrift match-overskrift-kompakt">
+
                     <h2>Mindre oplagte match</h2>
-                    <div class="match-hjaelp"><span>Tryk for detaljer</span><img src="assets/figma/haand.svg" alt=""></div>
+
+                    <!-- Vejledning til brugeren om at trykke
+                    på sekskanterne for at se flere detaljer -->
+                    <div class="match-hjaelp">
+                        <span>Tryk for detaljer</span>
+                        <img src="assets/figma/haand.svg" alt="">
+                    </div>
+
                 </div>
+
+                <!-- JavaScript indsætter de mindre oplagte match.
+                Tallet 8 angiver det ønskede antal uddannelser -->
                 <div data-ai-match-mindre="8"></div>
+
             </div>
+
         </section>
 
     </main>
 
-    <!-- BUNDMENU: Indholdet redigeres samlet i bundmenu.js. -->
+
+    <!-- BUNDMENU -->
+
+    <!-- Bundmenuen hentes gennem bundmenu.js, så vi ikke skal
+    skrive den samme HTML-kode på alle vores sider.
+    Data-fane angiver hvilken fane siden tilhører -->
     <footer class="bundmenu" data-fane="programmer"></footer>
 
 </div>
 
-    <!-- AI-GENERERET AF CODEX: Hver sekskant udfylder og åbner denne pop-up. -->
-    <div id="uddannelse-detaljer" popover="auto" role="dialog" aria-labelledby="uddannelse-detaljer-titel" class="popup uddannelse-popup">
-        <header class="uddannelse-popup-top">
-            <h2 id="uddannelse-detaljer-titel">Uddannelse</h2>
-            <button type="button" class="ikon-knap uddannelse-popup-luk" popovertarget="uddannelse-detaljer" popovertargetaction="hide" aria-label="Luk uddannelsesdetaljer"><img src="assets/figma/kryds.svg" alt=""></button>
-        </header>
-        <div class="uddannelse-popup-tekst">
-            <p data-ai-beskrivelse></p>
-            <p data-ai-match-grund></p>
-            <p data-ai-match-talent></p>
-            <a data-ai-match-kilde href="https://www.ug.dk/">Læs mere på UG.dk</a>
-        </div>
+
+<!-- AI-GENERERET AF CODEX: Hver sekskant udfylder og åbner denne pop-up. -->
+
+<!-- POP-UP MED UDDANNELSESDETALJER -->
+
+<!-- Vi genbruger det samme pop-up-vindue til alle uddannelser.
+
+JavaScript indsætter information om den uddannelse,
+som brugeren har trykket på.
+
+Popover gør det muligt at vise og skjule vinduet.
+Auto gør blandt andet, at vinduet lukkes,
+når brugeren trykker uden for det.
+
+Role dialog fortæller hjælpeteknologier,
+at elementet fungerer som et dialogvindue.
+
+Aria-labelledby henviser til dialogvinduets overskrift -->
+<div id="uddannelse-detaljer" popover="auto" role="dialog" aria-labelledby="uddannelse-detaljer-titel" class="popup uddannelse-popup">
+
+
+    <!-- POP-UP-VINDUETS OVERSKRIFT -->
+    <header class="uddannelse-popup-top">
+
+        <!-- Id'et gør det muligt for JavaScript
+        at finde og ændre overskriften til uddannelsens navn.
+        Id'et bruges også af aria-labelledby -->
+        <h2 id="uddannelse-detaljer-titel">Uddannelse</h2>
+
+
+        <!-- LUKKEKNAP -->
+
+        <!-- Popovertarget henviser til det pop-up-vindue,
+        som knappen skal lukke.
+
+        Popovertargetaction hide gør at knappen
+        kun lukker pop-up-vinduet -->
+        <button type="button" class="ikon-knap uddannelse-popup-luk" popovertarget="uddannelse-detaljer" popovertargetaction="hide" aria-label="Luk uddannelsesdetaljer">
+            <img src="assets/figma/kryds.svg" alt="">
+        </button>
+
+    </header>
+
+
+    <!-- INFORMATION OM DEN VALGTE UDDANNELSE -->
+
+    <!-- De tomme tekstfelter udfyldes gennem JavaScript.
+    Data-attributterne gør det muligt for JavaScript
+    at finde de enkelte felter -->
+    <div class="uddannelse-popup-tekst">
+
+        <!-- Beskrivelse af uddannelsen -->
+        <p data-ai-beskrivelse></p>
+
+        <!-- Forklaring på hvorfor uddannelsen matcher brugeren -->
+        <p data-ai-match-grund></p>
+
+        <!-- Information om sammenhængen med brugerens talenter -->
+        <p data-ai-match-talent></p>
+
+
+        <!-- Link til UddannelsesGuiden, hvor brugeren
+        kan læse mere om uddannelsen.
+
+        Data-ai-match-kilde gør det muligt for JavaScript
+        at finde linket og tilpasse det til uddannelsen -->
+        <a data-ai-match-kilde href="https://www.ug.dk/">Læs mere på UG.dk</a>
+
     </div>
 
-    <!-- POP-UP: Farveforklaring -->
-    <div id="farveforklaring" popover="auto" role="dialog" aria-labelledby="farveforklaring-titel" class="popup info-panel farve-popup-lang">
-        <header class="info-top">
-            <img src="assets/figma/lang-info.png" alt="" class="lang-info">
-            <div>
-                <div class="lille-overskrift">Talenter og interesser</div>
-                <h1 id="farveforklaring-titel">Hvad betyder farverne?</h1>
-            </div>
-            <button type="button" class="luk-info ikon-knap" popovertarget="farveforklaring" popovertargetaction="hide" aria-label="Luk"><img src="assets/figma/luk-rund.png" alt=""></button>
-        </header>
+</div>
 
-        <div class="farve-forklaringer">
+
+<!-- POP-UP MED FARVEFORKLARING -->
+
+<!-- Forklarer betydningen af farverne på både
+Play Your Talents talenter og Swipe Your Talents interesser.
+
+Id'et farveforklaring hænger sammen med popovertarget
+på informationsknappen længere oppe i koden.
+
+Farve-popup-lang gør det muligt at tilpasse
+denne længere udgave af farveforklaringen i CSS -->
+<div id="farveforklaring" popover="auto" role="dialog" aria-labelledby="farveforklaring-titel" class="popup info-panel farve-popup-lang">
+
+
+    <!-- POP-UP-VINDUETS OVERSKRIFT -->
+    <header class="info-top">
+
+        <img src="assets/figma/lang-info.png" alt="" class="lang-info">
+
+        <div>
+            <div class="lille-overskrift">Talenter og interesser</div>
+            <h1 id="farveforklaring-titel">Hvad betyder farverne?</h1>
+        </div>
+
+
+        <!-- Krydset lukker pop-up-vinduet gennem HTML
+        uden brug af yderligere JavaScript -->
+        <button type="button" class="luk-info ikon-knap" popovertarget="farveforklaring" popovertargetaction="hide" aria-label="Luk">
+            <img src="assets/figma/luk-rund.png" alt="">
+        </button>
+
+    </header>
+
+
+    <!-- FORKLARING AF TALENT- OG INTERESSEFARVER -->
+
+    <!-- Samler alle farveforklaringerne i en div,
+    så vi kan styre deres placering og afstand gennem CSS -->
+    <div class="farve-forklaringer">
+
+
+        <!-- PLAY YOUR TALENTS TALENTKATEGORIER -->
+
+        <!-- Hver farveforklaring er opbygget som en section
+        med en farvet sekskant, en overskrift og en beskrivelse.
+
+        Vi genbruger klasserne farve-forklaring og farve-sekskant,
+        så alle forklaringerne får samme visuelle opbygning -->
+
+
+        <!-- BLÅ TALENTER -->
         <section class="farve-forklaring">
+
             <img src="assets/figma/farve-blaa.svg" alt="" class="farve-sekskant">
+
+            <!-- Samler overskriften og beskrivelsen,
+            så de kan placeres ved siden af sekskanten -->
             <div>
                 <h3>Blå talenter - Tænkende</h3>
                 <p>De blå talenter er tænkende talenter og omhandler den måde du behandler information på.</p>
             </div>
+
         </section>
+
+
+        <!-- LILLA TALENTER -->
         <section class="farve-forklaring">
+
             <img src="assets/figma/farve-lilla.svg" alt="" class="farve-sekskant">
+
             <div>
                 <h3>Lilla talenter - Fremaddrivende</h3>
                 <p>De lilla talenter er fremaddrevne talenter og omhandler de tankeprocesser, der motiverer dig til handling.</p>
             </div>
+
         </section>
+
+
+        <!-- ORANGE TALENTER -->
         <section class="farve-forklaring">
+
             <img src="assets/figma/farve-orange.svg" alt="" class="farve-sekskant">
+
             <div>
                 <h3>Orange talenter - Påvirkende</h3>
                 <p>De orange talenter er påvirkende talenter og omhandler de tankeprocesser du har for at påvirke andre mennesker.</p>
             </div>
+
         </section>
+
+
+        <!-- GRØNNE TALENTER -->
         <section class="farve-forklaring">
+
             <img src="assets/figma/farve-groen.svg" alt="" class="farve-sekskant">
+
             <div>
                 <h3>Grønne talenter - Relaterende</h3>
                 <p>De grønne talenter er relaterende og omhandler de tankeprocesser du bruger for at skabe relationer til andre mennesker.</p>
             </div>
+
         </section>
+
+
+        <!-- SWIPE YOUR TALENTS INTERESSEKATEGORIER -->
+
+        <!-- Vi bruger samme opbygning som talentkategorierne,
+        så der er visuel sammenhæng mellem forklaringerne.
+
+        I stedet for en længere beskrivelse bruger vi
+        en punktliste til at vise, hvad interesserne omfatter.
+
+        Ul opretter en punktliste.
+        Li er hvert enkelt punkt på listen -->
+
+
+        <!-- VIOLET INTERESSE: KREATIVITET -->
         <section class="farve-forklaring">
+
             <img src="assets/figma/farve-kreativitet.svg" alt="" class="farve-sekskant">
+
             <div>
                 <h3>Violet interesse - Kreativitet</h3>
+
                 <ul>
                     <li>Kreativitet og idéudvikling</li>
                     <li>Problemløsning og fordybelse</li>
                     <li>Læring og udvikling</li>
                 </ul>
+
             </div>
+
         </section>
+
+
+        <!-- SKOVGRØN INTERESSE: AMBITION -->
         <section class="farve-forklaring">
+
             <img src="assets/figma/farve-ambition.svg" alt="" class="farve-sekskant">
+
             <div>
                 <h3>Skovgrøn interesse - Ambition</h3>
+
                 <ul>
                     <li>Ledelse og indflydelse</li>
                     <li>Konkurrence og resultater</li>
                     <li>Frihed og selvstændighed</li>
                 </ul>
+
             </div>
+
         </section>
+
+
+        <!-- HINDBÆR INTERESSE: MENNESKER -->
         <section class="farve-forklaring">
+
             <img src="assets/figma/farve-mennesker.svg" alt="" class="farve-sekskant">
+
             <div>
                 <h3>Hindbær interesse - Mennesker</h3>
+
                 <ul>
                     <li>Sociale relationer og fællesskaber</li>
                     <li>Omsorg og hjælp</li>
                 </ul>
+
             </div>
+
         </section>
+
+
+        <!-- KOBOLTBLÅ INTERESSE: HANDLING -->
         <section class="farve-forklaring">
+
             <img src="assets/figma/farve-handling.svg" alt="" class="farve-sekskant">
+
             <div>
                 <h3>Koboltblå interesse - Handling</h3>
+
                 <ul>
                     <li>Struktur og organisering</li>
                     <li>Praktisk arbejde og aktivitet</li>
                 </ul>
+
             </div>
+
         </section>
-        </div>
-        <button type="button" class="knap info-luk" popovertarget="farveforklaring" popovertargetaction="hide">LUK</button>
+
     </div>
 
-    <!-- POP-UP: Introduktionsvideo. Kopiér blokken og giv den et nyt id for en ny pop-up. -->
-    <div id="introduktion" popover="auto" role="dialog" aria-labelledby="introduktion-titel" class="popup intro-popup">
-        <button type="button" class="popup-luk ikon-knap" popovertarget="introduktion" popovertargetaction="hide" aria-label="Luk"><img src="assets/figma/luk-rund.png" alt=""></button>
-        <div class="lille-overskrift">Se intro video</div>
-        <h1 id="introduktion-titel">Introduktion</h1>
-        <p>Du har nu taget din første talenttest og fået et resultat der giver dig en fornemmelse af hvad der giver og hvad der dræner din energi.</p>
-        <p><strong>Swipe Your Talent</strong><br>Du kan nu tage Swipe Your Talent testen og få en guideline til hvad du interesserer dig for og dermed hvilken karriere eller uddannelsesvej du skal gå.</p>
-        <p><strong>Mål</strong><br>Sæt dine egne mål eller vælg nogle af de prædefinerede mål, for at udvikle på dine svagheder eller styrker. Kun du sætter grænsen for din egen udvikling.</p>
-        <!-- Figma viser et videobillede. Erstat billedet med jeres video/iframe, når URL'en er klar. -->
-        <div class="intro-video">
-            <img src="assets/figma/intro-video.png" alt="Intro til appens programmer – videoforhåndsvisning">
-        </div>
-        <label class="intro-tjek"><input type="checkbox"> Vis ikke igen</label>
+
+    <!-- LUK-KNAP I BUNDEN AF POP-UP-VINDUET -->
+
+    <!-- Giver brugeren endnu en mulighed for at lukke
+    vinduet efter at have læst farveforklaringerne -->
+    <button type="button" class="knap info-luk" popovertarget="farveforklaring" popovertargetaction="hide">
+        LUK
+    </button>
+
+</div>
+
+
+<!-- POP-UP MED INTRODUKTION -->
+
+<!-- Åbnes gennem afspilningsknappen øverst på siden.
+Pop-up-vinduet introducerer brugeren til vores to funktioner,
+Swipe Your Talent og Mål.
+
+Vi genbruger klassen popup fra vores øvrige pop-up-vinduer.
+Intro-popup gør det muligt at tilpasse udseendet separat -->
+<div id="introduktion" popover="auto" role="dialog" aria-labelledby="introduktion-titel" class="popup intro-popup">
+
+
+    <!-- LUKKEKNAP -->
+
+    <!-- Popovertargetaction hide lukker introduktionsvinduet -->
+    <button type="button" class="popup-luk ikon-knap" popovertarget="introduktion" popovertargetaction="hide" aria-label="Luk">
+        <img src="assets/figma/luk-rund.png" alt="">
+    </button>
+
+
+    <!-- OVERSKRIFT OG INTRODUKTIONSTEKST -->
+
+    <div class="lille-overskrift">Se intro video</div>
+    <h1 id="introduktion-titel">Introduktion</h1>
+
+    <p>Du har nu taget din første talenttest og fået et resultat der giver dig en fornemmelse af hvad der giver og hvad der dræner din energi.</p>
+
+
+    <!-- Strong fremhæver navnet på funktionen.
+    Br laver et linjeskift mellem navnet og beskrivelsen -->
+    <p><strong>Swipe Your Talent</strong><br>Du kan nu tage Swipe Your Talent testen og få en guideline til hvad du interesserer dig for og dermed hvilken karriere eller uddannelsesvej du skal gå.</p>
+
+    <p><strong>Mål</strong><br>Sæt dine egne mål eller vælg nogle af de prædefinerede mål, for at udvikle på dine svagheder eller styrker. Kun du sætter grænsen for din egen udvikling.</p>
+
+
+    <!-- INTRODUKTIONSVIDEO -->
+
+    <!-- I prototypen bruger vi et billede fra Figma
+    til at visualisere placeringen af introduktionsvideoen.
+
+    Billedet kan senere erstattes med en video eller iframe,
+    når den færdige video skal implementeres -->
+    <div class="intro-video">
+        <img src="assets/figma/intro-video.png" alt="Intro til appens programmer – videoforhåndsvisning">
     </div>
+
+
+    <!-- VIS IKKE IGEN -->
+
+    <!-- Checkbox gør det muligt at sætte et flueben.
+    Label gør at brugeren også kan trykke på teksten.
+
+    Hvis brugerens valg skal huskes fremover,
+    kræver det en funktion til at gemme valget -->
+    <label class="intro-tjek">
+        <input type="checkbox"> Vis ikke igen
+    </label>
+
+</div>
 
 </body>
 </html>

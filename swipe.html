@@ -2,31 +2,91 @@
 <html lang="da">
 <head>
     <meta charset="UTF-8">
+
+    <!-- Tilpasser siden til forskellige skærmstørrelser -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Indstillinger til visning af hjemmesiden som en app -->
     <link rel="manifest" href="app.webmanifest">
     <link rel="apple-touch-icon" href="assets/Logo.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Sidens titel som vises i browserens fane -->
     <title>Swipe Your Talent – Play Your Talent</title>
+
+    <!-- Linker HTML til vores fælles CSS-fil -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Henter JavaScript-filen til vores fælles bundmenu -->
     <script src="bundmenu.js" defer></script>
+
+    <!-- Henter JavaScript-filen, som styrer visningen
+    af udsagn, kategorier, billeder og progression.
+
+    Defer gør at HTML bliver indlæst, inden JavaScript udføres -->
     <script src="swipe.js" defer></script>
+
     <!-- AI-GENERERET AF CODEX: Lokalt forsøg med Swipe-svar og uddannelsesmatch. -->
+
+    <!-- Henter JavaScript-filen, som håndterer brugerens svar
+    og bruges til at danne brugerens interesseprofil -->
     <script src="swipe-profil-ai.js" defer></script>
 </head>
 <body>
 
+<!-- Samler hele sidens indhold.
+Side-swipe gør det muligt at style denne side separat
+i CSS, uden at ændringerne påvirker vores øvrige sider -->
 <div class="app side-swipe">
+
+    <!-- Efterligner statuslinjen på en mobil.
+    Aria-hidden gør at skærmlæsere springer den over -->
     <div class="statuslinje" aria-hidden="true"></div>
 
-    <!-- SIDENS INDHOLD -->
+
+    <!-- SIDENS PRIMÆRE INDHOLD -->
     <main class="indhold">
-        <noscript><p>Slå JavaScript til for at åbne Swipe Your Talent.</p></noscript>
-        <!-- UDSAGN: Ret teksten i li-elementerne her. Rækkefølgen er den, brugeren ser.
-             data-kategori peger på en kategori i samme skabelon.
-             Listen ligger i en template, så kun det aktuelle udsagn vises på kortet. -->
+
+        <!-- Noscript viser en besked, hvis brugeren
+        har deaktiveret JavaScript i sin browser.
+
+        Testen er afhængig af JavaScript for at kunne fungere -->
+        <noscript>
+            <p>Slå JavaScript til for at åbne Swipe Your Talent.</p>
+        </noscript>
+
+
+        <!-- SKABELON MED KATEGORIER OG UDSAGN -->
+
+        <!-- Template bruges til at opbevare HTML-indhold,
+        som ikke skal vises direkte på siden.
+
+        JavaScript kan hente indholdet fra skabelonen
+        og indsætte det aktuelle udsagn på spørgsmålskortet.
+
+        På den måde behøver vi kun at have ét spørgsmålskort,
+        som løbende opdateres, frem for at oprette
+        30 forskellige HTML-sider.
+
+        Id'et swipe-indhold gør det muligt for JavaScript
+        at finde skabelonen -->
         <template id="swipe-indhold">
-            <!-- KATEGORIER: Hver kategori har en overskrift og et billede. -->
+
+
+            <!-- TESTENS INTERESSEKATEGORIER -->
+
+            <!-- Ul opretter en liste uden nummerering.
+            Li er hvert enkelt punkt på listen.
+
+            Hver kategori har sit eget id, så JavaScript
+            kan identificere den.
+
+            Data-billede indeholder navnet på det billede,
+            som hører til kategorien.
+
+            JavaScript bruger denne information til at vise
+            den rigtige overskrift og det tilhørende billede -->
             <ul>
                 <li id="sociale-relationer" data-billede="sociale-relationer.png">Sociale relationer og fællesskaber</li>
                 <li id="kreativitet" data-billede="kreativitet.png">Kreativitet og ideudvikling</li>
@@ -40,7 +100,28 @@
                 <li id="frihed" data-billede="frihed.png">Frihed og selvstændighed</li>
             </ul>
 
+
+            <!-- TESTENS 30 UDSAGN -->
+
+            <!-- Ol opretter en ordnet liste.
+
+            Rækkefølgen af udsagnene i listen bestemmer,
+            hvilken rækkefølge brugeren får dem vist i.
+
+            Data-kategori forbinder hvert udsagn med
+            en af de ti kategorier ovenfor.
+
+            Værdien i data-kategori skal passe med
+            id'et på den tilhørende kategori.
+
+            På den måde ved JavaScript, hvilken overskrift
+            og hvilket billede der skal vises til udsagnet.
+
+            Vi har tre udsagn inden for hver kategori -->
             <ol>
+
+                <!-- UDSAGN 1-10 -->
+
                 <li data-kategori="sociale-relationer">Jeg bliver glad af at tilbringe tid sammen med min familie.</li>
                 <li data-kategori="kreativitet">Jeg kan godt lide at omsætte mine idéer til virkelighed.</li>
                 <li data-kategori="problemloesning">Jeg er nysgerrig på, hvordan ting fungerer.</li>
@@ -51,6 +132,10 @@
                 <li data-kategori="ledelse">Jeg bliver motiveret af at sætte nye projekter i gang.</li>
                 <li data-kategori="konkurrence">Jeg trives med at have et klart mål at arbejde hen imod.</li>
                 <li data-kategori="frihed">Jeg kan godt lide at løse opgaver på min egen måde.</li>
+
+
+                <!-- UDSAGN 11-20 -->
+
                 <li data-kategori="sociale-relationer">Jeg kan godt lide at lære nye mennesker at kende.</li>
                 <li data-kategori="kreativitet">Jeg synes, det er spændende at udforske nye idéer.</li>
                 <li data-kategori="problemloesning">Jeg trives med opgaver, der kræver problemløsning.</li>
@@ -61,6 +146,10 @@
                 <li data-kategori="ledelse">Jeg går op i at inspirere andre til at gøre deres bedste.</li>
                 <li data-kategori="konkurrence">Jeg kan godt lide at udfordre mig selv.</li>
                 <li data-kategori="frihed">Jeg kan godt lide at opleve nye ting og steder.</li>
+
+
+                <!-- UDSAGN 21-30 -->
+
                 <li data-kategori="sociale-relationer">Jeg foretrækker at være sammen med andre frem for at være alene.</li>
                 <li data-kategori="kreativitet">Jeg kan godt lide at sætte mit personlige præg på ting.</li>
                 <li data-kategori="problemloesning">Jeg kan lide at samle forskellige informationer for at forstå helheden.</li>
@@ -71,89 +160,376 @@
                 <li data-kategori="ledelse">Jeg kan godt lide at være med til at træffe vigtige beslutninger.</li>
                 <li data-kategori="konkurrence">Jeg bliver motiveret af at konkurrere mod andre.</li>
                 <li data-kategori="frihed">Jeg kan godt lide, at mine dage er forskellige.</li>
+
             </ol>
+
         </template>
 
-        <!-- SPØRGSMÅLSKORT: swipe.js udfylder dette ene kort med det aktuelle spørgsmål. -->
+
+        <!-- SPØRGSMÅLSKORT -->
+
+        <!-- Dette er det kort, som brugeren ser under testen.
+
+        Vi genbruger det samme kort til alle 30 udsagn.
+
+        JavaScript udskifter løbende overskriften,
+        billedet og udsagnet, når brugeren navigerer videre.
+
+        Hidden betyder, at sektionen er skjult fra start.
+        JavaScript gør sektionen synlig, når testen indlæses -->
         <section id="swipe-trin" hidden>
+
+
+            <!-- PROGRESSIONSBAR -->
+
+            <!-- Vi har tilføjet en progressionsbar,
+            så brugeren kan følge sin fremgang i testen.
+
+            Progress er et indbygget HTML-element,
+            som bruges til at visualisere progression.
+
+            Value angiver den aktuelle værdi.
+            Max angiver den maksimale værdi.
+
+            Testen består af 30 udsagn, derfor er max sat til 30.
+
+            JavaScript opdaterer værdien, når brugeren
+            navigerer mellem udsagnene -->
             <div class="fremdrift swipe-fremdrift">
+
                 <progress value="1" max="30" aria-label="Spørgsmål"></progress>
+
+                <!-- JavaScript indsætter tekst, som viser
+                hvilket udsagn brugeren er nået til -->
                 <span></span>
+
             </div>
+
+
+            <!-- KORT MED DET AKTUELLE UDSAGN -->
+
+            <!-- Samler alle elementerne på spørgsmålskortet,
+            så vi kan styre deres placering gennem CSS -->
             <div class="swipe-kort">
-                <a class="swipe-luk" href="swipe-intro.html" aria-label="Luk Swipe Your Talent"><img src="assets/figma/kryds.svg" alt=""></a>
+
+
+                <!-- LUK TESTEN -->
+
+                <!-- Giver brugeren mulighed for at forlade testen
+                og navigere tilbage til introduktionssiden.
+
+                Aria-label beskriver knappens funktion
+                for skærmlæsere -->
+                <a class="swipe-luk" href="swipe-intro.html" aria-label="Luk Swipe Your Talent">
+                    <img src="assets/figma/kryds.svg" alt="">
+                </a>
+
+
+                <!-- KATEGORIENS OVERSKRIFT -->
+
+                <!-- H2-elementet er tomt fra start,
+                da JavaScript indsætter overskriften
+                fra den kategori, som udsagnet tilhører -->
                 <h2 class="swipe-kategori"></h2>
+
+
+                <!-- KATEGORIENS ILLUSTRATION -->
+
+                <!-- Div-elementet bruges til at styre
+                billedets placering på kortet.
+
+                Billedet har ikke en src fra start,
+                da JavaScript indsætter billedets filsti
+                ud fra kategoriens data-billede.
+
+                Alt er tom, da billedet fungerer som en illustration
+                til det tilhørende udsagn -->
                 <div class="swipe-illustration">
                     <img alt="" class="swipe-billede">
                 </div>
+
+
+                <!-- DET AKTUELLE UDSAGN -->
+
+                <!-- P-elementet er tomt fra start,
+                da JavaScript indsætter det aktuelle udsagn
+                fra listen i vores template.
+
+                Aria-live polite gør det muligt for skærmlæsere
+                at informere brugeren, når teksten ændres,
+                uden at afbryde den igangværende oplæsning -->
                 <p class="swipe-sporgsmaal" aria-live="polite"></p>
 
-                <!-- SVAR: swipe.js opdaterer linkene. AI-prøven gemmer 0, 1 eller 2 point. -->
+
+                <!-- SVAR- OG NAVIGATIONSKNAPPER -->
+
+                <!-- Samler alle knapperne i en div,
+                så vi kan styre deres placering og afstand
+                gennem CSS.
+
+                Klassen svar-knap genbruges på knapperne,
+                så de får en ensartet visuel opbygning.
+
+                Klassen swipe-svar bruges på de tre svarknapper,
+                så JavaScript kan finde dem separat
+                fra tilbageknappen og informationsknappen -->
                 <div class="swipe-knapper">
-                    <a class="svar-knap" id="forrige-sporgsmaal" href="swipe-intro.html" aria-label="Tilbage til introduktionen"><img src="assets/figma/quiz-tilbage.svg" alt=""></a>
-                    <a class="svar-knap swipe-svar roed" href="resultat.html" aria-label="Nej" data-ai-svar="0"><img src="assets/figma/quiz-nej.svg" alt=""></a>
-                    <a class="svar-knap swipe-svar" href="resultat.html" aria-label="Ved ikke" data-ai-svar="1">🤷</a>
-                    <a class="svar-knap swipe-svar groen" href="resultat.html" aria-label="Ja" data-ai-svar="2"><img src="assets/figma/hjerte.svg" alt=""></a>
-                    <button class="svar-knap ikon-knap" type="button" popovertarget="swipe-info" aria-label="Hvad betyder knapperne?"><img src="assets/figma/quiz-info.png" alt="" class="swipe-hjaelp-ikon"></button>
+
+
+                    <!-- FORRIGE UDSAGN -->
+
+                    <!-- Giver brugeren mulighed for at gå tilbage
+                    til det forrige udsagn.
+
+                    Id'et gør det muligt for JavaScript
+                    at finde knappen og opdatere dens href.
+
+                    Ved første udsagn fører knappen
+                    tilbage til introduktionssiden -->
+                    <a class="svar-knap" id="forrige-sporgsmaal" href="swipe-intro.html" aria-label="Tilbage til introduktionen">
+                        <img src="assets/figma/quiz-tilbage.svg" alt="">
+                    </a>
+
+
+                    <!-- SVARKNAP: NEJ -->
+
+                    <!-- Brugeren vælger denne knap,
+                    hvis udsagnet ikke passer på dem.
+
+                    Data-ai-svar indeholder den værdi,
+                    som JavaScript kan aflæse og gemme.
+
+                    Nej har værdien 0.
+
+                    Klassen roed bruges til knappens røde farve.
+
+                    JavaScript opdaterer href, så brugeren
+                    kommer videre til næste udsagn -->
+                    <a class="svar-knap swipe-svar roed" href="resultat.html" aria-label="Nej" data-ai-svar="0">
+                        <img src="assets/figma/quiz-nej.svg" alt="">
+                    </a>
+
+
+                    <!-- SVARKNAP: VED IKKE -->
+
+                    <!-- Brugeren vælger denne knap,
+                    hvis de er i tvivl om udsagnet passer på dem.
+
+                    Svaret har værdien 1.
+
+                    Vi bruger en emoji til at visualisere usikkerhed -->
+                    <a class="svar-knap swipe-svar" href="resultat.html" aria-label="Ved ikke" data-ai-svar="1">
+                        🤷
+                    </a>
+
+
+                    <!-- SVARKNAP: JA -->
+
+                    <!-- Brugeren vælger denne knap,
+                    hvis udsagnet passer på dem.
+
+                    Ja har værdien 2.
+
+                    Klassen groen bruges til knappens grønne farve.
+
+                    Vi bruger et hjerte som symbol for et positivt svar -->
+                    <a class="svar-knap swipe-svar groen" href="resultat.html" aria-label="Ja" data-ai-svar="2">
+                        <img src="assets/figma/hjerte.svg" alt="">
+                    </a>
+
+
+                    <!-- INFORMATIONSKNAP -->
+
+                    <!-- Giver brugeren mulighed for at få hjælp
+                    til knapperne og swipebevægelserne under testen.
+
+                    Vi bruger button, da knappen skal åbne
+                    en pop-up og ikke navigere til en ny side.
+
+                    Popovertarget henviser til id'et swipe-info
+                    på vores pop-up længere nede i koden -->
+                    <button class="svar-knap ikon-knap" type="button" popovertarget="swipe-info" aria-label="Hvad betyder knapperne?">
+                        <img src="assets/figma/quiz-info.png" alt="" class="swipe-hjaelp-ikon">
+                    </button>
+
                 </div>
+
             </div>
+
         </section>
 
     </main>
 
-    <!-- BUNDMENU: Indholdet redigeres samlet i bundmenu.js. -->
+
+    <!-- BUNDMENU -->
+
+    <!-- Bundmenuen hentes gennem bundmenu.js, så vi ikke skal
+    skrive den samme HTML-kode på alle vores sider.
+
+    Data-fane angiver, at siden tilhører fanen Programmer -->
     <footer class="bundmenu" data-fane="programmer"></footer>
 
 </div>
 
-    <!-- POP-UP: Den samme hjælp kan åbnes fra alle spørgsmål. -->
-    <div id="swipe-info" popover="auto" role="dialog" aria-labelledby="swipe-info-titel" class="popup info-panel">
 
+<!-- POP-UP MED VEJLEDNING TIL SWIPE YOUR TALENT -->
+
+<!-- Vi genbruger vejledningen fra introduktionssiden,
+så brugeren også kan få hjælp undervejs i testen.
+
+Popover gør det muligt at åbne og lukke vores pop-up
+uden brug af JavaScript.
+
+Id'et swipe-info hænger sammen med popovertarget
+på informationsknappen.
+
+Auto gør blandt andet, at vinduet lukkes,
+når brugeren trykker uden for det.
+
+Role dialog fortæller hjælpeteknologier,
+at elementet fungerer som et dialogvindue.
+
+Aria-labelledby henviser til dialogvinduets overskrift -->
+<div id="swipe-info" popover="auto" role="dialog" aria-labelledby="swipe-info-titel" class="popup info-panel">
+
+
+    <!-- POP-UP-VINDUETS OVERSKRIFT -->
+
+    <!-- Samler informationsikonet, overskrifterne
+    og lukkeknappen i en header -->
     <header class="info-top">
+
         <img src="assets/figma/lang-info.png" alt="" class="lang-info">
+
         <div>
             <div class="lille-overskrift">Swipe Your Talent</div>
+
+            <!-- Id'et bruges af aria-labelledby
+            til at identificere dialogvinduets overskrift -->
             <h1 id="swipe-info-titel">Hvad betyder knapperne ?</h1>
         </div>
-        <button type="button" class="luk-info ikon-knap" popovertarget="swipe-info" popovertargetaction="hide" aria-label="Luk"><img src="assets/figma/luk-rund.png" alt=""></button>
+
+
+        <!-- LUKKEKNAP -->
+
+        <!-- Popovertarget henviser til det pop-up-vindue,
+        som knappen skal lukke.
+
+        Popovertargetaction hide gør at knappen
+        kun lukker pop-up-vinduet -->
+        <button type="button" class="luk-info ikon-knap" popovertarget="swipe-info" popovertargetaction="hide" aria-label="Luk">
+            <img src="assets/figma/luk-rund.png" alt="">
+        </button>
+
     </header>
 
+
+    <!-- VEJLEDNING TIL SWIPE OG SVARKNAPPER -->
+
+    <!-- Samler alle forklaringerne i en div,
+    så vi kan styre deres placering og afstand gennem CSS.
+
+    Hver forklaring er placeret i sin egen section.
+
+    Klassen info-stykke genbruges på alle forklaringerne,
+    så de får en ensartet visuel opbygning -->
     <div class="info-indhold">
+
+
+        <!-- FORKLARING AF SWIPEBEVÆGELSER -->
+
+        <!-- Pilene visualiserer de tre mulige swipebevægelser.
+
+        Br laver et linjeskift mellem hver pil.
+
+        Selve registreringen af swipebevægelserne
+        skal håndteres gennem JavaScript -->
         <section class="info-stykke info-swipe">
+
             <div class="mini-symbol">→<br>←<br>↑</div>
+
             <div>
                 <h3>Swipe</h3>
+
                 <p>Swipe billedet til højre hvis du er enig i udsagnet.</p>
                 <p>Swipe billedet til venstre hvis du er uenig i udsagnet.</p>
                 <p>Swipe billedet opad hvis du er i tvivl om udsagnet passer på dig.</p>
             </div>
+
         </section>
+
+
+        <!-- FORKLARING AF NEJ-KNAPPEN -->
+
+        <!-- Vi genbruger de visuelle elementer fra testen,
+        så brugeren lettere kan genkende svarknapperne.
+
+        Vi bruger en div, da symbolet kun skal fungere
+        som en illustration i vejledningen -->
         <section class="info-stykke info-svar">
-            <div class="svar-knap roed"><img src="assets/figma/quiz-nej.svg" alt=""></div>
+
+            <div class="svar-knap roed">
+                <img src="assets/figma/quiz-nej.svg" alt="">
+            </div>
+
             <div>
                 <h3>Nej</h3>
+
                 <p>Hvis du swiper til venstre eller trykker på det røde kryds, mener du at det pågældende udsagn ikke passer på dig.</p>
             </div>
+
         </section>
+
+
+        <!-- FORKLARING AF JA-KNAPPEN -->
+
+        <!-- Genbruger samme opbygning som Nej-knappen,
+        men med en grøn farve og et hjerte som symbol -->
         <section class="info-stykke info-svar">
-            <div class="svar-knap groen"><img src="assets/figma/hjerte.svg" alt=""></div>
+
+            <div class="svar-knap groen">
+                <img src="assets/figma/hjerte.svg" alt="">
+            </div>
+
             <div>
                 <h3>Ja</h3>
+
                 <p>Hvis du swiper til højre eller trykker på det grønne hjerte, mener du at den pågældende udsagn passer på dig.</p>
             </div>
+
         </section>
+
+
+        <!-- FORKLARING AF VED IKKE-KNAPPEN -->
+
+        <!-- Vi bruger den samme emoji som på spørgsmålskortet,
+        så brugeren kan genkende symbolets betydning -->
         <section class="info-stykke info-svar">
+
             <div class="mini-symbol">🤷</div>
+
             <div>
                 <h3>Ved ikke</h3>
+
                 <p>Hvis du swiper opad eller trykker på "ved ikke/måske" knappen, er du i tvivl om udsagnet passer på dig.</p>
             </div>
+
         </section>
-    </div>
-
-    <button type="button" class="knap info-luk" popovertarget="swipe-info" popovertargetaction="hide">LUK</button>
 
     </div>
+
+
+    <!-- LUK-KNAP I BUNDEN AF POP-UP-VINDUET -->
+
+    <!-- Giver brugeren endnu en mulighed for at lukke
+    vinduet efter at have læst vejledningen.
+
+    Vi genbruger samme funktion som krydset øverst -->
+    <button type="button" class="knap info-luk" popovertarget="swipe-info" popovertargetaction="hide">
+        LUK
+    </button>
+
+</div>
 
 </body>
 </html>

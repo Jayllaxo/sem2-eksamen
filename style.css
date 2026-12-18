@@ -4,6 +4,7 @@
    som i Prototype (Version 3).
    ================================================== */
 
+/* Vælger skrifttype. Stien til den lokale skrifttype. Skriftens tykkelse. */
 @font-face {
     font-family: Lato;
     src: url("assets/fonts/Lato-Regular.woff") format("woff");
@@ -11,6 +12,7 @@
     font-display: swap;
 }
 
+/* Vælger skrifttype. Stien til den lokale skrifttype. Skriftens tykkelse. */
 @font-face {
     font-family: Lato;
     src: url("assets/fonts/Lato-Medium.woff") format("woff");
@@ -18,6 +20,7 @@
     font-display: swap;
 }
 
+/* Vælger skrifttype. Stien til den lokale skrifttype. Skriftens tykkelse. */
 @font-face {
     font-family: Lato;
     src: url("assets/fonts/Lato-SemiBold.woff") format("woff");
@@ -25,6 +28,7 @@
     font-display: swap;
 }
 
+/* Vælger skrifttype. Stien til den lokale skrifttype. Skriftens tykkelse. */
 @font-face {
     font-family: Lato;
     src: url("assets/fonts/Lato-Bold.woff") format("woff");
@@ -32,6 +36,7 @@
     font-display: swap;
 }
 
+/* Vælger skrifttype. Stien til den lokale skrifttype. Skriftens tykkelse. */
 @font-face {
     font-family: Lato;
     src: url("assets/fonts/Lato-ExtraBold.woff") format("woff");
@@ -39,6 +44,7 @@
     font-display: swap;
 }
 
+/* Vælger skrifttype. Stien til den lokale skrifttype. Skriftens tykkelse. */
 @font-face {
     font-family: Inter;
     src: url("assets/fonts/Inter-Regular.woff") format("woff");
@@ -46,6 +52,7 @@
     font-display: swap;
 }
 
+/* Vælger skrifttype. Stien til den lokale skrifttype. Skriftens tykkelse. */
 @font-face {
     font-family: Inter;
     src: url("assets/fonts/Inter-Bold.woff") format("woff");
@@ -53,10 +60,12 @@
     font-display: swap;
 }
 
+/* Border-box medregner padding og kant i den angivne størrelse. */
 * {
     box-sizing: border-box;
 }
 
+/* Afstand uden om elementet. Vælger skrifttype. Baggrundsfarve. */
 body {
     margin: 0;
     font-family: Lato, Arial, sans-serif;
@@ -65,6 +74,8 @@ body {
 }
 
 /* På computer beholder appen bredden fra Figma. Mobilreglen står nederst. */
+/* Begrænser bredden. Mindste højde, så indholdet kan fylde mere ved behov. Mindste højde, så indholdet kan fylde mere ved behov. */
+/* Appens fælles ramme med maksimal bredde fra Figma og minimumshøjde svarende til skærmen. */
 .app {
     max-width: 393px;
     min-height: 100vh;
@@ -76,62 +87,74 @@ body {
     overflow: clip;
 }
 
+/* Begrænser bredden. Viser elementet som en blok. */
 img {
     max-width: 100%;
     display: block;
 }
 
+/* Afstand uden om elementet. */
 h1, h2, h3, p {
     margin: 0;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. Skriftens tykkelse. */
 h1 {
     font-size: 32px;
     line-height: 38px;
     font-weight: 400;
 }
 
+/* Tekstens størrelse. Skriftens tykkelse. */
 h2 {
     font-size: 24px;
     font-weight: 400;
 }
 
+/* Tekstens størrelse. Skriftens tykkelse. Afstand mellem tekstlinjernes grundlinjer. */
 h3 {
     font-size: 14px;
     font-weight: 700;
     line-height: 18px;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 p {
     font-size: 14px;
     line-height: 17px;
 }
 
+/* Vælger skrifttype. Tekstens størrelse. */
 button, input, select, textarea {
     font-family: inherit;
     font-size: inherit;
 }
 
+/* Tekstens farve. */
 a {
     color: inherit;
     text-decoration: none;
 }
 
+/* Synlig markering omkring elementet. Afstand mellem markeringen og elementets kant. */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
     outline: 3px solid #10a6bf;
     outline-offset: 3px;
 }
 
+/* Tekstens farve. Skriftens tykkelse. */
 .graa-tekst {
     color: #808898;
     font-weight: 600;
 }
 
+/* Tekstens farve. Skriftens tykkelse. */
 .maal-graa {
     color: #92959e;
     font-weight: 600;
 }
 
+/* Justerer teksten vandret. */
 .centreret {
     text-align: center;
 }
@@ -142,6 +165,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
    ================================================== */
 
 /* Topfeltet har samme proportioner som den oprindelige statuslinje. */
+/* Bestemmer om elementet må blive mindre. Elementets bredde. Forholdet mellem bredde og højde. */
 .statuslinje {
     flex-shrink: 0;
     width: 100%;
@@ -149,18 +173,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     background-color: #1b4c62;
 }
 
+/* Elementets højde. Bestemmer om elementet må blive mindre. Bevarer elementets plads og danner reference for absolut placerede børn. */
 .top {
     height: 29px;
     flex-shrink: 0;
     position: relative;
 }
 
+/* Elementets bredde. Elementets højde. Afstand uden om elementet. */
 .logo {
     width: 99px;
     height: 17px;
     margin: 12px auto 0;
 }
 
+/* Fordeler den ledige plads i flex-layoutet. */
 .indhold {
     --side-luft: 15px;
     flex: 1;
@@ -170,6 +197,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Sideoverskriften ligger ved siden af et ikon.
    De enkelte sider justerer kun højden på toppen. */
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. Afstand mellem elementerne. */
 .sidehoved {
     display: flex;
     align-items: flex-start;
@@ -180,11 +208,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     padding-bottom: 12px;
 }
 
+/* Fordeler den ledige plads i flex-layoutet. Mindste tilladte bredde. */
 .sidehoved-tekst {
     flex: 1;
     min-width: 0;
 }
 
+/* Begrænser bredden. Tekstens farve. Skriftens tykkelse. */
 .sidehoved-tekst p {
     margin-top: 9px;
     max-width: 288px;
@@ -192,6 +222,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     font-weight: 600;
 }
 
+/* Tekstens farve. Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .lille-overskrift {
     color: #92959e;
     font-size: 14px;
@@ -199,6 +230,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     font-weight: 600;
 }
 
+/* Bestemmer om elementet må blive mindre. Elementets bredde. Elementets højde. */
 .ikon {
     flex-shrink: 0;
     width: 51px;
@@ -206,12 +238,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     margin-top: 12px;
 }
 
+/* Elementets bredde. Elementets højde. Bestemmer hvordan billedet passer ind i boksen. */
 .ikon img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
 
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. Fordeler elementerne langs flex-retningen. */
 .rundt-ikon {
     display: flex;
     align-items: center;
@@ -224,16 +258,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     overflow: hidden;
 }
 
+/* Elementets bredde. Elementets højde. */
 .side-maal .rundt-ikon {
     width: 40px;
     height: 40px;
 }
 
 /* PNG'en har lidt mere gennemsigtig luft i bunden. Flyt motivet ned til midten. */
+/* Ændrer elementets visuelle placering eller rotation. */
 img.kompas {
     transform: translateY(4.5%);
 }
 
+/* Elementets bredde. Elementets højde. Begrænser bredden. */
 .rundt-ikon img.kompas {
     width: 108px;
     height: 72px;
@@ -241,6 +278,7 @@ img.kompas {
     flex-shrink: 0;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Lodret afstand fra toppen. Afstand fra højre. */
 .info-ikon {
     position: absolute;
     top: 57px;
@@ -250,6 +288,7 @@ img.kompas {
 }
 
 /* Knapper med et billedikon. Brug button frem for a, når de åbner en pop-up. */
+/* Elementets kant. Luft mellem indholdet og elementets kant. Bestemmer musens markør. */
 .ikon-knap {
     border: 0;
     padding: 0;
@@ -257,6 +296,7 @@ img.kompas {
     cursor: pointer;
 }
 
+/* Elementets bredde. Elementets højde. Bestemmer hvordan billedet passer ind i boksen. */
 .ikon-knap img {
     width: 100%;
     height: 100%;
@@ -264,6 +304,8 @@ img.kompas {
 }
 
 /* Fem ens felter med de lokale ikoner. Menuen bliver i bunden under rulning. */
+/* Holder elementet ved den angivne kant under rulning inden for dets beholder. Afstand fra bunden. Bestemmer lagrækkefølgen for placerede elementer. */
+/* Fælles bundmenu. Sticky holder menuen ved bunden under rulning, og safe-area giver plads til telefonens kant. */
 .bundmenu {
     --bundmenu-bundluft: max(40px, env(safe-area-inset-bottom));
     position: sticky;
@@ -275,15 +317,17 @@ img.kompas {
     border-top: 1px solid #dfe5eb;
     box-shadow: 0 -3px 10px #00000006;
     padding: 8px max(8px, env(safe-area-inset-right, 0px))
-        var(--bundmenu-bundluft) max(8px, env(safe-area-inset-left, 0px));
+    var(--bundmenu-bundluft) max(8px, env(safe-area-inset-left, 0px));
     margin-top: auto;
 }
 
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. */
 .menu-punkter {
     display: flex;
     align-items: center;
 }
 
+/* Fordeler den ledige plads i flex-layoutet. Mindste tilladte bredde. Elementets højde. */
 .menu-punkt {
     flex: 1;
     min-width: 0;
@@ -301,12 +345,14 @@ img.kompas {
     border-radius: 12px;
 }
 
+/* Elementets kant. Luft mellem indholdet og elementets kant. Bestemmer musens markør. */
 .menu-programmer {
     border: 0;
     padding: 0;
     cursor: pointer;
 }
 
+/* Elementets bredde. Elementets højde. Bestemmer hvordan billedet passer ind i boksen. */
 .menu-ikon {
     width: 24px;
     height: 24px;
@@ -314,6 +360,7 @@ img.kompas {
     filter: var(--menufilter, none);
 }
 
+/* Elementets bredde. Elementets højde. Bestemmer hvad der sker med indhold uden for boksen. */
 .menu-kompas {
     width: 24px;
     height: 24px;
@@ -323,6 +370,7 @@ img.kompas {
     justify-content: center;
 }
 
+/* Elementets bredde. Elementets højde. Begrænser bredden. */
 .menu-kompas img {
     width: 57px;
     height: 38px;
@@ -343,6 +391,7 @@ img.kompas {
 }
 
 /* Pop-up'en ligger lige over bundmenuen uden at dække resten af siden med en baggrund. */
+/* Fast placering i forhold til browservinduet. Afstand til kanterne for et placeret element. Elementets bredde. */
 .programmer-menu {
     position: fixed;
     inset: auto 0 calc(var(--bundmenu-bundluft) + 61px);
@@ -357,6 +406,7 @@ img.kompas {
     overflow: auto;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. */
 .program-punkt {
     min-height: 46px;
     display: flex;
@@ -368,6 +418,7 @@ img.kompas {
     font-weight: 700;
 }
 
+/* Elementets bredde. Elementets højde. Bestemmer om elementet må blive mindre. */
 .program-punkt > img,
 .program-kompas {
     width: 18px;
@@ -380,6 +431,7 @@ img.kompas {
     --kompas-synlighed: 1;
 }
 
+/* Tekstens farve. */
 .program-punkt[aria-disabled="true"] {
     color: #687485;
 }
@@ -389,6 +441,7 @@ img.kompas {
    3. FÆLLES KORT OG KNAPPER
    ================================================== */
 
+/* Baggrundsfarve. Afrunder hjørnerne. Luft mellem indholdet og elementets kant. */
 .kort {
     background-color: white;
     border-radius: 12px;
@@ -397,6 +450,7 @@ img.kompas {
     margin-bottom: 16px;
 }
 
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. Fordeler elementerne langs flex-retningen. */
 .knap {
     display: flex;
     align-items: center;
@@ -418,6 +472,7 @@ img.kompas {
     cursor: pointer;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Afstand fra højre. Elementets bredde. */
 .knap .pil {
     position: absolute;
     right: 12px;
@@ -426,6 +481,7 @@ img.kompas {
     object-fit: cover;
 }
 
+/* Elementets bredde. Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. */
 .lyseblaa-knap {
     width: 269px;
     min-height: 30px;
@@ -437,12 +493,14 @@ img.kompas {
     font-size: 16px;
 }
 
+/* Elementets bredde. Elementets højde. Bestemmer om elementet må blive mindre. */
 .lyseblaa-knap img {
     width: 24px;
     height: 24px;
     flex-shrink: 0;
 }
 
+/* Bruger Flexbox til at placere børnene. Fordeler elementerne langs flex-retningen. Justerer elementerne på tværs af flex-retningen. */
 .rakke {
     display: flex;
     justify-content: space-between;
@@ -450,18 +508,21 @@ img.kompas {
     gap: 8px;
 }
 
+/* Elementets bredde. Elementets højde. Bestemmer hvordan billedet passer ind i boksen. */
 .lille-ikon {
     width: 32px;
     height: 32px;
     object-fit: contain;
 }
 
+/* Elementets bredde. Elementets højde. Bestemmer om elementet må blive mindre. */
 .sekskant {
     width: 35px;
     height: 28px;
     flex-shrink: 0;
 }
 
+/* Elementets bredde. Elementets højde. Bestemmer hvordan billedet passer ind i boksen. */
 .chevron {
     width: 10px;
     height: 17px;
@@ -473,6 +534,7 @@ img.kompas {
    4. FORSIDEN OG INTRODUKTION TIL SWIPE
    ================================================== */
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Baggrundsfarve. */
 .side-forside {
     min-height: max(100vh, 1148px);
     background-color: #f4f7fc;
@@ -484,6 +546,7 @@ img.kompas {
     padding-top: 23px;
 }
 
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. Afstand mellem elementerne. */
 .talent-hilsen {
     display: flex;
     align-items: center;
@@ -492,11 +555,13 @@ img.kompas {
     margin: 0 3px 14px;
 }
 
+/* Fordeler den ledige plads i flex-layoutet. Mindste tilladte bredde. */
 .talent-hilsen-tekst {
     flex: 1;
     min-width: 0;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. Tekstens farve. */
 .talent-hilsen h1 {
     font-size: 24px;
     line-height: 29px;
@@ -504,67 +569,79 @@ img.kompas {
     margin: 4px 0 7px;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. Tekstens farve. */
 .talent-hilsen p {
     font-size: 12px;
     line-height: 16px;
     color: #808898;
 }
 
+/* Afrunder hjørnerne. Bestemmer om elementet må blive mindre. */
 .talent-hilsen img {
     border-radius: 50%;
     flex-shrink: 0;
 }
 
+/* Elementets bredde. Elementets højde. */
 .talent-diamant {
     width: 50px;
     height: 50px;
 }
 
+/* Elementets bredde. Elementets højde. */
 .talent-klokke {
     width: 40px;
     height: 40px;
 }
 
+/* Afstand uden om elementet. Luft mellem indholdet og elementets kant. Tilføjer skygge. */
 .talent-profil {
     margin: 0 4px 30px;
     padding: 16px;
     box-shadow: none;
 }
 
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. Afstand mellem elementerne. */
 .talent-profil-top {
     display: flex;
     align-items: flex-start;
     gap: 20px;
 }
 
+/* Elementets bredde. Elementets højde. Afrunder hjørnerne. */
 .talent-profil-ikon {
     width: 58px;
     height: 58px;
     border-radius: 50%;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. Tekstens farve. */
 .talent-profil h2 {
     font-size: 19px;
     line-height: 24px;
     color: #262b39;
 }
 
+/* Tekstens farve. */
 .talent-profil p {
     color: #808898;
     margin-top: 7px;
 }
 
+/* Bruger Flexbox til at placere børnene. Afstand mellem elementerne. */
 .talent-bjaelker {
     display: flex;
     gap: 10px;
     margin-top: 16px;
 }
 
+/* Fordeler den ledige plads i flex-layoutet. Mindste tilladte bredde. */
 .talent-bjaelker > div {
     flex: 1;
     min-width: 0;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. Tekstens farve. */
 .talent-bjaelker p {
     font-size: 11px;
     line-height: 13px;
@@ -572,16 +649,22 @@ img.kompas {
     margin: 0 0 9px;
 }
 
+/* Elementets højde. Afrunder hjørnerne. */
 .talent-farve {
     height: 18px;
     border-radius: 5px;
 }
 
+/* Baggrundsfarve. */
 .talent-blaa { background-color: #54c0d8; }
+/* Baggrundsfarve. */
 .talent-orange { background-color: #ff9a20; }
+/* Baggrundsfarve. */
 .talent-lilla { background-color: #bf89ec; }
+/* Baggrundsfarve. */
 .talent-groen { background-color: #6bc7b0; }
 
+/* Elementets bredde. Afstand uden om elementet. Mindste højde, så indholdet kan fylde mere ved behov. */
 .talent-profil-etiket {
     width: 100%;
     margin: 20px auto 0;
@@ -590,6 +673,7 @@ img.kompas {
     cursor: default;
 }
 
+/* Viser elementet som en blok. Afstand uden om elementet. Elementets kant. */
 .intro-knap {
     display: block;
     margin: 8px 7px 21px auto;
@@ -607,11 +691,13 @@ img.kompas {
     margin-top: 51px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .forside-kort {
     min-height: 289px;
     margin-bottom: 33px;
 }
 
+/* Tekstens størrelse. Skriftens tykkelse. Afstand mellem tekstlinjernes grundlinjer. */
 .forside-kort h2 {
     font-size: 24px;
     font-weight: 700;
@@ -619,6 +705,7 @@ img.kompas {
     margin-bottom: 5px;
 }
 
+/* Begrænser bredden. Afstand mellem tekstlinjernes grundlinjer. */
 .forside-kort p {
     max-width: 300px;
     line-height: 17px;
@@ -636,12 +723,14 @@ img.kompas {
     margin-right: auto;
 }
 
+/* Tekstens størrelse. Skriftens tykkelse. Tekstens farve. */
 .streak {
     font-size: 20px;
     font-weight: 600;
     color: #808898;
 }
 
+/* Elementets bredde. Begrænser bredden. Afstand uden om elementet. */
 .tom-boks {
     width: 307px;
     max-width: 100%;
@@ -655,15 +744,18 @@ img.kompas {
     min-height: 50px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-swipe-intro {
     min-height: 100dvh;
 }
 
+/* Bruger Flexbox til at placere børnene. Bestemmer retningen på elementerne i flex-layoutet. */
 .side-swipe-intro .indhold {
     display: flex;
     flex-direction: column;
 }
 
+/* Afstand mellem elementerne. */
 .side-swipe-intro .sidehoved {
     padding-top: clamp(14px, 3dvh, 24px);
     padding-bottom: 16px;
@@ -671,21 +763,25 @@ img.kompas {
 }
 
 /* Placering af informationsikon */
+/* Lodret afstand fra toppen. */
 .side-swipe-intro .info-ikon {
     top: 15px;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .side-swipe-intro h1 {
     font-size: clamp(24px, 8vw, 32px);
     line-height: 1.15;
 }
 
+/* Tekstens farve. Begrænser bredden. */
 .side-swipe-intro .sidehoved-tekst p {
     color: #808898;
     max-width: 260px;
     margin-top: 6px;
 }
 
+/* Tekstens farve. */
 .side-swipe-intro .lille-overskrift {
     color: #808898;
 }
@@ -694,6 +790,7 @@ img.kompas {
     margin-top: 10px;
 }
 
+/* Elementets højde. Afstand uden om elementet. Luft mellem indholdet og elementets kant. */
 .side-swipe-intro .video-boks {
     height: clamp(96px, 28dvh, 250px);
     margin: clamp(8px, 1.5dvh, 12px) 0 16px;
@@ -701,6 +798,7 @@ img.kompas {
     overflow: hidden;
 }
 
+/* Viser elementet som en blok. Elementets bredde. Elementets højde. */
 .video-boks video {
     display: block;
     width: 100%;
@@ -709,11 +807,13 @@ img.kompas {
 }
 
 /* Vis pladsholderen, indtil video-tagget får en kilde. */
+/* Skjuler elementet og fjerner det fra layoutet. */
 .video-boks video:not([src]),
 .video-boks video[src] + .video-pladsholder {
     display: none;
 }
 
+/* Bruger Grid til at organisere børnene. Elementets højde. Tekstens farve. */
 .video-pladsholder {
     display: grid;
     place-items: center;
@@ -721,6 +821,7 @@ img.kompas {
     color: #536176;
 }
 
+/* Afstand uden om elementet. */
 .side-swipe-intro .start-knap {
     /* Brug den ledige plads over knappen og giv korte skærme mindre bundluft. */
     margin: auto auto clamp(16px, calc(16dvh - 75px), 62px);
@@ -731,10 +832,12 @@ img.kompas {
    5. SWIPE YOUR TALENT OG HJÆLP
    ================================================== */
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-swipe {
     min-height: max(100vh, 799px);
 }
 
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. Afstand mellem elementerne. */
 .fremdrift {
     display: flex;
     align-items: center;
@@ -744,6 +847,7 @@ img.kompas {
     font-weight: 600;
 }
 
+/* Fordeler den ledige plads i flex-layoutet. Mindste tilladte bredde. Elementets højde. */
 progress {
     flex: 1;
     min-width: 0;
@@ -755,11 +859,13 @@ progress {
     box-shadow: 0 0 4px #00000040;
 }
 
+/* Baggrundsfarve. Afrunder hjørnerne. */
 progress::-webkit-progress-bar {
     background-color: #dceff2;
     border-radius: 4px;
 }
 
+/* Baggrundsfarve. Afrunder hjørnerne. */
 progress::-webkit-progress-value {
     background-color: #10a6bf;
     border-radius: 4px 0 0 4px;
@@ -770,12 +876,15 @@ progress::-webkit-progress-value {
     padding-top: 1px;
 }
 
+/* Elementets bredde. Begrænser bredden. Afstand uden om elementet. */
 .swipe-fremdrift {
     width: 270px;
     max-width: 100%;
     margin: 24px auto 18px;
 }
 
+/* Elementets bredde. Begrænser bredden. Elementets højde. */
+/* Fælles kort til alle udsagn. Relative gør det muligt at placere svarbjælken og lukkeikonet inde i kortet. */
 .swipe-kort {
     width: 315px;
     max-width: 100%;
@@ -787,6 +896,7 @@ progress::-webkit-progress-value {
     position: relative;
 }
 
+/* Luft mellem indholdet og elementets kant. Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .swipe-kategori {
     padding: 25px 30px 0;
     font-size: 16px;
@@ -796,6 +906,7 @@ progress::-webkit-progress-value {
     color: #262b39;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Lodret afstand fra toppen. Afstand fra højre. */
 .swipe-luk {
     position: absolute;
     top: 5px;
@@ -804,6 +915,7 @@ progress::-webkit-progress-value {
     height: 25px;
 }
 
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. Fordeler elementerne langs flex-retningen. */
 .swipe-illustration {
     display: flex;
     align-items: flex-start;
@@ -812,6 +924,7 @@ progress::-webkit-progress-value {
     margin-top: 41px;
 }
 
+/* Elementets bredde. Elementets højde. Begrænser bredden. */
 .swipe-billede {
     width: 387px;
     height: 258px;
@@ -821,18 +934,21 @@ progress::-webkit-progress-value {
 }
 
 /* De forskellige illustrationer kan justeres individuelt. */
+/* Elementets bredde. Elementets højde. */
 .swipe-to .swipe-billede {
     width: 357px;
     height: 238px;
     margin-top: 5px;
 }
 
+/* Elementets bredde. Elementets højde. */
 .swipe-tre .swipe-billede {
     width: 351px;
     height: 234px;
     margin-top: 10px;
 }
 
+/* Elementets bredde. Begrænser bredden. Afstand uden om elementet. */
 .swipe-sporgsmaal {
     width: 280px;
     max-width: calc(100% - 24px);
@@ -844,6 +960,7 @@ progress::-webkit-progress-value {
     font-weight: 400;
 }
 
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. Fordeler elementerne langs flex-retningen. */
 .swipe-knapper {
     display: flex;
     align-items: center;
@@ -857,6 +974,7 @@ progress::-webkit-progress-value {
     border-radius: 12px;
 }
 
+/* Elementets kant. Luft mellem indholdet og elementets kant. Elementets bredde. */
 .svar-knap {
     border: 0;
     padding: 0;
@@ -873,38 +991,45 @@ progress::-webkit-progress-value {
     background-color: white;
 }
 
+/* Bestemmer hvordan billedet passer ind i boksen. Elementets bredde. Elementets højde. */
 .svar-knap img {
     object-fit: contain;
     width: 31px;
     height: 31px;
 }
 
+/* Elementets bredde. Elementets højde. */
 .svar-knap.roed,
 .svar-knap.groen {
     width: 45px;
     height: 45px;
 }
 
+/* Baggrundsfarve. */
 .svar-knap.roed {
     background-color: #ff6b70;
 }
 
+/* Baggrundsfarve. */
 .svar-knap.groen {
     background-color: #70ff98;
 }
 
+/* Elementets bredde. Elementets højde. */
 .svar-knap .swipe-hjaelp-ikon {
     width: 38px;
     height: 38px;
 }
 
 /* Hjælpen til Swipe er en rigtig pop-up, der åbnes på samme side. */
+/* Elementets bredde. Baggrundsfarve. Afrunder hjørnerne. */
 .info-panel {
     width: 374px;
     background-color: #f4f7fb;
     border-radius: 20px;
 }
 
+/* Baggrundsfarve. Elementets højde. Luft mellem indholdet og elementets kant. */
 .info-top {
     background-color: white;
     height: 119px;
@@ -914,28 +1039,33 @@ progress::-webkit-progress-value {
     align-items: flex-start;
 }
 
+/* Elementets bredde. Elementets højde. Bestemmer hvordan billedet passer ind i boksen. */
 .info-top .lang-info {
     width: 30px;
     height: 85px;
     object-fit: cover;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .info-top h1 {
     margin-top: 4px;
     font-size: 30px;
     line-height: 36px;
 }
 
+/* Bestemmer om elementet må blive mindre. Elementets bredde. */
 .info-top .luk-info {
     flex-shrink: 0;
     width: 39px;
     margin-top: 8px;
 }
 
+/* Luft mellem indholdet og elementets kant. */
 .info-indhold {
     padding: 0 29px 5px 15px;
 }
 
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. Afstand mellem elementerne. */
 .info-stykke {
     display: flex;
     align-items: flex-start;
@@ -944,15 +1074,18 @@ progress::-webkit-progress-value {
     border-bottom: 1px solid #d9d9d9;
 }
 
+/* Fordeler den ledige plads i flex-layoutet. */
 .info-stykke > div:last-child {
     flex: 1;
 }
 
+/* Tekstens størrelse. */
 .info-stykke h3 {
     font-size: 14px;
     margin-bottom: 8px;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. Tekstens farve. */
 .info-stykke p {
     font-size: 12px;
     line-height: 14px;
@@ -960,6 +1093,7 @@ progress::-webkit-progress-value {
     font-weight: 400;
 }
 
+/* Elementets bredde. Bestemmer om elementet må blive mindre. Justerer teksten vandret. */
 .info-stykke .mini-symbol {
     width: 30px;
     flex-shrink: 0;
@@ -967,11 +1101,13 @@ progress::-webkit-progress-value {
     font-size: 20px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .info-swipe {
     padding-top: 19px;
     min-height: 155px;
 }
 
+/* Afstand mellem tekstlinjernes grundlinjer. */
 .info-swipe .mini-symbol {
     padding-top: 20px;
     line-height: 37px;
@@ -985,20 +1121,24 @@ progress::-webkit-progress-value {
     margin-bottom: 0;
 }
 
+/* Elementets bredde. Elementets højde. */
 .info-stykke .svar-knap {
     width: 27px;
     height: 27px;
 }
 
+/* Elementets bredde. Elementets højde. */
 .info-stykke .svar-knap img {
     width: 19px;
     height: 20px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .info-svar {
     min-height: 88px;
 }
 
+/* Elementets bredde. Afstand uden om elementet. */
 .info-luk {
     width: 330px;
     margin: 12px auto 17px;
@@ -1009,10 +1149,12 @@ progress::-webkit-progress-value {
    6. SWIPE-RESULTAT OG UDDANNELSESMATCH
    ================================================== */
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-resultat {
     min-height: max(100vh, 824px);
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-resultat .sidehoved {
     min-height: 166px;
     padding-top: 44px;
@@ -1022,6 +1164,7 @@ progress::-webkit-progress-value {
     margin-top: -10px;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .side-resultat h1,
 .side-uddannelsesmatch h1,
 .side-flere-uddannelsesmatch h1 {
@@ -1029,6 +1172,7 @@ progress::-webkit-progress-value {
     line-height: 29px;
 }
 
+/* Tekstens farve. Begrænser bredden. */
 .side-resultat .sidehoved-tekst p {
     color: #808898;
     max-width: 274px;
@@ -1046,6 +1190,7 @@ progress::-webkit-progress-value {
     margin-bottom: 11px;
 }
 
+/* Elementets bredde. Elementets højde. Afstand uden om elementet. */
 .diagram {
     width: 191px;
     height: 191px;
@@ -1054,6 +1199,7 @@ progress::-webkit-progress-value {
 }
 
 /* JavaScript fylder ringen med farverne fra interesse- eller talentprofilen. */
+/* Elementets bredde. Elementets højde. Bevarer elementets plads og danner reference for absolut placerede børn. */
 .ringdiagram {
     width: 100%;
     height: 100%;
@@ -1062,6 +1208,8 @@ progress::-webkit-progress-value {
     background-color: #e4e9ef;
 }
 
+/* Opretter indhold i pseudo-elementet. Placerer elementet i forhold til nærmeste positionerede forælder. Afstand til kanterne for et placeret element. */
+/* Det hvide pseudo-element danner hullet i ringdiagrammet. */
 .ringdiagram::after {
     content: "";
     position: absolute;
@@ -1070,6 +1218,7 @@ progress::-webkit-progress-value {
     background-color: white;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Elementets bredde. Lodret afstand fra toppen. */
 .diagram-tekst {
     position: absolute;
     width: 100%;
@@ -1080,6 +1229,7 @@ progress::-webkit-progress-value {
     line-height: 14px;
 }
 
+/* Bruger Grid til at organisere børnene. Fordeler grid-layoutet i kolonner. Tekstens størrelse. */
 .farver {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1090,16 +1240,19 @@ progress::-webkit-progress-value {
     font-weight: 700;
 }
 
+/* Afstand uden om elementet. */
 .resultat-kort .farver {
     margin: 21px 8px 0 25px;
 }
 
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. Afstand mellem elementerne. */
 .farver span {
     display: flex;
     align-items: center;
     gap: 3px;
 }
 
+/* Elementets bredde. Elementets højde. Bestemmer om elementet må blive mindre. */
 .farve {
     width: 17px;
     height: 17px;
@@ -1107,21 +1260,31 @@ progress::-webkit-progress-value {
     border-radius: 2px;
 }
 
+/* Baggrundsfarve. */
 .magenta { background-color: #b52e68; }
+/* Baggrundsfarve. */
 .lilla { background-color: #7843b5; }
+/* Baggrundsfarve. */
 .blaa { background-color: #345bc4; }
+/* Baggrundsfarve. */
 .groen-farve { background-color: #28764b; }
+/* Baggrundsfarve. */
 .cyan { background-color: #3ed6ef; }
+/* Baggrundsfarve. */
 .mint { background-color: #12d7b4; }
+/* Baggrundsfarve. */
 .lyslilla { background-color: #dc94fa; }
+/* Baggrundsfarve. */
 .gul { background-color: #ffd041; }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. Afstand uden om elementet. */
 .resultat-tekst {
     min-height: 83px;
     padding: 20px 15px 16px;
     margin: 0 6px 0;
 }
 
+/* Skriftens tykkelse. */
 .resultat-tekst p {
     font-weight: 600;
 }
@@ -1130,11 +1293,13 @@ progress::-webkit-progress-value {
     margin-top: 23px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-uddannelsesmatch,
 .side-flere-uddannelsesmatch {
     min-height: max(100vh, 1231px);
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Afstand mellem elementerne. */
 .side-uddannelsesmatch .sidehoved,
 .side-flere-uddannelsesmatch .sidehoved {
     min-height: 174px;
@@ -1142,6 +1307,7 @@ progress::-webkit-progress-value {
     gap: 11px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-flere-uddannelsesmatch .sidehoved {
     min-height: 176px;
 }
@@ -1151,11 +1317,13 @@ progress::-webkit-progress-value {
     margin-top: -10px;
 }
 
+/* Begrænser bredden. */
 .side-uddannelsesmatch .sidehoved h1,
 .side-flere-uddannelsesmatch .sidehoved h1 {
     max-width: 225px;
 }
 
+/* Begrænser bredden. Tekstens farve. */
 .side-uddannelsesmatch .sidehoved p,
 .side-flere-uddannelsesmatch .sidehoved p {
     max-width: 260px;
@@ -1163,24 +1331,28 @@ progress::-webkit-progress-value {
     color: #808898;
 }
 
+/* Elementets højde. Luft mellem indholdet og elementets kant. */
 .match-diagramkort {
     height: 314px;
     padding: 17px 23px;
     margin-bottom: 18px;
 }
 
+/* Bruger Flexbox til at placere børnene. Fordeler elementerne langs flex-retningen. Justerer teksten vandret. */
 .to-diagrammer {
     display: flex;
     justify-content: space-evenly;
     text-align: center;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .to-diagrammer p {
     font-size: 12px;
     line-height: 14px;
     margin-top: 4px;
 }
 
+/* Elementets bredde. Elementets højde. Bevarer elementets plads og danner reference for absolut placerede børn. */
 .lille-diagram {
     width: 89px;
     height: 89px;
@@ -1199,27 +1371,32 @@ progress::-webkit-progress-value {
     margin-left: auto;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. */
 .match-kort {
     min-height: 547px;
     padding: 22px 14px 30px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .match-kort-lang {
     min-height: 900px;
 }
 
+/* Bevarer elementets plads og danner reference for absolut placerede børn. Elementets højde. Justerer teksten vandret. */
 .match-overskrift {
     position: relative;
     height: 76px;
     text-align: center;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. Skriftens tykkelse. */
 .match-overskrift h2 {
     font-size: 18px;
     line-height: 22px;
     font-weight: 400;
 }
 
+/* Bruger Flexbox til at placere børnene. Fordeler elementerne langs flex-retningen. Justerer elementerne på tværs af flex-retningen. */
 .match-hjaelp {
     display: flex;
     justify-content: center;
@@ -1228,6 +1405,7 @@ progress::-webkit-progress-value {
     margin: 8px auto 0;
 }
 
+/* Tekstens farve. Baggrundsfarve. Tekstens størrelse. */
 .match-hjaelp span {
     color: white;
     background-color: #333333;
@@ -1237,17 +1415,20 @@ progress::-webkit-progress-value {
     border-radius: 20px;
 }
 
+/* Elementets bredde. Elementets højde. */
 .match-hjaelp img {
     width: 22px;
     height: 22px;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Bestemmer hvordan billedet passer ind i boksen. */
 .match-video,
 .match-info {
     position: absolute;
     object-fit: contain;
 }
 
+/* Elementets bredde. Elementets højde. Vandret afstand fra venstre. */
 .match-video {
     width: 57px;
     height: 57px;
@@ -1255,6 +1436,7 @@ progress::-webkit-progress-value {
     top: 7px;
 }
 
+/* Elementets bredde. Elementets højde. Afstand fra højre. */
 .match-info {
     width: 47px;
     height: 47px;
@@ -1262,18 +1444,21 @@ progress::-webkit-progress-value {
     top: 12px;
 }
 
+/* Bruger Flexbox til at placere børnene. Fordeler elementerne langs flex-retningen. Afstand mellem elementerne. */
 .sekskant-raekke {
     display: flex;
     justify-content: center;
     gap: 6px;
 }
 
+/* Negativ margin trækker efterfølgende rækker tættere sammen. */
 .sekskant-raekke + .sekskant-raekke {
     margin-top: -14px;
 }
 
 /* Hver sekskant er en selvstændig byggeklods.
    Baggrunden er jeres originale SVG fra Figma, teksten er HTML. */
+/* Baggrundsfarve. Elementets kant. Elementets bredde. */
 .match-sekskant {
     background-color: transparent;
     border: 0;
@@ -1297,9 +1482,13 @@ progress::-webkit-progress-value {
     background-size: contain;
 }
 
+/* Henter grafikken som baggrund. */
 .match-lilla { background-image: url("assets/figma/polygon27-5c3e2.svg"); }
+/* Henter grafikken som baggrund. */
 .match-groen { background-image: url("assets/figma/polygon29-135b6.svg"); }
+/* Henter grafikken som baggrund. */
 .match-blaa { background-image: url("assets/figma/polygon38-91def.svg"); }
+/* Henter grafikken som baggrund. */
 .match-magenta { background-image: url("assets/figma/polygon36-22787.svg"); }
 
 .match-gruppe + .match-gruppe {
@@ -1310,6 +1499,7 @@ progress::-webkit-progress-value {
     margin-top: 47px;
 }
 
+/* Elementets højde. */
 .match-gruppe .match-overskrift.match-overskrift-kompakt {
     height: 70px;
 }
@@ -1323,11 +1513,13 @@ progress::-webkit-progress-value {
    7. MÅLKATEGORIER, OPRETTELSE OG MINE MÅL
    ================================================== */
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Baggrundsfarve. */
 .side-maal {
     min-height: max(100vh, 878px);
     background-color: #f4f7fc;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Afstand mellem elementerne. */
 .side-maal .sidehoved {
     min-height: 168px;
     margin-left: -6px;
@@ -1335,12 +1527,14 @@ progress::-webkit-progress-value {
     padding-top: 37px;
 }
 
+/* Elementets bredde. Elementets højde. */
 .side-maal .sidehoved .ikon {
     width: 45px;
     height: 45px;
     margin-top: 9px;
 }
 
+/* Elementets bredde. Elementets højde. Begrænser bredden. */
 .side-maal .sidehoved .ikon img {
     width: 54px;
     height: 54px;
@@ -1352,6 +1546,7 @@ progress::-webkit-progress-value {
     margin-top: 5px;
 }
 
+/* Afstand fra højre. Lodret afstand fra toppen. */
 .side-maal .sidehoved .info-ikon {
     right: 5px;
     top: 56px;
@@ -1361,6 +1556,7 @@ progress::-webkit-progress-value {
     padding-right: 35px;
 }
 
+/* Elementets bredde. Elementets højde. Baggrundsfarve. */
 .kategori-kort {
     width: 100%;
     height: 72px;
@@ -1377,32 +1573,38 @@ progress::-webkit-progress-value {
     text-align: left;
 }
 
+/* Fordeler den ledige plads i flex-layoutet. Mindste tilladte bredde. */
 .kategori-kort div {
     flex: 1;
     min-width: 0;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .kategori-kort h2 {
     font-size: 18px;
     line-height: 22px;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .kategori-kort p {
     font-size: 12px;
     line-height: 14px;
     margin-top: 10px;
 }
 
+/* Bestemmer musens markør. */
 .kategori-kort:disabled,
 .maal-valg:disabled {
     cursor: not-allowed;
 }
 
+/* Afstand uden om elementet. */
 .side-maal .lyseblaa-knap {
     margin: 21px auto 0;
 }
 
 /* Se mine mål - mørkeblå knap */
+/* Elementets bredde. Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. */
 .mine-maal-knap {
     width: 269px;
     min-height: 35px;
@@ -1411,15 +1613,18 @@ progress::-webkit-progress-value {
     font-size: 16px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-kategori {
     min-height: max(100vh, 941px);
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-kategori .sidehoved {
     min-height: 180px;
     padding-top: 28px;
 }
 
+/* Begrænser bredden. */
 .side-kategori h1 {
     max-width: 100%;
 }
@@ -1432,29 +1637,34 @@ progress::-webkit-progress-value {
     padding-right: 0;
 }
 
+/* Lodret afstand fra toppen. Afstand fra højre. */
 .side-kategori .info-ikon {
     top: 15px;
     right: 0;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Lodret afstand fra toppen. Afstand fra højre. */
 .kategori-badge {
     position: absolute;
     top: 12px;
     right: 16px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. */
 .fordele-kort {
     min-height: 229px;
     padding: 14px 26px;
     margin-bottom: 21px;
 }
 
+/* Justerer teksten vandret. Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .fordele-kort h2 {
     text-align: center;
     font-size: 18px;
     line-height: 22px;
 }
 
+/* Tekstens farve. Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .maal-fordele {
     color: #92959e;
     font-size: 16px;
@@ -1465,16 +1675,19 @@ progress::-webkit-progress-value {
     padding: 0;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .maal-liste h2 {
     font-size: 20px;
     line-height: 24px;
 }
 
+/* Afstand uden om elementet. Begrænser bredden. */
 .maal-liste > p {
     margin: 7px auto 10px;
     max-width: 288px;
 }
 
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. Fordeler elementerne langs flex-retningen. */
 .maal-valg {
     display: flex;
     align-items: center;
@@ -1496,10 +1709,12 @@ progress::-webkit-progress-value {
     text-align: center;
 }
 
+/* Begrænser bredden. */
 .maal-valg span {
     max-width: 100%;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Elementets bredde. Elementets højde. */
 .maal-valg .plus {
     position: absolute;
     width: 24px;
@@ -1507,51 +1722,62 @@ progress::-webkit-progress-value {
     right: 8px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .kort-kategori {
     min-height: max(100vh, 906px);
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .kort-kategori .sidehoved {
     min-height: 145px;
     margin-right: 0;
 }
 
+/* Tekstens størrelse. */
 .kort-kategori h1 {
     font-size: 30px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .kort-kategori .fordele-kort {
     min-height: 186px;
     margin-bottom: 26px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .relations-kategori .fordele-kort {
     min-height: 208px;
 }
 
+/* Elementets bredde. Afstand uden om elementet. */
 .side-kategori .lyseblaa-knap {
     width: 245px;
     margin: 13px auto 0;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-aktiver {
     min-height: max(100vh, 1496px);
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-aktiver .sidehoved {
     min-height: 164px;
     padding-top: 42px;
 }
 
+/* Tekstens størrelse. */
 .side-aktiver h1 {
     font-size: 32px;
 }
 
+/* Luft mellem indholdet og elementets kant. */
 .aktiver-kort {
     padding: 16px 23px;
     margin-bottom: 15px;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .aktiver-kort h2 {
     font-size: 18px;
     line-height: 22px;
@@ -1559,10 +1785,12 @@ progress::-webkit-progress-value {
     margin-bottom: 15px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .aktiver-navn {
     min-height: 135px;
 }
 
+/* Viser elementet som en blok. Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .felt-etiket {
     display: block;
     font-size: 14px;
@@ -1571,6 +1799,7 @@ progress::-webkit-progress-value {
     margin-bottom: 6px;
 }
 
+/* Elementets bredde. Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. */
 .felt {
     width: 100%;
     min-height: 40px;
@@ -1582,17 +1811,20 @@ progress::-webkit-progress-value {
     color: black;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .aktiver-challenges {
     min-height: 430px;
 }
 
 /* Indtast selv i hvert challenge-felt.
    Plus og kryds er skitser til den JavaScript-funktion, I selv skriver. */
+/* Bevarer elementets plads og danner reference for absolut placerede børn. */
 .challenge-felt {
     position: relative;
     margin-bottom: 12px;
 }
 
+/* Viser elementet som en blok. Elementets bredde. Mindste højde, så indholdet kan fylde mere ved behov. */
 .challenge-tekst {
     display: block;
     width: 100%;
@@ -1608,6 +1840,7 @@ progress::-webkit-progress-value {
     field-sizing: content;
 }
 
+/* Elementets bredde. Elementets højde. Placerer elementet i forhold til nærmeste positionerede forælder. */
 .challenge-felt .fjern {
     width: 18px;
     height: 18px;
@@ -1618,23 +1851,28 @@ progress::-webkit-progress-value {
 }
 
 /* Giv det længste challenge-felt ekstra plads. */
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .challenge-felt:nth-of-type(4) .challenge-tekst {
     min-height: 83px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-aktiver-tom {
     min-height: max(100vh, 1225px);
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-aktiver-tom .aktiver-challenges {
     min-height: 145px;
 }
 
+/* Bevarer elementets plads og danner reference for absolut placerede børn. */
 .challenge-tilfoej {
     margin-top: 15px;
     position: relative;
 }
 
+/* Elementets bredde. Placerer elementet i forhold til nærmeste positionerede forælder. Afstand fra højre. */
 .challenge-tilfoej img {
     width: 24px;
     position: absolute;
@@ -1646,12 +1884,14 @@ progress::-webkit-progress-value {
     padding-right: 34px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Afrunder hjørnerne. Luft mellem indholdet og elementets kant. */
 .aktiver-indstillinger {
     min-height: 510px;
     border-radius: 8px;
     padding: 20px 23px;
 }
 
+/* Tekstens størrelse. Tekstens farve. */
 .aktiver-indstillinger h2 {
     padding-left: 0;
     margin-bottom: 21px;
@@ -1659,61 +1899,74 @@ progress::-webkit-progress-value {
     color: #1f2a44;
 }
 
+/* Afrunder hjørnerne. */
 .aktiver-indstillinger .felt {
     margin-bottom: 15px;
     border-radius: 6px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .aktiver-indstillinger input {
     min-height: 49px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. */
 .aktiver-indstillinger select {
     min-height: 28px;
     padding: 3px 12px;
 }
 
+/* Tekstens farve. Tekstens størrelse. */
 .aktiver-indstillinger .felt-etiket {
     color: #1f2a44;
     font-size: 12px;
 }
 
+/* Afstand uden om elementet. */
 .side-aktiver .gem-maal {
     margin: 30px auto;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Baggrundsfarve. */
 .side-mine-maal {
     min-height: max(100vh, 973px);
     background-color: #f4f7fc;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-mine-maal .sidehoved {
     min-height: 185px;
 }
 
+/* Lodret afstand fra toppen. */
 .side-mine-maal .info-ikon {
     top: 15px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. */
 .maal-gruppe {
     min-height: 147px;
     padding: 8px 16px 16px;
     margin-bottom: 13px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .maal-gruppe.sidste-maal-gruppe {
     min-height: 94px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .maal-gruppe .rakke {
     min-height: 22px;
 }
 
+/* Elementets bredde. Elementets højde. */
 .maal-gruppe .rakke img {
     width: 21px;
     height: 17px;
 }
 
+/* Elementets bredde. Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. */
 .maal-gruppe .maal-valg {
     width: 100%;
     min-height: 40px;
@@ -1729,12 +1982,14 @@ progress::-webkit-progress-value {
     margin-top: 12px;
 }
 
+/* Tekstens størrelse. Skriftens tykkelse. Bestemmer om elementet må blive mindre. */
 .maal-nummer {
     font-size: 20px;
     font-weight: 700;
     flex-shrink: 0;
 }
 
+/* Fordeler den ledige plads i flex-layoutet. Begrænser bredden. Tekstens størrelse. */
 .maal-navn {
     flex: 1;
     max-width: none;
@@ -1746,6 +2001,7 @@ progress::-webkit-progress-value {
     padding-top: 41px;
 }
 
+/* Afstand uden om elementet. */
 .mine-maal-knapper .knap {
     margin: 0 auto 20px;
 }
@@ -1755,16 +2011,19 @@ progress::-webkit-progress-value {
    8. CHALLENGES OG UDVIKLINGSSTI
    ================================================== */
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Baggrundsfarve. */
 .side-challenges {
     min-height: max(100vh, 855px);
     background-color: #f4f7fc;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-challenges .sidehoved {
     min-height: 185px;
     padding-top: 33px;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .side-challenges h1 {
     font-size: 18px;
     line-height: 22px;
@@ -1774,6 +2033,7 @@ progress::-webkit-progress-value {
     margin-top: 6px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. Afstand uden om elementet. */
 .challenge-kort {
     min-height: 190px;
     padding: 15px 16px;
@@ -1784,6 +2044,7 @@ progress::-webkit-progress-value {
     margin-bottom: 8px;
 }
 
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. Afstand mellem elementerne. */
 .challenge {
     display: flex;
     align-items: center;
@@ -1795,10 +2056,12 @@ progress::-webkit-progress-value {
     margin-bottom: 16px;
 }
 
+/* Tekstens størrelse. */
 .challenge strong {
     font-size: 20px;
 }
 
+/* Fordeler den ledige plads i flex-layoutet. Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .challenge span {
     flex: 1;
     font-size: 10px;
@@ -1806,6 +2069,7 @@ progress::-webkit-progress-value {
     font-weight: 400;
 }
 
+/* Elementets bredde. Elementets højde. Afstand uden om elementet. */
 .challenge input {
     width: 15px;
     height: 15px;
@@ -1814,29 +2078,35 @@ progress::-webkit-progress-value {
     accent-color: #1f2a44;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Baggrundsfarve. */
 .side-sti {
     min-height: max(100vh, 1187px);
     background-color: #f4f7fc;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-sti .sidehoved {
     min-height: 160px;
 }
 
+/* Elementets højde. Luft mellem indholdet og elementets kant. */
 .sti-fremdrift {
     height: 70px;
     padding: 11px 16px 8px;
     margin-bottom: 10px;
 }
 
+/* Afstand mellem tekstlinjernes grundlinjer. */
 .sti-fremdrift h3 {
     line-height: 17px;
 }
 
+/* Tekstens størrelse. */
 .sti-fremdrift .fremdrift {
     font-size: 14px;
 }
 
+/* Justerer teksten vandret. Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .sti-fremdrift .procent {
     text-align: right;
     font-size: 10px;
@@ -1844,18 +2114,21 @@ progress::-webkit-progress-value {
     margin-top: 0;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. */
 .sti-aktivt-maal {
     min-height: 130px;
     padding: 9px 16px;
     margin-bottom: 0;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. Skriftens tykkelse. */
 .sti-aktivt-maal > p {
     font-size: 12px;
     line-height: 16px;
     font-weight: 400;
 }
 
+/* Bruger Flexbox til at placere børnene. Afstand mellem elementerne. Justerer elementerne på tværs af flex-retningen. */
 .aktivt-maal-rakke {
     display: flex;
     gap: 6px;
@@ -1863,11 +2136,13 @@ progress::-webkit-progress-value {
     margin-top: 14px;
 }
 
+/* Elementets bredde. Elementets højde. */
 .aktivt-maal-rakke img {
     width: 21px;
     height: 17px;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. Tekstens farve. */
 .aktivt-maal-rakke p {
     font-size: 10px;
     line-height: 12px;
@@ -1875,6 +2150,7 @@ progress::-webkit-progress-value {
     color: #808898;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Elementets bredde. Tekstens størrelse. */
 .sti-aktivt-maal .knap {
     min-height: 32px;
     width: 195px;
@@ -1887,17 +2163,22 @@ progress::-webkit-progress-value {
 /* Spilstien er den eneste større del, der bruger fast placering.
    Her skal de enkelte brikker og streger stå et bestemt sted.
    Ændr top og left i HTML for at flytte en brik. */
+/* Bevarer elementets plads og danner reference for absolut placerede børn. Afstand uden om elementet. Elementets højde. */
+/* Beholder for udviklingsstien. Position relative gør top og left på de enkelte trin relative til stien. */
 .spil-sti {
     position: relative;
     margin: 52px -15px 0;
     height: 637px;
 }
 
+/* Elementets højde. */
 .challenge-sti {
     margin-top: 55px;
     height: 297px;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Elementets bredde. Elementets højde. */
+/* Hvert nummereret trin placeres absolut med top og left fra HTML. */
 .sti-trin {
     position: absolute;
     width: 60px;
@@ -1907,39 +2188,47 @@ progress::-webkit-progress-value {
     justify-content: center;
 }
 
+/* Elementets bredde. Elementets højde. */
 .challenge-sti .sti-trin {
     width: 78px;
     height: 62px;
 }
 
+/* Elementets bredde. Elementets højde. */
 .sti-trin .trin-form {
     width: 60px;
     height: 50px;
 }
 
+/* Elementets bredde. Elementets højde. */
 .challenge-sti .trin-form {
     width: 78px;
     height: 62px;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Tekstens størrelse. Skriftens tykkelse. */
 .sti-trin span {
     position: absolute;
     font-size: 16px;
     font-weight: 500;
 }
 
+/* Tekstens størrelse. */
 .challenge-sti .sti-trin span {
     font-size: 20px;
 }
 
+/* Tekstens farve. */
 .sti-trin.faerdig, .sti-trin.tidligere {
     color: #808898;
 }
 
+/* Bestemmer gennemsigtigheden. */
 .sti-trin.faerdig .trin-form {
     opacity: 0.5;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Elementets bredde. Elementets højde. */
 .trin-kant {
     position: absolute;
     width: 68px;
@@ -1947,6 +2236,7 @@ progress::-webkit-progress-value {
     max-width: none;
 }
 
+/* Elementets bredde. Elementets højde. */
 .challenge-sti .trin-kant {
     width: 86px;
     height: 70px;
@@ -1954,6 +2244,8 @@ progress::-webkit-progress-value {
 
 /* Den gule, stiplede linje er Figma-illustration.
    Den er beskåret i en lille ramme og drejet mod næste trin. */
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Elementets bredde. Elementets højde. */
+/* Beskærer den stiplede grafik i en ramme. HTML bestemmer placering og rotation. */
 .sti-forbindelse {
     position: absolute;
     width: 110px;
@@ -1961,6 +2253,7 @@ progress::-webkit-progress-value {
     overflow: hidden;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Elementets bredde. Elementets højde. */
 .sti-forbindelse img {
     position: absolute;
     width: 160px;
@@ -1969,6 +2262,7 @@ progress::-webkit-progress-value {
     max-width: none;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Justerer teksten vandret. Tekstens størrelse. */
 .du-er-her {
     position: absolute;
     text-align: center;
@@ -1977,23 +2271,27 @@ progress::-webkit-progress-value {
     color: #262b39;
 }
 
+/* Elementets bredde. Elementets højde. Afstand uden om elementet. */
 .du-er-her img {
     width: 30px;
     height: 30px;
     margin: 1px auto;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Elementets bredde. */
 .sti-maerke {
     position: absolute;
     width: 26px;
 }
 
+/* Elementets bredde. Elementets højde. Bestemmer hvordan billedet passer ind i boksen. */
 .sti-maerke.sti-soelv {
     width: 25px;
     height: 32px;
     object-fit: contain;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Elementets bredde. Elementets højde. */
 .sti-toplink {
     position: absolute;
     width: 24px;
@@ -2005,27 +2303,32 @@ progress::-webkit-progress-value {
    9. ACHIEVEMENTS – medaljer i to ens kolonner
    ================================================== */
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Baggrundsfarve. */
 .side-achievements {
     min-height: max(100vh, 909px);
     background-color: #f4f7fc;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-achievements .sidehoved {
     min-height: 160px;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Afstand fra højre. Lodret afstand fra toppen. */
 .side-achievements .sidehoved .streak {
     position: absolute;
     right: -4px;
     top: 57px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. Afstand uden om elementet. */
 .achievement-kort {
     min-height: 580px;
     padding: 11px 16px 0;
     margin: 0;
 }
 
+/* Bruger Flexbox til at placere børnene. Elementets højde. Justerer teksten vandret. */
 .medalje-rakke {
     display: flex;
     height: 180px;
@@ -2034,14 +2337,17 @@ progress::-webkit-progress-value {
     text-align: center;
 }
 
+/* Elementets højde. */
 .medalje-rakke.foerste {
     height: 189px;
 }
 
+/* Elementets kant. */
 .medalje-rakke:last-child {
     border: 0;
 }
 
+/* Fordeler den ledige plads i flex-layoutet. Mindste tilladte bredde. Tekstens størrelse. */
 .medalje {
     flex: 1;
     min-width: 0;
@@ -2050,6 +2356,7 @@ progress::-webkit-progress-value {
     font-weight: 600;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. Skriftens tykkelse. */
 .medalje p {
     font-size: 12px;
     line-height: 14px;
@@ -2057,12 +2364,15 @@ progress::-webkit-progress-value {
     margin-top: 2px;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .medalje .status {
     font-size: 10px;
     line-height: 12px;
     margin-top: 5px;
 }
 
+/* Elementets bredde. Elementets højde. Afstand uden om elementet. */
+/* Rammen beskærer medaljegrafikken, så kun den ønskede medalje vises. */
 .medalje-billede {
     width: 64px;
     height: 82px;
@@ -2071,6 +2381,7 @@ progress::-webkit-progress-value {
     overflow: hidden;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Begrænser bredden. Elementets højde. */
 .medalje-billede > img {
     position: absolute;
     max-width: none;
@@ -2078,6 +2389,8 @@ progress::-webkit-progress-value {
 }
 
 /*Rykker alle hængelåse på samme tid*/
+/* Elementets bredde. Elementets højde. Vandret afstand fra venstre. */
+/* Placering og størrelse på hængelåsene oven på medaljerne. */
 .medalje-billede .laas {
     width: 24px;
     height: 24px;
@@ -2085,13 +2398,20 @@ progress::-webkit-progress-value {
     top: 20px;
 }
 
+/* Elementets bredde. */
 .bronze { width: 55px; left: 4px; }
+/* Elementets bredde. */
 .soelv { width: 230px; left: -18px; }
+/* Elementets bredde. */
 .guld { width: 239px; left: -87px; }
+/* Elementets bredde. */
 .perlemor { width: 235px; left: -155px; }
+/* Elementets bredde. */
 .medalje-lilla { width: 350px; left: -214px; height: 112px !important; top: -17px; }
+/* Elementets bredde. */
 .medalje-blaa { width: 350px; left: -282px; height: 112px !important; top: -17px; }
 
+/* Tekstens farve. Bruger Flexbox til at placere børnene. Fordeler elementerne langs flex-retningen. */
 .medalje .opnaaet {
     color: #28764b;
     display: flex;
@@ -2100,11 +2420,13 @@ progress::-webkit-progress-value {
     gap: 3px;
 }
 
+/* Elementets bredde. Elementets højde. */
 .medalje .opnaaet img {
     width: 12px;
     height: 12px;
 }
 
+/* Elementets bredde. Begrænser bredden. Afstand uden om elementet. */
 .medalje .fremdrift {
     width: 120px;
     max-width: 95%;
@@ -2113,6 +2435,7 @@ progress::-webkit-progress-value {
     font-size: 11px;
 }
 
+/* Elementets højde. */
 .medalje progress {
     height: 5px;
 }
@@ -2124,6 +2447,7 @@ progress::-webkit-progress-value {
    Forsidens introduktion åbnes som en dialog fra introduktion.js.
    ================================================== */
 
+/* Fast placering i forhold til browservinduet. Afstand til kanterne for et placeret element. Afstand uden om elementet. */
 .popup {
     position: fixed;
     inset: 0;
@@ -2143,15 +2467,19 @@ progress::-webkit-progress-value {
 }
 
 /* Baggrunden dæmpes, men man bliver på den samme side. */
+/* Baggrundsfarve. */
+/* Dæmper baggrunden bag den åbne pop-up. */
 .popup::backdrop {
     background-color: #00000065;
 }
 
+/* Elementets bredde. Baggrundsfarve. */
 .popup.info-panel {
     width: 374px;
     background-color: #f4f7fb;
 }
 
+/* Placerer elementet i forhold til nærmeste positionerede forælder. Lodret afstand fra toppen. Afstand fra højre. */
 .popup-luk {
     position: absolute;
     top: 11px;
@@ -2161,6 +2489,7 @@ progress::-webkit-progress-value {
     z-index: 1;
 }
 
+/* Elementets højde. Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. */
 .popup .info-top {
     height: auto;
     min-height: 119px;
@@ -2168,32 +2497,38 @@ progress::-webkit-progress-value {
     gap: 18px;
 }
 
+/* Fordeler den ledige plads i flex-layoutet. Mindste tilladte bredde. */
 .popup .info-top > div {
     flex: 1;
     min-width: 0;
 }
 
+/* Elementets bredde. Elementets højde. Afstand uden om elementet. */
 .popup .info-top .luk-info {
     width: 39px;
     height: 39px;
     margin: 0;
 }
 
+/* Afrunder hjørnerne. Bestemmer hvad der sker med indhold uden for boksen. */
 .popup-luk, .luk-info {
     border-radius: 50%;
     overflow: hidden;
 }
 
+/* Ændrer elementets visuelle placering eller rotation. */
 .popup-luk img, .luk-info img {
     transform: scale(1.5);
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .popup .info-top h1 {
     padding-right: 0;
     font-size: 30px;
     line-height: 35px;
 }
 
+/* Elementets bredde. Afstand uden om elementet. Mindste højde, så indholdet kan fylde mere ved behov. */
 .popup .info-luk {
     width: calc(100% - 32px);
     margin: 14px auto 16px;
@@ -2201,10 +2536,12 @@ progress::-webkit-progress-value {
     cursor: pointer;
 }
 
+/* Luft mellem indholdet og elementets kant. */
 .farve-forklaringer {
     padding: 0 20px 8px;
 }
 
+/* Luft mellem indholdet og elementets kant. Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. */
 .farve-forklaring {
     padding: 15px 3px;
     display: flex;
@@ -2213,27 +2550,32 @@ progress::-webkit-progress-value {
     border-bottom: 1px solid #d5d9de;
 }
 
+/* Elementets kant. */
 .farve-forklaring:last-child {
     border: 0;
 }
 
+/* Elementets bredde. Elementets højde. Bestemmer om elementet må blive mindre. */
 .farve-sekskant {
     width: 27px;
     height: 22px;
     flex-shrink: 0;
 }
 
+/* Fordeler den ledige plads i flex-layoutet. Mindste tilladte bredde. */
 .farve-forklaring > div {
     flex: 1;
     min-width: 0;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .farve-forklaring h3 {
     font-size: 14px;
     line-height: 17px;
     margin-bottom: 8px;
 }
 
+/* Tekstens farve. Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .farve-forklaring p,
 .farve-forklaring ul {
     color: #808898;
@@ -2241,24 +2583,29 @@ progress::-webkit-progress-value {
     line-height: 14px;
 }
 
+/* Afstand uden om elementet. */
 .farve-forklaring ul {
     margin: 0;
     padding-left: 17px;
 }
 
+/* Elementets bredde. */
 .farve-popup-lang {
     width: 362px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .farve-popup-lang .farve-forklaring {
     min-height: 92px;
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. */
 .maal-popup {
     min-height: min(488px, calc(100dvh - 24px));
     padding: 23px 22px;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. Tekstens farve. */
 .maal-popup p {
     font-size: 14px;
     line-height: 17px;
@@ -2267,6 +2614,7 @@ progress::-webkit-progress-value {
     margin-top: 16px;
 }
 
+/* Luft mellem indholdet og elementets kant. */
 .intro-popup {
     padding: 23px 22px 15px;
 }
@@ -2275,6 +2623,7 @@ progress::-webkit-progress-value {
     padding-right: 36px;
 }
 
+/* Tekstens farve. Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .intro-popup p {
     color: #262b39;
     font-size: 14px;
@@ -2283,6 +2632,7 @@ progress::-webkit-progress-value {
     margin: 14px 0;
 }
 
+/* Baggrundsfarve. Afrunder hjørnerne. Bestemmer hvad der sker med indhold uden for boksen. */
 .intro-video {
     background-color: #f4f7fb;
     border-radius: 15px;
@@ -2290,11 +2640,13 @@ progress::-webkit-progress-value {
     margin: 8px -12px 0;
 }
 
+/* Elementets bredde. Elementets højde. */
 .intro-video img {
     width: 100%;
     height: auto;
 }
 
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. Afstand mellem elementerne. */
 .intro-tjek {
     display: flex;
     align-items: center;
@@ -2305,12 +2657,14 @@ progress::-webkit-progress-value {
     margin-top: 8px;
 }
 
+/* Elementets bredde. Luft mellem indholdet og elementets kant. Mindste højde, så indholdet kan fylde mere ved behov. */
 .reward-popup {
     width: 378px;
     padding: 52px 24px 34px;
     min-height: min(418px, calc(100dvh - 24px));
 }
 
+/* Bruger Flexbox til at placere børnene. Justerer elementerne på tværs af flex-retningen. Afstand mellem elementerne. */
 .reward-top {
     display: flex;
     align-items: center;
@@ -2318,16 +2672,19 @@ progress::-webkit-progress-value {
     margin-bottom: 38px;
 }
 
+/* Bestemmer om elementet må blive mindre. */
 .reward-top .medalje-billede {
     flex-shrink: 0;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. Skriftens tykkelse. */
 .reward-top h2 {
     font-size: 24px;
     line-height: 28px;
     font-weight: 800;
 }
 
+/* Tekstens farve. Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .reward-popup p {
     color: #262b39;
     font-size: 16px;
@@ -2336,6 +2693,7 @@ progress::-webkit-progress-value {
     margin-bottom: 18px;
 }
 
+/* Elementets kant. Luft mellem indholdet og elementets kant. Tekstens farve. */
 .medalje-knap {
     border: 0;
     padding: 0;
@@ -2350,25 +2708,30 @@ progress::-webkit-progress-value {
    11. FÆRDIGGJORTE MÅL
    ================================================== */
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-faerdige {
     min-height: max(100vh, 846px);
 }
 
+/* Mindste højde, så indholdet kan fylde mere ved behov. */
 .side-faerdige .sidehoved {
     min-height: 169px;
     padding-top: 36px;
 }
 
+/* Tekstens størrelse. Afstand mellem tekstlinjernes grundlinjer. */
 .side-faerdige h1 {
     font-size: 30px;
     line-height: 36px;
 }
 
+/* Lodret afstand fra toppen. Afstand fra højre. */
 .side-faerdige .info-ikon {
     top: 16px;
     right: 0;
 }
 
+/* Afstand uden om elementet. Luft mellem indholdet og elementets kant. */
 .faerdige-maal-kort {
     margin: 0 2px 10px;
     padding: 14px 16px 16px;
@@ -2378,6 +2741,7 @@ progress::-webkit-progress-value {
     margin-bottom: 16px;
 }
 
+/* Elementets bredde. Mindste højde, så indholdet kan fylde mere ved behov. Luft mellem indholdet og elementets kant. */
 .faerdigt-maal {
     width: 100%;
     min-height: 40px;
@@ -2388,6 +2752,7 @@ progress::-webkit-progress-value {
     text-align: left;
 }
 
+/* Elementets bredde. Elementets højde. */
 .faerdigt-maal .sekskant {
     width: 21px;
     height: 17px;
@@ -2397,6 +2762,7 @@ progress::-webkit-progress-value {
     margin-bottom: 0;
 }
 
+/* Tekstens farve. */
 .laast-maal {
     color: #aaa;
 }
@@ -2413,47 +2779,74 @@ progress::-webkit-progress-value {
    ================================================== */
 
 @media (max-width: 370px) {
+    /* Tekstens størrelse. */
     h1 { font-size: 28px; line-height: 34px; }
+    /* Afstand mellem elementerne. */
     .talent-hilsen { gap: 7px; }
+    /* Tekstens størrelse. */
     .talent-hilsen h1 { font-size: 20px; line-height: 24px; }
+    /* Elementets bredde. */
     .talent-diamant { width: 40px; height: 40px; }
+    /* Elementets bredde. */
     .talent-klokke { width: 32px; height: 32px; }
+    /* Afstand mellem elementerne. */
     .talent-bjaelker { gap: 5px; }
+    /* Tekstens størrelse. */
     .talent-bjaelker p { font-size: 10px; }
+    /* Afstand mellem elementerne. */
     .talent-profil-top { gap: 10px; }
+    /* Tekstens størrelse. */
     .talent-profil h2 { font-size: 17px; }
     .side-maal .sidehoved h1 { padding-right: 29px; }
+    /* Afstand mellem elementerne. */
     .popup .info-top { gap: 10px; padding-left: 15px; }
+    /* Tekstens størrelse. */
     .popup .info-top h1 { font-size: 26px; line-height: 30px; }
+    /* Elementets bredde. */
     .popup .info-top .lang-info { width: 25px; height: 72px; }
+    /* Afstand mellem elementerne. */
     .reward-top { gap: 12px; }
+    /* Tekstens størrelse. */
     .reward-top h2 { font-size: 21px; line-height: 25px; }
     .maal-valg { padding-left: 25px; padding-right: 31px; }
     .indhold { --side-luft: 12px; }
+    /* Afstand mellem elementerne. */
     .sidehoved { gap: 5px; margin-left: 0; margin-right: 0; }
+    /* Tekstens størrelse. */
     .sidehoved-tekst p { font-size: 13px; line-height: 16px; }
+    /* Elementets bredde. */
     .sidehoved .ikon { width: 44px; }
     .smalt-kort { margin-left: 0; margin-right: 0; }
+    /* Afstand mellem elementerne. */
     .kategori-kort { gap: 9px; padding-left: 14px; padding-right: 12px; }
+    /* Tekstens størrelse. */
     .kategori-kort h2 { font-size: 16px; }
+    /* Tekstens størrelse. */
     .kategori-kort p { font-size: 11px; }
+    /* Elementets højde. */
     .swipe-kort { height: 572px;
-                touch-action: none;}
+        touch-action: none;}
     .swipe-knapper { padding-left: 10px; padding-right: 10px; }
+    /* Tekstens størrelse. */
     .match-sekskant { font-size: 9px; }
+    /* Afstand fra højre. */
     .match-info { right: 0; width: 39px; }
+    /* Vandret afstand fra venstre. */
     .match-video { left: 0; width: 48px; }
     .match-diagramkort .farver { column-gap: 16px; }
+    /* Tekstens størrelse. */
     .side-achievements .sidehoved .streak { font-size: 15px; }
     .spil-sti { margin-left: -12px; margin-right: -12px; }
 }
 
 /* Mobilvisningen bruger hele browservinduet. Top og bund giver plads til telefonens kanter. */
 @media (max-width: 600px), (hover: none) and (pointer: coarse) {
+    /* Baggrundsfarve. */
     body {
         background-color: #f4f7fb;
     }
 
+    /* Elementets bredde. Begrænser bredden. Mindste højde, så indholdet kan fylde mere ved behov. */
     .app {
         width: 100%;
         max-width: none;
@@ -2461,6 +2854,7 @@ progress::-webkit-progress-value {
         margin: 0;
     }
 
+    /* Forholdet mellem bredde og højde. Elementets højde. */
     .statuslinje {
         aspect-ratio: auto;
         height: max(53px, env(safe-area-inset-top, 0px));
@@ -2469,10 +2863,12 @@ progress::-webkit-progress-value {
 
 /* Når appen åbnes fra hjemmeskærmen, følger kanterne statusfeltet og menuen. */
 @media (display-mode: standalone) {
+    /* Baggrundsfarve. */
     html {
         background-color: #1b4c62;
     }
 
+    /* Baggrundsfarve. */
     body {
         background-color: #fff;
     }
@@ -2480,4 +2876,25 @@ progress::-webkit-progress-value {
     .bundmenu {
         --bundmenu-bundluft: max(10px, env(safe-area-inset-bottom, 0px));
     }
+}
+
+/* Videoboks */
+/* Luft mellem indholdet og elementets kant. Elementets højde. Mindste højde, så indholdet kan fylde mere ved behov. */
+.video-boks {
+    padding: 0;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+/* YouTube-video */
+/* Viser elementet som en blok. Elementets bredde. Elementets højde. */
+/* Lader den indlejrede YouTube-video udfylde sin beholder. */
+.video-boks iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
 }

@@ -1,139 +1,474 @@
 <!DOCTYPE html>
+
+<!-- Angiver, at sidens sprog er dansk -->
 <html lang="da">
+
 <head>
+
+    <!-- Gør det muligt at vise danske tegn som æ, ø og å -->
     <meta charset="UTF-8">
+
+    <!-- Tilpasser siden til brugerens skærmstørrelse -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Henter oplysninger om appen fra manifest-filen -->
     <link rel="manifest" href="app.webmanifest">
+
+    <!-- Appens ikon, når den tilføjes til hjemmeskærmen på en Apple-enhed -->
     <link rel="apple-touch-icon" href="assets/Logo.png">
+
+    <!-- Indstillinger til visning af hjemmesiden som en app på Apple-enheder -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Sidens titel, som vises i browserfanen -->
     <title>Udviklingssti – Play Your Talent</title>
+
+    <!-- Henter vores fælles CSS-fil, som styrer sidens design -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Henter vores fælles bundmenu.
+         Defer sørger for, at HTML-koden indlæses, før JavaScript udføres. -->
     <script src="bundmenu.js" defer></script>
+
 </head>
+
 <body>
 
+<!-- SIDENS OVERORDNEDE BEHOLDER -->
+
+<!-- App bruges til vores overordnede layout.
+     Side-sti bruges til den styling, der er specifik for udviklingsstien.
+     Id="top" gør det muligt at navigere tilbage til toppen af siden. -->
 <div class="app side-sti" id="top">
+
+    <!-- Efterligner telefonens statuslinje.
+         Aria-hidden skjuler elementet for skærmlæsere,
+         da det kun har en visuel funktion. -->
     <div class="statuslinje" aria-hidden="true"></div>
 
-    <!-- TOP: Logo fra jeres Figma-fil -->
+
+    <!-- TOPPEN AF SIDEN -->
+
     <header class="top">
 
+        <!-- Play Your Talents logo fra vores Figma-design -->
         <img src="assets/figma/logo.png" alt="Play Your Talent" class="logo">
+
     </header>
 
+
     <!-- SIDENS INDHOLD -->
+
     <main class="indhold">
+
+
         <!-- SIDENS OVERSKRIFT -->
+
         <header class="sidehoved">
-            <a class="ikon" href="mine-maal.html" aria-label="Tilbage"><img src="assets/figma/tilbage.png" alt=""></a>
+
+            <!-- Tilbageknap, som fører brugeren tilbage til Mine mål.
+                 Aria-label beskriver knappens funktion for skærmlæsere. -->
+            <a class="ikon" href="mine-maal.html" aria-label="Tilbage">
+                <img src="assets/figma/tilbage.png" alt="">
+            </a>
+
+
+            <!-- Beholder til sidens overskrifter og introduktionstekst -->
             <div class="sidehoved-tekst">
+
+                <!-- Viser hvilken del af appen brugeren befinder sig i -->
                 <div class="lille-overskrift">Mål</div>
+
+                <!-- Sidens primære overskrift -->
                 <h1>Udviklingssti</h1>
+
+                <!-- Forklarer formålet med udviklingsstien -->
                 <p>Følg din personlige udvikling og opnå belønninger ved at fuldføre dine mål.</p>
+
             </div>
+
         </header>
 
-        <!-- FREMGANG: Fast eksempel fra Figma -->
+
+
+        <!-- BRUGERENS PROGRESSION -->
+
+        <!-- Kortet viser, hvor langt brugeren er nået med sine mål.
+             Værdierne er faste eksempelværdier fra vores Figma-prototype
+             og opdateres derfor ikke automatisk. -->
         <section class="kort sti-fremdrift">
+
             <h3>Din udviklingssti</h3>
+
+            <!-- Viser brugerens progression i procent.
+                 3 gennemførte mål ud af 8 svarer til 37,5 %. -->
             <p class="procent">37,5%</p>
+
             <div class="fremdrift">
+
+                <!-- Strong fremhæver teksten om antallet af gennemførte mål -->
                 <strong>3 af 8 mål gennemført</strong>
+
+
+                <!-- Progress er et HTML-element, der viser fremdrift.
+
+                     Value angiver, hvor mange mål brugeren har gennemført.
+                     Max angiver det samlede antal mål.
+
+                     Browseren beregner selv, hvor meget af baren der skal udfyldes.
+
+                     Aria-label beskriver progressionen for skærmlæsere. -->
                 <progress value="3" max="8" aria-label="3 af 8 mål gennemført"></progress>
+
             </div>
+
         </section>
 
-        <!-- DET AKTIVE MÅL -->
+
+
+        <!-- BRUGERENS AKTIVE MÅL -->
+
+        <!-- Kortet viser brugerens aktuelle mål og progression.
+             Formålet er at gøre det nemt for brugeren at fortsætte,
+             hvor brugeren er nået til. -->
         <section class="kort sti-aktivt-maal">
+
+            <!-- Lille grå overskrift -->
             <p class="maal-graa">Dit aktive mål</p>
+
+
+            <!-- Samler kategoriens sekskant og oplysningerne om målet -->
             <div class="aktivt-maal-rakke">
+
+                <!-- Den blå sekskant repræsenterer Uddannelse og Fremtid -->
                 <img src="assets/figma/lille-blaa-sekskant.svg" alt="">
+
                 <div>
+
+                    <!-- Navnet på brugerens aktive mål -->
                     <h3>Find en uddannelse, der passer til mig.</h3>
+
+                    <!-- Viser antallet af gennemførte challenges.
+                         Dette er en fast eksempelværdi i prototypen. -->
                     <p>1 af 3 challenges gennemført</p>
+
                 </div>
+
             </div>
-            <a class="knap" href="challenges.html">Fortsæt dit mål <img src="assets/figma/hvid-pil.png" alt="" class="pil"></a>
+
+
+            <!-- Link til målets challenges.
+                 Klassen knap giver linket vores fælles knapdesign.
+
+                 Brugeren kan gå direkte til målet uden først
+                 at skulle navigere tilbage til Mine mål. -->
+            <a class="knap" href="challenges.html">
+
+                Fortsæt dit mål
+
+                <img src="assets/figma/hvid-pil.png" alt="" class="pil">
+
+            </a>
+
         </section>
 
-        <!-- STIEN: Flyt et trin ved at justere left og top.
-             Stregerne er separate billeder, der ligger bag brikkerne. -->
+
+        <!-- DEN VISUELLE UDVIKLINGSSTI -->
+
+        <!-- Udviklingsstien består af otte nummererede sekskanter,
+             stiplede forbindelseslinjer, medaljer og en skattekiste.
+
+             Stien er et gamificeret element, som skal synliggøre
+             brugerens progression og kommende milepæle.
+
+             Klassen spil-sti fungerer som beholder for alle elementerne.
+
+             Aria-label beskriver sektionens indhold for skærmlæsere. -->
         <section class="spil-sti" aria-label="Udviklingssti med otte trin">
+
+
+            <!-- STIPLEDE FORBINDELSESLINJER -->
+
+            <!-- Forbindelseslinjerne er separate billeder,
+                 som placeres mellem sekskanterne.
+
+                 Vi bruger inline CSS gennem style-attributten,
+                 fordi hver linje har sin egen placering og rotation.
+
+                 Top styrer den lodrette placering.
+                 Left styrer den vandrette placering.
+                 Width styrer bredden på linjens beholder.
+                 Transform: rotate drejer linjen i det angivne antal grader.
+
+                 Placeringerne tager udgangspunkt i vores Figma-design. -->
+
+
+            <!-- Forbindelseslinje 1 -->
             <div class="sti-forbindelse" style="top: 42px; left: 29.77%; width: 115px; transform: rotate(18.71deg);">
+
                 <img src="assets/figma/stiplet-sti.png" alt="">
+
             </div>
+
+
+            <!-- Forbindelseslinje 2 -->
             <div class="sti-forbindelse" style="top: 125px; left: 39.44%; width: 108px; transform: rotate(-29.08deg);">
+
                 <img src="assets/figma/stiplet-sti.png" alt="">
+
             </div>
+
+
+            <!-- Forbindelseslinje 3 -->
             <div class="sti-forbindelse" style="top: 218px; left: 27.23%; width: 108px; transform: rotate(46.63deg);">
+
                 <img src="assets/figma/stiplet-sti.png" alt="">
+
             </div>
+
+
+            <!-- Forbindelseslinje 4 -->
             <div class="sti-forbindelse" style="top: 314px; left: 26.72%; width: 108px; transform: rotate(-29.08deg);">
+
                 <img src="assets/figma/stiplet-sti.png" alt="">
+
             </div>
+
+
+            <!-- Forbindelseslinje 5 -->
             <div class="sti-forbindelse" style="top: 392px; left: 17.30%; width: 108px; transform: rotate(25.48deg);">
+
                 <img src="assets/figma/stiplet-sti.png" alt="">
+
             </div>
+
+
+            <!-- Forbindelseslinje 6 -->
             <div class="sti-forbindelse" style="top: 443px; left: 55.22%; width: 108px; transform: rotate(-153.24deg);">
+
                 <img src="assets/figma/stiplet-sti.png" alt="">
+
             </div>
+
+
+            <!-- Forbindelseslinje 7 -->
             <div class="sti-forbindelse" style="top: 549px; left: 52.67%; width: 108px; transform: rotate(-29.08deg);">
+
                 <img src="assets/figma/stiplet-sti.png" alt="">
+
             </div>
+
+
+            <!-- Forbindelseslinje 8 -->
             <div class="sti-forbindelse" style="top: 595px; left: 30.53%; width: 41px; transform: rotate(-47.56deg);">
+
                 <img src="assets/figma/stiplet-sti.png" alt="">
+
             </div>
+
+
+            <!-- UDVIKLINGSSTIENS OTTE TRIN -->
+
+            <!-- Hvert trin består af en sekskant og et nummer.
+
+                 Klassen sti-trin styrer trinnets fælles design og størrelse.
+
+                 Top og left bruges til at placere hvert trin individuelt.
+
+                 Top er angivet i pixels, mens left er angivet i procent.
+                 Procentværdien gør den vandrette placering afhængig
+                 af udviklingsstiens bredde.
+
+                 Klassen tidligere bruges til at give tidligere trin
+                 et anderledes visuelt udtryk.
+
+                 Span indeholder det nummer, der vises på sekskanten. -->
+
+
+            <!-- TRIN 1 -->
+
             <div class="sti-trin tidligere" style="top: 0px; left: 19.08%;">
+
+                <!-- Seks kantens grafiske form -->
                 <img src="assets/figma/polygon10-b358d.svg" alt="" class="trin-form">
 
                 <span>1</span>
+
             </div>
+
+
+            <!-- TRIN 2 -->
+
             <div class="sti-trin tidligere" style="top: 79px; left: 58.27%;">
+
                 <img src="assets/figma/polygon9-9169c.svg" alt="" class="trin-form">
 
                 <span>2</span>
+
             </div>
+
+
+            <!-- TRIN 3 -->
+
             <div class="sti-trin" style="top: 152px; left: 24.17%;">
+
                 <img src="assets/figma/polygon8-0718c.svg" alt="" class="trin-form">
 
                 <span>3</span>
+
             </div>
+
+
+            <!-- TRIN 4: BRUGERENS AKTUELLE PLACERING -->
+
             <div class="sti-trin" style="top: 275px; left: 48.09%;">
+
+                <!-- Seks kantens almindelige grafiske form -->
                 <img src="assets/figma/polygon17-a5aa5.svg" alt="" class="trin-form">
+
+
+                <!-- Ekstra omrids omkring sekskanten.
+
+                     Omridset fremhæver det aktive trin,
+                     så brugeren lettere kan se, hvor langt
+                     brugeren er nået på udviklingsstien. -->
                 <img src="assets/figma/aktivt-sti-trin.svg" alt="" class="trin-kant">
+
                 <span>4</span>
+
             </div>
+
+
+            <!-- TRIN 5 -->
+
             <div class="sti-trin" style="top: 341px; left: 12.72%;">
+
                 <img src="assets/figma/polygon12-0c93c.svg" alt="" class="trin-form">
 
                 <span>5</span>
+
             </div>
+
+
+            <!-- TRIN 6 -->
+
             <div class="sti-trin" style="top: 423px; left: 42.49%;">
+
                 <img src="assets/figma/polygon13-e7a8f.svg" alt="" class="trin-form">
 
                 <span>6</span>
+
             </div>
+
+
+            <!-- TRIN 7 -->
+
             <div class="sti-trin" style="top: 505px; left: 71.76%;">
+
                 <img src="assets/figma/polygon14-e6272.svg" alt="" class="trin-form">
 
                 <span>7</span>
+
             </div>
+
+
+            <!-- TRIN 8 -->
+
             <div class="sti-trin" style="top: 569px; left: 37.91%;">
+
                 <img src="assets/figma/polygon13-e7a8f.svg" alt="" class="trin-form">
 
                 <span>8</span>
+
             </div>
+
+
+            <!-- MEDALJER OG BELØNNINGER -->
+
+            <!-- Medaljerne fungerer som visuelle milepæle på udviklingsstien.
+
+                 Formålet er at synliggøre de belønninger,
+                 brugeren kan arbejde hen imod ved at gennemføre sine mål.
+
+                 Klassen sti-maerke styrer medaljernes fælles styling.
+
+                 Top og left bestemmer deres individuelle placering. -->
+
+
+            <!-- BRONZEMEDALJE -->
+
+            <!-- Repræsenterer belønningen ved tre gennemførte mål -->
             <img src="assets/figma/bronze.png" alt="" class="sti-maerke" style="top: 115px; left: 28.5%;">
+
+
+
+            <!-- SØLVMEDALJE -->
+
+            <!-- Repræsenterer belønningen ved fem gennemførte mål.
+
+                 Klassen sti-soelv gør det muligt at tilpasse
+                 sølvmedaljens størrelse separat i CSS. -->
             <img src="assets/figma/sti-soelv.png" alt="" class="sti-maerke sti-soelv" style="top: 310px; left: 17.2%;">
-            <div class="du-er-her" style="top: 270px; left: 65.47%;">Du er her <img src="assets/figma/pyt-symbol.png" alt=""></div>
+
+
+
+            <!-- BRUGERENS PLACERING -->
+
+            <!-- Teksten "Du er her" og Play Your Talents symbol
+                 viser brugerens aktuelle placering på udviklingsstien.
+
+                 Formålet er at gøre brugerens progression tydelig,
+                 så brugeren ikke selv skal afkode placeringen. -->
+            <div class="du-er-her" style="top: 270px; left: 65.47%;">
+
+                Du er her
+
+                <img src="assets/figma/pyt-symbol.png" alt="">
+
+            </div>
+
+
+            <!-- SKATTEKISTE -->
+
+            <!-- Skattekisten fungerer som et visuelt belønningselement
+                 længere fremme på udviklingsstien.
+
+                 Billedet er statisk og har ikke en klikfunktion. -->
             <img src="assets/figma/skattekiste.png" alt="" class="sti-maerke" style="top: 595px; left: 8.5%;">
-            <a class="sti-toplink" style="top: 613px; left: 8.7%; transform: rotate(180deg);" href="#top" aria-label="Til toppen"><img src="assets/figma/op-pil.svg" alt=""></a>
+
+
+
+            <!-- PIL I BUNDEN AF UDVIKLINGSSTIEN -->
+
+            <!-- Transform: rotate(180deg) vender pilen 180 grader,
+                 så den peger nedad i stedet for opad.
+
+                 Href="#top" henviser til elementet med id="top"
+                 og fører derfor brugeren tilbage til toppen af siden.
+
+                 Rotationen ændrer kun pilens visuelle udseende
+                 og ikke linkets funktion. -->
+            <a class="sti-toplink" style="top: 613px; left: 8.7%; transform: rotate(180deg);" href="#top" aria-label="Til toppen">
+
+                <img src="assets/figma/op-pil.svg" alt="">
+
+            </a>
+
         </section>
 
     </main>
 
-    <!-- BUNDMENU: Indholdet redigeres samlet i bundmenu.js. -->
+
+    <!-- BUNDMENU -->
+
+    <!-- Bundmenuens indhold indsættes automatisk gennem bundmenu.js.
+
+         Vi genbruger den samme bundmenu på tværs af vores sider,
+         så vi kun behøver at redigere menuens indhold ét sted.
+
+         Data-fane angiver, hvilken del af appen brugeren befinder sig i,
+         og kan bruges til at style det aktive menupunkt. -->
     <footer class="bundmenu" data-fane="programmer"></footer>
 
 </div>

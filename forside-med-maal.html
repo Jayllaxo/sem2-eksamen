@@ -2,118 +2,374 @@
 <html lang="da">
 <head>
     <meta charset="UTF-8">
+
+    <!-- Tilpasser siden til forskellige skærmstørrelser -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Gør det muligt at tilføje hjemmesiden som en app -->
     <link rel="manifest" href="app.webmanifest">
     <link rel="apple-touch-icon" href="assets/Logo.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Sidens titel som vises i browserens fane -->
     <title>Forside – Play Your Talent</title>
+
+    <!-- Linker HTML til vores fælles CSS-fil -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Henter JavaScript-filen til vores fælles bundmenu.
+    Defer gør at HTML bliver indlæst, inden JavaScript udføres -->
     <script src="bundmenu.js" defer></script>
+
+    <!-- Henter JavaScript-filen til brugerens Swipe-profil -->
     <script src="swipe-profil-ai.js" defer></script>
 </head>
 <body>
 
+<!-- Samler hele sidens indhold.
+Side-forside bruges til vores generelle styling af forsiden.
+Side-forside-med-maal gør det muligt at tilpasse denne
+version af forsiden separat i CSS.
+Id'et top gør det muligt at linke til toppen af siden -->
 <div class="app side-forside side-forside-med-maal" id="top">
+
+    <!-- Efterligner statuslinjen på en mobil.
+    Aria-hidden gør at skærmlæsere springer den over -->
     <div class="statuslinje" aria-hidden="true"></div>
 
-    <!-- TOP: Appens logo under statuslinjen. -->
+
+    <!-- APPENS LOGO -->
     <header class="top">
         <img src="assets/figma/logo.png" alt="Play Your Talent" class="logo">
     </header>
 
-    <!-- SIDENS INDHOLD -->
+
+    <!-- SIDENS PRIMÆRE INDHOLD -->
     <main class="indhold">
-        <!-- TALENTOVERBLIK: Alle overskrifter, tal, farver og knapper er HTML. -->
+
+
+        <!-- TALENTOVERBLIK -->
+
+        <!-- Samler diamantikonet, brugerens personlige hilsen
+        og notifikationsikonet i en div, så vi kan styre
+        deres placering gennem CSS -->
         <div class="talent-hilsen">
+
             <img src="assets/figma/talent-diamant.png" alt="" class="talent-diamant">
+
+            <!-- Samler overskrifterne og beskrivelsen,
+            så de kan placeres samlet mellem de to ikoner -->
             <div class="talent-hilsen-tekst">
                 <div class="lille-overskrift">Talentoverblik</div>
+
+                <!-- Brugerens navn er manuelt indsat
+                som et eksempel i vores prototype -->
                 <h1>Godmorgen, Camilla!</h1>
+
                 <p>Få overblik over dine talenter og næste skridt.</p>
             </div>
+
+            <!-- Notifikationsikonet er et visuelt element
+            og fungerer ikke som en knap i denne HTML -->
             <img src="assets/figma/talent-klokke.png" alt="" class="talent-klokke">
+
         </div>
+
+
+        <!-- BRUGERENS TALENTPROFIL -->
+
+        <!-- Kort er en fælles klasse til vores hvide bokse.
+        Talent-profil gør det muligt at style
+        denne boks individuelt -->
         <section class="kort talent-profil">
+
+
+            <!-- TALENTPROFILENS OVERSKRIFT -->
+
+            <!-- Samler kompasikonet og beskrivelsen
+            af brugerens fremtrædende talenter -->
             <div class="talent-profil-top">
+
                 <img src="assets/figma/talent-kompas.png" alt="" class="talent-profil-ikon">
+
                 <div>
                     <h2>Principfast og Indlevende</h2>
                     <p>Du værdsætter etik og har en dyb forståelse for andres følelser.</p>
                 </div>
+
             </div>
-            <!-- Ændr tallet og width i den enkelte bjælke for at justere talentprofilen. -->
+
+
+            <!-- VISUALISERING AF BRUGERENS TALENTER -->
+
+            <!-- Samler de fire talentkategorier og deres farvede bjælker.
+
+            Talent-farve bruges til den fælles styling af bjælkerne.
+            De forskellige farveklasser bestemmer bjælkernes farver.
+
+            Width angives i procent gennem inline CSS
+            og bestemmer, hvor lang den enkelte bjælke er.
+
+            Den højeste værdi i dette eksempel er 4,
+            som derfor vises med en bredde på 100 %.
+            Værdien 2 vises med en bredde på 50 %.
+
+            Tallene og bredderne er manuelt indsat i vores prototype -->
             <div class="talent-bjaelker">
+
+
+                <!-- TÆNKENDE TALENTER -->
                 <div>
                     <p>Tænkende 4</p>
                     <div class="talent-farve talent-blaa" style="width: 100%;"></div>
                 </div>
+
+
+                <!-- PÅVIRKENDE TALENTER -->
                 <div>
                     <p>Påvirkende 2</p>
                     <div class="talent-farve talent-orange" style="width: 50%;"></div>
                 </div>
+
+
+                <!-- FREMADDRIVENDE TALENTER -->
                 <div>
                     <p>Fremaddr. 2</p>
                     <div class="talent-farve talent-lilla" style="width: 50%;"></div>
                 </div>
+
+
+                <!-- RELATERENDE TALENTER -->
                 <div>
                     <p>Relaterende 2</p>
                     <div class="talent-farve talent-groen" style="width: 50%;"></div>
                 </div>
+
             </div>
-            <!-- PYNT: span bevarer udseendet uden at fungere som en knap. -->
+
+
+            <!-- VISUEL KNAP TIL TALENTPROFILEN -->
+
+            <!-- Vi bruger span, da denne knap kun skal
+            efterligne udseendet fra den eksisterende app.
+
+            Klassen knap giver elementet samme styling
+            som vores øvrige knapper, men span fungerer
+            ikke som et link eller en rigtig knap -->
             <span class="knap talent-profil-etiket">Se min talent profil</span>
-        </section>
-        <button type="button" class="intro-knap" popovertarget="introduktion">Introduktion</button>
 
-        <!-- KORT 1: Swipe Your Talent -->
+        </section>
+
+
+        <!-- INTRODUKTIONSKNAP -->
+
+        <!-- Bruger button, da knappen skal åbne en pop-up
+        og ikke føre brugeren videre til en ny side.
+
+        Popovertarget henviser til id'et introduktion
+        på vores pop-up længere nede i koden -->
+        <button type="button" class="intro-knap" popovertarget="introduktion">
+            Introduktion
+        </button>
+
+
+        <!-- KORT 1: SWIPE YOUR TALENT -->
+
+        <!-- Forside-kort bruges til den fælles styling
+        af vores to funktioner på forsiden -->
         <section class="kort forside-kort">
+
             <h2>Swipe your talent</h2>
+
+            <!-- Klassen maal-graa bruges til styling
+            af den grå beskrivende tekst -->
             <p class="maal-graa">Find ud af hvad dine interesser er og få hjælp til at finde din uddannelse eller karriere vej.</p>
-            <a class="knap" href="matches.html" data-ai-swipe-forside><span>Se min interesseprofil</span> <img src="assets/figma/hvid-pil.png" alt="" class="pil"></a>
+
+
+            <!-- KNAP TIL INTERESSEPROFILEN -->
+
+            <!-- Bruger a-tag, da knappen fører brugeren
+            videre til en anden HTML-side.
+
+            Data-ai-swipe-forside gør det muligt for JavaScript
+            at finde dette link og eventuelt tilpasse det.
+
+            Span samler knappens tekst i et separat element,
+            så teksten kan ændres uden at ændre pilen.
+
+            Pilen viser visuelt, at brugeren kan navigere videre -->
+            <a class="knap" href="matches.html" data-ai-swipe-forside>
+                <span>Se min interesseprofil</span>
+                <img src="assets/figma/hvid-pil.png" alt="" class="pil">
+            </a>
+
         </section>
 
-        <!-- KORT 2: Mål -->
+
+        <!-- KORT 2: MÅL -->
+
+        <!-- Genbruger klasserne kort og forside-kort.
+        Forside-maal gør det muligt at tilpasse
+        målkortet separat i CSS -->
         <section class="kort forside-kort forside-maal">
+
+
+            <!-- OVERSKRIFT OG INFORMATIONSKNAP -->
+
+            <!-- Klassen rakke samler overskriften og
+            informationsknappen, så de kan placeres
+            ved siden af hinanden gennem CSS -->
             <div class="rakke">
+
                 <h2>Mål</h2>
 
-                <button type="button" class="lille-ikon ikon-knap" popovertarget="maal-info" aria-label="Hvad er mål?"><img src="app-ikoner/03-information.png" alt=""></button>
+                <!-- Åbner pop-up-vinduet med en beskrivelse
+                af målfunktionen.
+
+                Aria-label beskriver knappens funktion
+                for skærmlæsere -->
+                <button type="button" class="lille-ikon ikon-knap" popovertarget="maal-info" aria-label="Hvad er mål?">
+                    <img src="app-ikoner/03-information.png" alt="">
+                </button>
+
             </div>
+
+
+            <!-- Kort beskrivelse af målfunktionen -->
             <p class="maal-graa">Vælg forhåndslavede mål eller lav dine egne.</p>
-            <a class="knap" href="mine-maal.html">Se mine mål <img src="assets/figma/hvid-pil.png" alt="" class="pil"></a>
+
+
+            <!-- Fører brugeren videre til oversigten
+            over brugerens egne mål -->
+            <a class="knap" href="mine-maal.html">
+                Se mine mål
+                <img src="assets/figma/hvid-pil.png" alt="" class="pil">
+            </a>
 
         </section>
 
     </main>
 
-    <!-- BUNDMENU: Indholdet redigeres samlet i bundmenu.js. -->
+
+    <!-- BUNDMENU -->
+
+    <!-- Bundmenuen hentes gennem bundmenu.js, så vi ikke skal
+    skrive den samme HTML-kode på alle vores sider.
+
+    Data-fane angiver, at denne side tilhører fanen Talenter -->
     <footer class="bundmenu" data-fane="talenter"></footer>
 
 </div>
 
-    <!-- POP-UP: Målbeskrivelse -->
-    <div id="maal-info" popover="auto" role="dialog" aria-labelledby="maal-info-titel" class="popup maal-popup">
-        <button type="button" class="popup-luk ikon-knap" popovertarget="maal-info" popovertargetaction="hide" aria-label="Luk"><img src="assets/figma/luk-rund.png" alt=""></button>
-        <div class="lille-overskrift">Mine mål</div>
-        <h1 id="maal-info-titel">Mål</h1>
-        <p>Sæt dine egne mål eller vælg nogle af de prædefinerede mål, for at udvikle på dine svagheder eller styrker. Kun du sætter grænsen for din egen udvikling.</p>
+
+<!-- POP-UP MED MÅLBESKRIVELSE -->
+
+<!-- Popover gør det muligt at åbne og lukke vores pop-up
+uden brug af JavaScript.
+
+Id'et maal-info hænger sammen med popovertarget
+på informationsknappen i målkortet.
+
+Auto gør blandt andet, at pop-up-vinduet lukkes,
+når brugeren trykker uden for det.
+
+Role dialog fortæller hjælpeteknologier,
+at elementet fungerer som et dialogvindue.
+
+Aria-labelledby henviser til dialogvinduets overskrift -->
+<div id="maal-info" popover="auto" role="dialog" aria-labelledby="maal-info-titel" class="popup maal-popup">
+
+
+    <!-- LUKKEKNAP -->
+
+    <!-- Popovertarget henviser til det pop-up-vindue,
+    som knappen skal lukke.
+
+    Popovertargetaction hide gør at knappen
+    kun lukker pop-up-vinduet -->
+    <button type="button" class="popup-luk ikon-knap" popovertarget="maal-info" popovertargetaction="hide" aria-label="Luk">
+        <img src="assets/figma/luk-rund.png" alt="">
+    </button>
+
+
+    <!-- OVERSKRIFT OG BESKRIVELSE -->
+
+    <div class="lille-overskrift">Mine mål</div>
+
+    <!-- Id'et bruges af aria-labelledby til at
+    identificere dialogvinduets overskrift -->
+    <h1 id="maal-info-titel">Mål</h1>
+
+    <p>Sæt dine egne mål eller vælg nogle af de prædefinerede mål, for at udvikle på dine svagheder eller styrker. Kun du sætter grænsen for din egen udvikling.</p>
+
+</div>
+
+
+<!-- POP-UP MED INTRODUKTION -->
+
+<!-- Åbnes gennem introduktionsknappen på forsiden.
+
+Pop-up-vinduet introducerer brugeren til vores
+to nye funktioner, Swipe Your Talent og Mål.
+
+Vi genbruger klassen popup fra vores øvrige pop-up-vinduer.
+Intro-popup gør det muligt at tilpasse udseendet separat -->
+<div id="introduktion" popover="auto" role="dialog" aria-labelledby="introduktion-titel" class="popup intro-popup">
+
+
+    <!-- LUKKEKNAP -->
+
+    <!-- Popovertargetaction hide lukker introduktionsvinduet -->
+    <button type="button" class="popup-luk ikon-knap" popovertarget="introduktion" popovertargetaction="hide" aria-label="Luk">
+        <img src="assets/figma/luk-rund.png" alt="">
+    </button>
+
+
+    <!-- OVERSKRIFT OG INTRODUKTIONSTEKST -->
+
+    <div class="lille-overskrift">Se intro video</div>
+    <h1 id="introduktion-titel">Introduktion</h1>
+
+    <p>Du har nu taget din første talenttest og fået et resultat der giver dig en fornemmelse af hvad der giver og hvad der dræner din energi.</p>
+
+
+    <!-- BESKRIVELSE AF SWIPE YOUR TALENT -->
+
+    <!-- Strong fremhæver navnet på funktionen.
+    Br laver et linjeskift mellem navnet og beskrivelsen -->
+    <p><strong>Swipe Your Talent</strong><br>Du kan nu tage Swipe Your Talent testen og få en guideline til hvad du interesserer dig for og dermed hvilken karriere eller uddannelsesvej du skal gå.</p>
+
+
+    <!-- BESKRIVELSE AF MÅL -->
+
+    <p><strong>Mål</strong><br>Sæt dine egne mål eller vælg nogle af de prædefinerede mål, for at udvikle på dine svagheder eller styrker. Kun du sætter grænsen for din egen udvikling.</p>
+
+
+    <!-- INTRODUKTIONSVIDEO -->
+
+    <!-- I prototypen bruger vi et billede fra Figma
+    til at visualisere placeringen af introduktionsvideoen.
+
+    Billedet kan senere erstattes med en video eller iframe,
+    når den færdige video skal implementeres -->
+    <div class="intro-video">
+        <img src="assets/figma/intro-video.png" alt="Intro til appens programmer – videoforhåndsvisning">
     </div>
 
-    <!-- POP-UP: Introduktionsvideo. Kopiér blokken og giv den et nyt id for en ny pop-up. -->
-    <div id="introduktion" popover="auto" role="dialog" aria-labelledby="introduktion-titel" class="popup intro-popup">
-        <button type="button" class="popup-luk ikon-knap" popovertarget="introduktion" popovertargetaction="hide" aria-label="Luk"><img src="assets/figma/luk-rund.png" alt=""></button>
-        <div class="lille-overskrift">Se intro video</div>
-        <h1 id="introduktion-titel">Introduktion</h1>
-        <p>Du har nu taget din første talenttest og fået et resultat der giver dig en fornemmelse af hvad der giver og hvad der dræner din energi.</p>
-        <p><strong>Swipe Your Talent</strong><br>Du kan nu tage Swipe Your Talent testen og få en guideline til hvad du interesserer dig for og dermed hvilken karriere eller uddannelsesvej du skal gå.</p>
-        <p><strong>Mål</strong><br>Sæt dine egne mål eller vælg nogle af de prædefinerede mål, for at udvikle på dine svagheder eller styrker. Kun du sætter grænsen for din egen udvikling.</p>
-        <!-- Figma viser et videobillede. Erstat billedet med jeres video/iframe, når URL'en er klar. -->
-        <div class="intro-video">
-            <img src="assets/figma/intro-video.png" alt="Intro til appens programmer – videoforhåndsvisning">
-        </div>
-        <label class="intro-tjek"><input type="checkbox"> Vis ikke igen</label>
-    </div>
+
+    <!-- VIS IKKE IGEN -->
+
+    <!-- Checkbox gør det muligt at sætte et flueben.
+    Label gør at brugeren også kan trykke på teksten.
+
+    Hvis brugerens valg skal huskes fremover,
+    kræver det en funktion til at gemme valget -->
+    <label class="intro-tjek">
+        <input type="checkbox"> Vis ikke igen
+    </label>
+
+</div>
 
 </body>
 </html>

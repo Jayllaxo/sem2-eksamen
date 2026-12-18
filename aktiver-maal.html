@@ -2,133 +2,228 @@
 <html lang="da">
 <head>
     <meta charset="UTF-8">
+
+    <!-- Tilpasser siden til forskellige skærmstørrelser -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Gør det muligt at tilføje hjemmesiden som en app -->
     <link rel="manifest" href="app.webmanifest">
     <link rel="apple-touch-icon" href="assets/Logo.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Sidens titel som vises i browserens fane -->
     <title>Aktivér mål – Play Your Talent</title>
+
+    <!-- Linker HTML til vores CSS-fil -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Henter vores JavaScript-filer.
+    Bundmenu.js bruges til vores navigation.
+    Aktiver-maal.js henter det valgte mål og de tilhørende challenges.
+    Defer gør at HTML bliver indlæst, inden JavaScript udføres -->
     <script src="bundmenu.js" defer></script>
     <script src="aktiver-maal.js" defer></script>
 </head>
 <body>
 
-    <!-- MÅL OG CHALLENGES: Ret navnene i span og forslagene i de indrykkede lister.
-         Målets id skal være det samme som værdien efter ?maal= på kategorisiden.
-         data-kategori er sidens filnavn uden .html. data-raekker er feltets højde. -->
-    <template id="maal-liste">
-        <ul data-kategori="uddannelse" data-farve="blaa">
-            <li id="passende-uddannelse">
-                <span>Find en uddannelse, der passer til mig.</span>
-                <ul>
-                    <li data-raekker="4">Udvælg tre talenter fra din talentprofil, som du gerne vil bruge på din fremtidige uddannelse.</li>
-                    <li data-raekker="4">Skriv fem aktiviteter eller emner, som du finder spændende og nyder at beskæftige dig med.</li>
-                    <li data-raekker="5">Tag Swipe your talent testen og svar på forskellige arbejdsopgaver og faglige aktiviteter for at blive klogere på dine præferencer.</li>
-                </ul>
-            </li>
-            <li id="videreuddannelse">
-                <span>Undersøg mine muligheder for videreuddannelse.</span>
-            </li>
-            <li id="uddannelsesmuligheder">
-                <span>Udforsk mine uddannelsesmuligheder.</span>
-            </li>
-            <li id="overgang-til-arbejdsliv">
-                <span>Forbered mig på overgangen fra studie til arbejdsliv.</span>
-            </li>
-        </ul>
-        <ul data-kategori="karriere" data-farve="orange">
-            <li id="job-der-matcher">
-                <span>Find et job, der matcher mine talenter.</span>
-                <ul>
-                    <li data-raekker="3">Tag Swipe Your Talent testen og bliv klogere på dine interesser.</li>
-                    <li data-raekker="3">Sammenlign dine talenter og interesser med kompetencerne i et jobopslag.</li>
-                    <li data-raekker="3">Fremhæv dine talenter og personlige styrker i dit CV.</li>
-                </ul>
-            </li>
-            <li id="arbejdsmiljoe">
-                <span>Find ud af, hvilket arbejdsmiljø jeg trives bedst i.</span>
-            </li>
-            <li id="motivation-i-arbejdslivet">
-                <span>Find ud af, hvad der motiverer mig i mit arbejdsliv.</span>
-            </li>
-            <li id="energi-paa-arbejdet">
-                <span>Bliv klogere på, hvad der giver og dræner min energi på arbejdet.</span>
-            </li>
-        </ul>
-        <ul data-kategori="personlig-udvikling" data-farve="lilla">
-            <li id="saet-ord-paa-styrker">
-                <span>Lær at sætte ord på mine styrker.</span>
-                <ul>
-                    <li data-raekker="4">Udvælg tre af dine talenter fra din talentprofil, og beskriv med dine egne ord, hvad de betyder for dig.</li>
-                    <li data-raekker="3">Spørg to personer, der kender dig godt, hvilke styrker de ser hos dig.</li>
-                    <li data-raekker="4">Beskriv en konkret situation, hvor du har brugt en af dine styrker, og hvilken forskel den gjorde.</li>
-                </ul>
-            </li>
-            <li id="brug-mine-talenter">
-                <span>Lær at anvende mine talenter i praksis.</span>
-            </li>
-            <li id="udvikl-kompetencer">
-                <span>Identificér de kompetencer, jeg gerne vil udvikle.</span>
-            </li>
-            <li id="tag-imod-feedback">
-                <span>Bliv bedre til at tage imod feedback.</span>
-            </li>
-        </ul>
-        <ul data-kategori="trivsel" data-farve="groen">
-            <li id="bedre-balance">
-                <span>Skab en bedre balance mellem studie, arbejde og fritid.</span>
-            </li>
-            <li id="find-min-energi">
-                <span>Find ud af, hvad der giver mig energi.</span>
-                <ul>
-                    <li data-raekker="4">Find tre arbejdsopgaver fra tidligere jobs eller uddannelse, som du har glædet dig til at udføre.</li>
-                    <li data-raekker="3">Sammenlign dine valgte arbejdsopgaver med dine toptalenter fra Play Your Talent.</li>
-                    <li data-raekker="4">Sammensæt en arbejdsdag med fem arbejdsopgaver, som du gerne vil have fylder mere i dit fremtidige arbejdsliv.</li>
-                </ul>
-            </li>
-            <li id="find-min-motivation">
-                <span>Find ud af, hvad der motiverer mig.</span>
-            </li>
-            <li id="kom-i-gang">
-                <span>Bliv bedre til at komme i gang med mine opgaver.</span>
-            </li>
-        </ul>
-        <ul data-kategori="relationer" data-farve="lilla">
-            <li id="haandter-konflikter">
-                <span>Bliv bedre til at håndtere konflikter.</span>
-                <ul>
-                    <li data-raekker="4">Gennemgå din talentprofil, og identificér tre kompetencer, du allerede mestrer, og tre, du gerne vil blive bedre til.</li>
-                    <li data-raekker="4">Find et jobopslag, der interesserer dig, og identificér de kompetencer, du mangler eller gerne vil styrke.</li>
-                    <li data-raekker="4">Udvælg tre kompetencer, du gerne vil udvikle, og beskriv, hvordan de kan hjælpe dig i dit fremtidige arbejdsliv.</li>
-                </ul>
-            </li>
-            <li id="rolle-i-team">
-                <span>Find min naturlige rolle i et team.</span>
-            </li>
-            <li id="forskellige-personligheder">
-                <span>Lær at samarbejde med forskellige personligheder.</span>
-            </li>
-            <li id="andres-styrker">
-                <span>Lær at forstå og anerkende andres styrker.</span>
-            </li>
-        </ul>
-    </template>
+<!-- PRÆDEFINEREDE MÅL OG CHALLENGES -->
 
+<!-- Template bruges til at opbevare vores prædefinerede mål
+og challenges, uden at de bliver vist direkte på siden.
+JavaScript henter det relevante indhold fra skabelonen,
+alt efter hvilket mål brugeren har valgt.
+
+På den måde kan vi genbruge den samme HTML-side
+til alle vores prædefinerede mål -->
+<template id="maal-liste">
+
+    <!-- UDDANNELSE OG FREMTID -->
+
+    <!-- Ul samler alle mål inden for den enkelte kategori.
+    Data-kategori bruges af JavaScript til at finde kategorisiden.
+    Data-farve bruges til at finde den tilhørende sekskant -->
+    <ul data-kategori="uddannelse" data-farve="blaa">
+
+        <!-- Hvert mål har sit eget id, så JavaScript kan finde
+        det mål, som brugeren har valgt.
+        Id'et skal passe med værdien efter ?maal= i sidens URL -->
+        <li id="passende-uddannelse">
+
+            <!-- Span indeholder navnet på målet -->
+            <span>Find en uddannelse, der passer til mig.</span>
+
+            <!-- Den indre liste indeholder målets challenges.
+            Data-raekker bestemmer antallet af rækker i tekstfeltet,
+            så der er plads til teksten -->
+            <ul>
+                <li data-raekker="4">Udvælg tre talenter fra din talentprofil, som du gerne vil bruge på din fremtidige uddannelse.</li>
+                <li data-raekker="4">Skriv fem aktiviteter eller emner, som du finder spændende og nyder at beskæftige dig med.</li>
+                <li data-raekker="5">Tag Swipe your talent testen og svar på forskellige arbejdsopgaver og faglige aktiviteter for at blive klogere på dine præferencer.</li>
+            </ul>
+        </li>
+
+        <!-- Disse mål har endnu ikke tilhørende
+        prædefinerede challenges i vores prototype -->
+        <li id="videreuddannelse">
+            <span>Undersøg mine muligheder for videreuddannelse.</span>
+        </li>
+
+        <li id="uddannelsesmuligheder">
+            <span>Udforsk mine uddannelsesmuligheder.</span>
+        </li>
+
+        <li id="overgang-til-arbejdsliv">
+            <span>Forbered mig på overgangen fra studie til arbejdsliv.</span>
+        </li>
+    </ul>
+
+
+    <!-- KARRIERE OG ARBEJDSLIV -->
+
+    <!-- Samme opbygning som den første kategori,
+    men med andre mål, challenges og kategorifarve -->
+    <ul data-kategori="karriere" data-farve="orange">
+
+        <li id="job-der-matcher">
+            <span>Find et job, der matcher mine talenter.</span>
+
+            <ul>
+                <li data-raekker="3">Tag Swipe Your Talent testen og bliv klogere på dine interesser.</li>
+                <li data-raekker="3">Sammenlign dine talenter og interesser med kompetencerne i et jobopslag.</li>
+                <li data-raekker="3">Fremhæv dine talenter og personlige styrker i dit CV.</li>
+            </ul>
+        </li>
+
+        <li id="arbejdsmiljoe">
+            <span>Find ud af, hvilket arbejdsmiljø jeg trives bedst i.</span>
+        </li>
+
+        <li id="motivation-i-arbejdslivet">
+            <span>Find ud af, hvad der motiverer mig i mit arbejdsliv.</span>
+        </li>
+
+        <li id="energi-paa-arbejdet">
+            <span>Bliv klogere på, hvad der giver og dræner min energi på arbejdet.</span>
+        </li>
+    </ul>
+
+
+    <!-- PERSONLIG UDVIKLING -->
+    <ul data-kategori="personlig-udvikling" data-farve="lilla">
+
+        <li id="saet-ord-paa-styrker">
+            <span>Lær at sætte ord på mine styrker.</span>
+
+            <ul>
+                <li data-raekker="4">Udvælg tre af dine talenter fra din talentprofil, og beskriv med dine egne ord, hvad de betyder for dig.</li>
+                <li data-raekker="3">Spørg to personer, der kender dig godt, hvilke styrker de ser hos dig.</li>
+                <li data-raekker="4">Beskriv en konkret situation, hvor du har brugt en af dine styrker, og hvilken forskel den gjorde.</li>
+            </ul>
+        </li>
+
+        <li id="brug-mine-talenter">
+            <span>Lær at anvende mine talenter i praksis.</span>
+        </li>
+
+        <li id="udvikl-kompetencer">
+            <span>Identificér de kompetencer, jeg gerne vil udvikle.</span>
+        </li>
+
+        <li id="tag-imod-feedback">
+            <span>Bliv bedre til at tage imod feedback.</span>
+        </li>
+    </ul>
+
+
+    <!-- TRIVSEL OG MOTIVATION -->
+    <ul data-kategori="trivsel" data-farve="groen">
+
+        <li id="bedre-balance">
+            <span>Skab en bedre balance mellem studie, arbejde og fritid.</span>
+        </li>
+
+        <li id="find-min-energi">
+            <span>Find ud af, hvad der giver mig energi.</span>
+
+            <ul>
+                <li data-raekker="4">Find tre arbejdsopgaver fra tidligere jobs eller uddannelse, som du har glædet dig til at udføre.</li>
+                <li data-raekker="3">Sammenlign dine valgte arbejdsopgaver med dine toptalenter fra Play Your Talent.</li>
+                <li data-raekker="4">Sammensæt en arbejdsdag med fem arbejdsopgaver, som du gerne vil have fylder mere i dit fremtidige arbejdsliv.</li>
+            </ul>
+        </li>
+
+        <li id="find-min-motivation">
+            <span>Find ud af, hvad der motiverer mig.</span>
+        </li>
+
+        <li id="kom-i-gang">
+            <span>Bliv bedre til at komme i gang med mine opgaver.</span>
+        </li>
+    </ul>
+
+
+    <!-- RELATIONER OG SAMARBEJDE -->
+    <ul data-kategori="relationer" data-farve="lilla">
+
+        <li id="haandter-konflikter">
+            <span>Bliv bedre til at håndtere konflikter.</span>
+
+            <ul>
+                <li data-raekker="4">Gennemgå din talentprofil, og identificér tre kompetencer, du allerede mestrer, og tre, du gerne vil blive bedre til.</li>
+                <li data-raekker="4">Find et jobopslag, der interesserer dig, og identificér de kompetencer, du mangler eller gerne vil styrke.</li>
+                <li data-raekker="4">Udvælg tre kompetencer, du gerne vil udvikle, og beskriv, hvordan de kan hjælpe dig i dit fremtidige arbejdsliv.</li>
+            </ul>
+        </li>
+
+        <li id="rolle-i-team">
+            <span>Find min naturlige rolle i et team.</span>
+        </li>
+
+        <li id="forskellige-personligheder">
+            <span>Lær at samarbejde med forskellige personligheder.</span>
+        </li>
+
+        <li id="andres-styrker">
+            <span>Lær at forstå og anerkende andres styrker.</span>
+        </li>
+    </ul>
+
+</template>
+
+
+<!-- Samler hele sidens synlige indhold.
+Side-aktiver gør det muligt at style siden separat i CSS.
+Id'et aktiver-side bruges af JavaScript til at ændre sidens
+layout, hvis det valgte mål ikke har nogen challenges -->
 <div class="app side-aktiver" id="aktiver-side">
+
+    <!-- Efterligner statuslinjen på en mobil.
+    Aria-hidden gør at skærmlæsere springer den over -->
     <div class="statuslinje" aria-hidden="true"></div>
 
-    <!-- TOP: Logo fra jeres Figma-fil -->
-    <header class="top">
 
+    <!-- APPENS LOGO -->
+    <header class="top">
         <img src="assets/figma/logo.png" alt="Play Your Talent" class="logo">
     </header>
 
-    <!-- SIDENS INDHOLD -->
+
+    <!-- SIDENS PRIMÆRE INDHOLD -->
     <main class="indhold">
+
         <!-- SIDENS OVERSKRIFT -->
         <header class="sidehoved">
-            <a class="ikon" id="tilbage-til-kategori" href="maal.html" aria-label="Tilbage"><img src="assets/figma/tilbage.png" alt=""></a>
+
+            <!-- Tilbageknappens href ændres gennem JavaScript,
+            så brugeren kommer tilbage til den kategori,
+            som det valgte mål tilhører -->
+            <a class="ikon" id="tilbage-til-kategori" href="maal.html" aria-label="Tilbage">
+                <img src="assets/figma/tilbage.png" alt="">
+            </a>
+
+            <!-- Samler overskrifterne og beskrivelsen,
+            så de kan placeres samlet ved siden af tilbageknappen -->
             <div class="sidehoved-tekst">
                 <div class="lille-overskrift">Mål</div>
                 <h1>Aktivér mål</h1>
@@ -136,56 +231,141 @@
             </div>
         </header>
 
-        <!-- NAVN PÅ MÅLET: aktiver-maal.js indsætter navn og kategoriens sekskant. -->
+
+        <!-- NAVN PÅ MÅLET -->
+
+        <!-- De forskellige klasser gør det muligt at genbruge
+        vores styling og samtidig tilpasse den enkelte boks -->
         <section class="kort smalt-kort aktiver-kort aktiver-navn">
-            <div class="rakke"><h2>Mål</h2><img id="maal-sekskant" src="assets/figma/sekskant-blaa.svg" alt="" class="sekskant"></div>
+
+            <!-- Samler overskriften og sekskanten i en række.
+            JavaScript bruger id'et maal-sekskant til at ændre
+            billedet, så det passer til målets kategorifarve -->
+            <div class="rakke">
+                <h2>Mål</h2>
+                <img id="maal-sekskant" src="assets/figma/sekskant-blaa.svg" alt="" class="sekskant">
+            </div>
+
+            <!-- Label beskriver hvad tekstfeltet bruges til.
+            For henviser til tekstfeltets id, så de forbindes -->
             <label class="felt-etiket" for="maal-navn">Navn på mål</label>
+
+            <!-- Input gør det muligt at redigere navnet på målet.
+            JavaScript indsætter automatisk navnet på det valgte mål
+            ved hjælp af id'et maal-navn -->
             <input id="maal-navn" class="felt" type="text">
         </section>
 
-        <!-- CHALLENGES: JavaScript indsætter forslagene før feltet Tilføj ny challenge. -->
+
+        <!-- CHALLENGES -->
+
+        <!-- JavaScript indsætter de challenges, der hører til
+        det valgte mål, i denne boks -->
         <section class="kort smalt-kort aktiver-kort aktiver-challenges">
             <h2>Challenges</h2>
             <div class="felt-etiket">Challenges til at opnå dit mål</div>
+
+            <!-- JavaScript bruger id'et tilfoej-challenge til at finde
+            placeringen, hvor de prædefinerede challenges skal indsættes.
+            De indsættes før dette felt -->
             <div class="challenge-tilfoej" id="tilfoej-challenge">
+
+                <!-- Placeholder viser en hjælpetekst i det tomme felt.
+                Aria-label beskriver feltets funktion for skærmlæsere -->
                 <input class="felt" type="text" placeholder="Tilføj ny challenge" aria-label="Tilføj ny challenge">
+
+                <!-- Plusikonet viser muligheden for at tilføje en challenge.
+                Selve tilføjelsesfunktionen er ikke kodet endnu -->
                 <img src="assets/figma/plus.svg" alt="">
             </div>
         </section>
 
-        <!-- INDSTILLINGER: Felterne er almindelig HTML -->
+
+        <!-- INDSTILLINGER FOR MÅL -->
+
         <section class="kort smalt-kort aktiver-indstillinger">
             <h2>Indstillinger for mål</h2>
+
+            <!-- Type date giver brugeren mulighed for at vælge en dato.
+            Value angiver den dato, der vises som standard -->
             <label class="felt-etiket" for="startdato">Aktiv fra</label>
             <input class="felt" id="startdato" type="date" value="2026-12-01">
+
+            <!-- Felt til valg af slutdato -->
             <input class="felt" type="date" aria-label="Aktiv til">
+
+
+            <!-- Type time giver brugeren mulighed for at vælge
+            et start- og sluttidspunkt -->
             <label class="felt-etiket" for="tid">Tid</label>
             <input class="felt" id="tid" type="time">
             <input class="felt" type="time" aria-label="Sluttid">
+
+
+            <!-- Select laver en dropdown-menu.
+            Option er de forskellige valgmuligheder,
+            som brugeren kan vælge imellem -->
             <label class="felt-etiket" for="hyppighed">Hvor ofte</label>
             <select class="felt" id="hyppighed">
-                <option>Vælg option</option><option>Dagligt</option><option>Ugentligt</option>
+                <option>Vælg option</option>
+                <option>Dagligt</option>
+                <option>Ugentligt</option>
             </select>
+
+
+            <!-- Dropdown-menu til valg af ugedag -->
             <label class="felt-etiket" for="ugedag">Hvornår</label>
             <select class="felt" id="ugedag">
-                <option>Ugedag</option><option>Mandag</option><option>Tirsdag</option><option>Onsdag</option><option>Torsdag</option><option>Fredag</option>
+                <option>Ugedag</option>
+                <option>Mandag</option>
+                <option>Tirsdag</option>
+                <option>Onsdag</option>
+                <option>Torsdag</option>
+                <option>Fredag</option>
             </select>
         </section>
 
-        <!-- GEM: I prototypen åbner knappen demoen Mine mål. -->
+
+        <!-- GEM MÅL -->
+
+        <!-- Bruger a-tag til at føre brugeren videre til Mine mål.
+        I vores prototype gemmes brugerens indtastninger ikke.
+        Knappen viser blot hvordan navigationen skal fungere -->
         <a class="knap gem-maal" href="mine-maal.html">Gem mål </a>
 
-        <!-- Skabelon til ét challenge-felt. JavaScript kopierer det for hvert forslag. -->
+
+        <!-- SKABELON TIL CHALLENGE-FELTER -->
+
+        <!-- Template indeholder opbygningen af ét challenge-felt.
+        JavaScript kopierer denne skabelon for hver challenge,
+        der hører til det valgte mål.
+
+        På den måde behøver vi ikke skrive HTML-koden
+        for hvert enkelt challenge-felt -->
         <template id="challenge-skabelon">
+
             <div class="challenge-felt">
+
+                <!-- Textarea bruges i stedet for input,
+                da teksten kan fylde flere linjer.
+                JavaScript indsætter teksten og tilpasser
+                antallet af rækker efter data-rækker -->
                 <textarea class="challenge-tekst"></textarea>
+
+                <!-- Viser et kryds til at fjerne en challenge-->
                 <img src="assets/figma/quiz-nej.svg" alt="" class="fjern">
             </div>
+
         </template>
 
     </main>
 
-    <!-- BUNDMENU: Indholdet redigeres samlet i bundmenu.js. -->
+
+    <!-- BUNDMENU -->
+
+    <!-- Bundmenuen hentes gennem bundmenu.js, så vi ikke skal
+    skrive den samme HTML-kode på alle vores sider.
+    Data-fane angiver hvilken fane brugeren befinder sig på -->
     <footer class="bundmenu" data-fane="programmer"></footer>
 
 </div>

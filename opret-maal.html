@@ -2,81 +2,279 @@
 <html lang="da">
 <head>
     <meta charset="UTF-8">
+
+    <!-- Tilpasser siden til forskellige skærmstørrelser -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Indstillinger til visning af hjemmesiden som en app -->
     <link rel="manifest" href="app.webmanifest">
     <link rel="apple-touch-icon" href="assets/Logo.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Sidens titel som vises i browserens fane -->
     <title>Aktivér mål – Play Your Talent</title>
+
+    <!-- Linker HTML til vores fælles CSS-fil -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Henter JavaScript-filen til vores fælles bundmenu.
+    Defer gør at HTML bliver indlæst, inden JavaScript udføres -->
     <script src="bundmenu.js" defer></script>
 </head>
 <body>
 
+<!-- Samler hele sidens indhold.
+Side-aktiver gør det muligt at genbruge stylingen
+fra siden med aktivering af prædefinerede mål.
+
+Side-aktiver-tom gør det muligt at tilpasse udseendet,
+når brugeren selv skal udfylde sit mål og sine challenges -->
 <div class="app side-aktiver side-aktiver-tom">
+
+    <!-- Efterligner statuslinjen på en mobil.
+    Aria-hidden gør at skærmlæsere springer den over -->
     <div class="statuslinje" aria-hidden="true"></div>
 
-    <!-- TOP: Logo fra jeres Figma-fil -->
-    <header class="top">
 
+    <!-- APPENS LOGO -->
+    <header class="top">
         <img src="assets/figma/logo.png" alt="Play Your Talent" class="logo">
     </header>
 
-    <!-- SIDENS INDHOLD -->
+
+    <!-- SIDENS PRIMÆRE INDHOLD -->
     <main class="indhold">
+
+
         <!-- SIDENS OVERSKRIFT -->
         <header class="sidehoved">
-            <a class="ikon" href="maal.html" aria-label="Tilbage"><img src="assets/figma/tilbage.png" alt=""></a>
+
+            <!-- Tilbageknap som fører brugeren tilbage
+            til oversigten over målkategorierne.
+
+            Aria-label beskriver knappens funktion for skærmlæsere -->
+            <a class="ikon" href="maal.html" aria-label="Tilbage">
+                <img src="assets/figma/tilbage.png" alt="">
+            </a>
+
+
+            <!-- Samler overskrifterne og beskrivelsen,
+            så de kan placeres samlet ved siden af tilbageknappen.
+
+            Beskrivelsen vejleder brugeren i,
+            hvordan målet skal aktiveres -->
             <div class="sidehoved-tekst">
                 <div class="lille-overskrift">Mål</div>
                 <h1>Aktivér mål</h1>
                 <p>Klik på ‘Gem mål’ knappen når du er færdig for at aktivere målet og de tilhørende challenges.</p>
             </div>
+
         </header>
 
+
         <!-- NAVN PÅ MÅLET -->
+
+        <!-- Kort er en fælles klasse til vores hvide bokse.
+        Smalt-kort bruges til at tilpasse boksens bredde.
+        Aktiver-kort bruges til den fælles styling af kortene
+        på siden, hvor brugeren opretter eller aktiverer mål.
+
+        Aktiver-navn gør det muligt at style denne boks separat -->
         <section class="kort smalt-kort aktiver-kort aktiver-navn">
-            <div class="rakke"><h2>Mål</h2></div>
-            <label class="felt-etiket" for="maal-navn">Navn på mål</label>
-            <input id="maal-navn" class="felt" type="text" placeholder="Skriv her">
-        </section>
 
-        <!-- CHALLENGES: Kopiér en tekstboks for at lave flere -->
-        <section class="kort smalt-kort aktiver-kort aktiver-challenges">
-            <h2>Challenges</h2>
-            <div class="felt-etiket">Challenges til at opnå dit mål</div>
-            <!-- Skriv jeres egen challenge. Flere felter tilføjes senere med JS. -->
-            <div class="challenge-tilfoej">
-                <input class="felt" type="text" placeholder="Tilføj ny challenge" aria-label="Tilføj ny challenge">
-                <img src="assets/figma/plus.svg" alt="">
+            <div class="rakke">
+                <h2>Mål</h2>
             </div>
+
+
+            <!-- LABEL TIL TEKSTFELTET -->
+
+            <!-- Label beskriver, hvad brugeren skal skrive i feltet.
+
+            For henviser til inputfeltets id.
+            Det forbinder teksten med det tilhørende inputfelt
+            og gør det lettere at bruge med hjælpeteknologier -->
+            <label class="felt-etiket" for="maal-navn">Navn på mål</label>
+
+
+            <!-- INPUTFELT TIL MÅLETS NAVN -->
+
+            <!-- Input gør det muligt for brugeren at indtaste information.
+
+            Type text betyder, at brugeren kan skrive almindelig tekst.
+
+            Placeholder viser en vejledende tekst,
+            som forsvinder, når brugeren begynder at skrive.
+
+            Klassen felt genbruges på vores forskellige inputfelter,
+            så de får et ensartet visuelt udtryk -->
+            <input id="maal-navn" class="felt" type="text" placeholder="Skriv her">
+
         </section>
 
-        <!-- INDSTILLINGER: Felterne er almindelig HTML -->
+
+        <!-- CHALLENGES -->
+
+        <!-- Giver brugeren mulighed for at formulere
+        sine egne challenges, som skal hjælpe med at opnå målet.
+
+        Vi genbruger de samme kort-klasser som ved målets navn.
+        Aktiver-challenges gør det muligt at style denne boks separat -->
+        <section class="kort smalt-kort aktiver-kort aktiver-challenges">
+
+            <h2>Challenges</h2>
+
+            <div class="felt-etiket">Challenges til at opnå dit mål</div>
+
+
+            <!-- TILFØJ NY CHALLENGE -->
+
+            <!-- Samler inputfeltet og plusikonet i en div,
+            så de kan placeres samlet gennem CSS.
+
+            Brugeren kan skrive sin egen challenge i tekstfeltet.
+
+            Aria-label beskriver feltets formål for skærmlæsere -->
+            <div class="challenge-tilfoej">
+
+                <input class="felt" type="text" placeholder="Tilføj ny challenge" aria-label="Tilføj ny challenge">
+
+
+                <!-- Plusikonet visualiserer muligheden
+                for at tilføje flere challenges.
+
+                Ikonet er på nuværende tidspunkt kun et billede.
+                Der skal tilføjes JavaScript, hvis brugeren
+                skal kunne oprette flere inputfelter ved at trykke på det -->
+                <img src="assets/figma/plus.svg" alt="">
+
+            </div>
+
+        </section>
+
+
+        <!-- INDSTILLINGER FOR MÅLET -->
+
+        <!-- Samler de forskellige indstillinger,
+        så brugeren kan tilpasse sit mål efter egne behov.
+
+        Vi anvender HTML's indbyggede inputtyper til dato og tid,
+        så vi ikke selv behøver at kode en kalender eller tidsvælger.
+
+        Klassen felt genbruges på alle indstillingerne,
+        så de får samme visuelle opbygning -->
         <section class="kort smalt-kort aktiver-indstillinger">
+
             <h2>Indstillinger for mål</h2>
+
+
+            <!-- STARTDATO -->
+
+            <!-- Label forbindes med inputfeltet gennem for og id.
+
+            Type date giver brugeren mulighed for
+            at vælge en dato gennem browserens datovælger.
+
+            Value angiver den dato, der er valgt på forhånd.
+            Datoen skrives i formatet år-måned-dag -->
             <label class="felt-etiket" for="startdato">Aktiv fra</label>
+
             <input class="felt" id="startdato" type="date" value="2026-12-01">
+
+
+            <!-- SLUTDATO -->
+
+            <!-- Giver brugeren mulighed for at vælge,
+            hvornår målet skal afsluttes.
+
+            Der er ikke angivet en value,
+            så feltet er som udgangspunkt tomt.
+
+            Aria-label beskriver feltets formål for skærmlæsere -->
             <input class="felt" type="date" aria-label="Aktiv til">
+
+
+            <!-- STARTTIDSPUNKT -->
+
+            <!-- Type time giver brugeren mulighed for
+            at vælge et tidspunkt gennem browserens tidsvælger -->
             <label class="felt-etiket" for="tid">Tid</label>
+
             <input class="felt" id="tid" type="time">
+
+
+            <!-- SLUTTIDSPUNKT -->
+
+            <!-- Giver brugeren mulighed for at vælge
+            et sluttidspunkt for arbejdet med målet -->
             <input class="felt" type="time" aria-label="Sluttid">
+
+
+            <!-- HVOR OFTE BRUGEREN VIL ARBEJDE MED MÅLET -->
+
+            <!-- Select opretter en dropdown-menu,
+            hvor brugeren kan vælge mellem forskellige muligheder.
+
+            Option bruges til at definere hver enkelt valgmulighed.
+
+            Den første option vises som udgangspunkt,
+            indtil brugeren vælger en anden mulighed -->
             <label class="felt-etiket" for="hyppighed">Hvor ofte</label>
+
             <select class="felt" id="hyppighed">
-                <option>Vælg option</option><option>Dagligt</option><option>Ugentligt</option>
+                <option>Vælg option</option>
+                <option>Dagligt</option>
+                <option>Ugentligt</option>
             </select>
+
+
+            <!-- VALG AF UGEDAG -->
+
+            <!-- Genbruger select og option til at give brugeren
+            mulighed for at vælge en bestemt ugedag.
+
+            Formålet er at gøre det lettere for brugeren
+            at planlægge, hvornår de vil arbejde med deres mål -->
             <label class="felt-etiket" for="ugedag">Hvornår</label>
+
             <select class="felt" id="ugedag">
-                <option>Ugedag</option><option>Mandag</option><option>Tirsdag</option><option>Onsdag</option><option>Torsdag</option><option>Fredag</option>
+                <option>Ugedag</option>
+                <option>Mandag</option>
+                <option>Tirsdag</option>
+                <option>Onsdag</option>
+                <option>Torsdag</option>
+                <option>Fredag</option>
             </select>
+
         </section>
 
-        <!-- GEM: Link til eksempel på Mine mål. Data gemmes først med JS. -->
+
+        <!-- GEM MÅL -->
+
+        <!-- Klassen knap genbruges fra vores øvrige sider.
+        Gem-maal gør det muligt at tilpasse knappens
+        størrelse og placering separat i CSS.
+
+        Vi bruger et a-tag, som fører brugeren videre
+        til oversigten over Mine mål.
+
+        I vores nuværende prototype visualiserer vi,
+        hvordan brugeren vil kunne gemme sit mål.
+
+        De indtastede oplysninger bliver ikke gemt endnu.
+        Dette kræver yderligere funktionalitet i JavaScript -->
         <a class="knap gem-maal" href="mine-maal.html">Gem mål </a>
 
     </main>
 
-    <!-- BUNDMENU: Indholdet redigeres samlet i bundmenu.js. -->
+
+    <!-- BUNDMENU -->
+
+    <!-- Bundmenuen hentes gennem bundmenu.js, så vi ikke skal
+    skrive den samme HTML-kode på alle vores sider.
+
+    Data-fane angiver, at siden tilhører fanen Programmer -->
     <footer class="bundmenu" data-fane="programmer"></footer>
 
 </div>
