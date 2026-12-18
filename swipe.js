@@ -57,19 +57,39 @@ visSporgsmaal();
 - afstand > 50 registrerer et swipe mod højre.
 - afstand < -50 registrerer et swipe mod venstre.*/
 
-let startX;
+const kort = document.querySelector(".swipe-kort");
 
+let startX;
+let startY;
+
+// Registrerer, hvor fingeren starter
 kort.addEventListener("touchstart", (event) => {
     startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
 });
 
+// Registrerer, hvor fingeren slipper
 kort.addEventListener("touchend", (event) => {
     const slutX = event.changedTouches[0].clientX;
-    const afstand = slutX - startX;
+    const slutY = event.changedTouches[0].clientY;
 
-    if (afstand > 50) {
-        // Swipe til højre = Ja
-    } else if (afstand < -50) {
-        // Swipe til venstre = Nej
+    const afstandX = slutX - startX;
+    const afstandY = slutY - startY;
+
+    // Undersøger, om bevægelsen er vandret eller lodret
+    if (Math.abs(afstandX) > Math.abs(afstandY)) {
+
+        if (afstandX > 50) {
+            // Swipe til højre = Ja
+            svar[2].click();
+
+        } else if (afstandX < -50) {
+            // Swipe til venstre = Nej
+            svar[0].click();
+        }
+
+    } else if (afstandY < -50) {
+        // Swipe opad = Ved ikke
+        svar[1].click();
     }
 });

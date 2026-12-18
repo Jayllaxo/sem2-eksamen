@@ -2425,7 +2425,8 @@ progress::-webkit-progress-value {
     .kategori-kort { gap: 9px; padding-left: 14px; padding-right: 12px; }
     .kategori-kort h2 { font-size: 16px; }
     .kategori-kort p { font-size: 11px; }
-    .swipe-kort { height: 572px; }
+    .swipe-kort { height: 572px;
+                touch-action: none;}
     .swipe-knapper { padding-left: 10px; padding-right: 10px; }
     .match-sekskant { font-size: 9px; }
     .match-info { right: 0; width: 39px; }
