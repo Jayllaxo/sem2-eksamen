@@ -2065,6 +2065,7 @@ progress::-webkit-progress-value {
     height: 100%;
 }
 
+/*Rykker alle hængelåse på samme tid*/
 .medalje-billede .laas {
     width: 24px;
     height: 24px;

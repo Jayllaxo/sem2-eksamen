@@ -47,3 +47,29 @@ function visSporgsmaal() {
 swipeTrin.hidden = false;
 window.addEventListener("hashchange", visSporgsmaal);
 visSporgsmaal();
+
+
+
+/*Swipe funktionen
+* - touchstart registrerer, hvor fingeren starter på skærmen.
+- touchend registrerer, hvor fingeren slipper skærmen.
+- afstand beregner, hvor langt fingeren har bevæget sig.
+- afstand > 50 registrerer et swipe mod højre.
+- afstand < -50 registrerer et swipe mod venstre.*/
+
+let startX;
+
+kort.addEventListener("touchstart", (event) => {
+    startX = event.touches[0].clientX;
+});
+
+kort.addEventListener("touchend", (event) => {
+    const slutX = event.changedTouches[0].clientX;
+    const afstand = slutX - startX;
+
+    if (afstand > 50) {
+        // Swipe til højre = Ja
+    } else if (afstand < -50) {
+        // Swipe til venstre = Nej
+    }
+});
