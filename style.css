@@ -1940,7 +1940,7 @@ progress::-webkit-progress-value {
     height: 70px;
 }
 
-/* Den gule, stiplede linje er jeres Figma-illustration.
+/* Den gule, stiplede linje er Figma-illustration.
    Den er beskåret i en lille ramme og drejet mod næste trin. */
 .sti-forbindelse {
     position: absolute;
