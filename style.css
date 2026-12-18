@@ -2069,7 +2069,7 @@ progress::-webkit-progress-value {
     width: 24px;
     height: 24px;
     left: 20px;
-    top: 25px;
+    top: 20px;
 }
 
 .bronze { width: 55px; left: 4px; }
@@ -2107,7 +2107,7 @@ progress::-webkit-progress-value {
 
 /* ==================================================
    10. POP-UPS
-   En button med popovertarget åbner et element med samme id.
+   En knap med popovertarget åbner et element med samme id.
    Forsidens introduktion åbnes som en dialog fra introduktion.js.
    ================================================== */
 
